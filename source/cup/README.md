@@ -14,16 +14,18 @@
 
 ## 主な実装
 
+[代表コード（8件・ZIP）](https://jy-1105.github.io/game-portfolio/downloads/Kobosanai-Ippo-SelectedSource.zip)　／　[公開コード一式（187件・ZIP）](https://jy-1105.github.io/game-portfolio/downloads/Kobosanai-Ippo-AllSource.zip)
+
 | 説明書 | ソースコード | 見どころ |
 | --- | --- | --- |
 | 4ページ | [CupGripCalibration.cs](Assets/Scripts/Device/CupGripCalibration.cs#L28) | 握ったときの姿勢と前傾から、操作の基準軸を計算 |
-| 5ページ | [ImuCalibration.cs](Assets/Scripts/Device/ImuCalibration.cs#L164) | 微小な入力を抑えて傾きを滑らかに補間 |
-| 3ページ | [CupCorrectionJudge.cs](Assets/Scripts/Gameplay/Cup/CupCorrectionJudge.cs#L127) | 水の減少と立て直しの成否を別々に判定 |
-| 6ページ | [HapticFeedbackController.cs](Assets/Scripts/Device/HapticFeedbackController.cs#L211) | 手の震えと水の流出を別々の振動に変換 |
-| 7ページ | [AtomUdpBridge.cs](Assets/Scripts/Device/AtomUdpBridge.cs#L125) | センサー値の受信と振動指示の送信 |
-| 7ページ | [CupDeviceController.ino](Firmware/CupDeviceController/CupDeviceController.ino#L243) | デバイス側で二つの振動を上限内に合成 |
+| 5ページ | [ImuCalibration.cs](Assets/Scripts/Device/ImuCalibration.cs#L207) | 微小な入力を抑えて傾きを滑らかに補間 |
+| 3ページ | [CupCorrectionJudge.cs](Assets/Scripts/Gameplay/Cup/CupCorrectionJudge.cs#L143) | 水の減少と立て直しの成否を別々に判定 |
+| 6ページ | [HapticFeedbackController.cs](Assets/Scripts/Device/HapticFeedbackController.cs#L245) | 手の震えと水の流出を別々の振動に変換 |
+| 7ページ | [AtomUdpBridge.cs](Assets/Scripts/Device/AtomUdpBridge.cs#L134) | センサー値の受信と振動指示の送信 |
+| 7ページ | [CupDeviceController.ino](Firmware/CupDeviceController/CupDeviceController.ino#L302) | デバイス側で二つの振動を上限内に合成 |
 | 9ページ | [GameResultPresenter.cs](Assets/Scripts/UI/GameResultPresenter.cs#L163) | 水の残量と立て直しの成功回数からランクを決定 |
-| 10ページ | [CupShakeSubmitPanel.cs](Assets/Scripts/UI/CupShakeSubmitPanel.cs#L88) | カップを振ったときに選択中のボタンを確定 |
+| 10ページ | [CupShakeSubmitPanel.cs](Assets/Scripts/UI/CupShakeSubmitPanel.cs#L143) | カップを振ったときに選択中のボタンを確定 |
 
 チャレンジに3回以上成功すると、残水量で決まる基本ランクが1段階上がります。基本ランクがSの場合はS+になります。
 

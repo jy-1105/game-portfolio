@@ -95,7 +95,7 @@ public class SpillEffectController : MonoBehaviour
     {
         if (spillStartAngle <= 0f)
         {
-            if (judge != null && judge.balance != null) spillStartAngle = judge.balance.strongTiltThreshold;
+            if (judge != null && judge.Balance != null) spillStartAngle = judge.Balance.strongTiltThreshold;
             else spillStartAngle = 20f;
         }
 
@@ -151,7 +151,7 @@ public class SpillEffectController : MonoBehaviour
         // 失敗通知の直前に、ペナルティの減算でゲームオーバーになる場合がある。
         bool terminalFail = !success && gameStateManager.State == GamePlayState.GameOver;
         if (!terminalFail && (gameStateManager.State != GamePlayState.Playing || Time.timeScale <= 0f)) return;
-        var target = feedback != null ? feedback.atomBridge : null;
+        var target = feedback != null ? feedback.AtomBridge : null;
         if (target != litBridge) ClearChallengeLeds();
         if (target == null || !target.SupportsChallengeLeds) return;
         litBridge = target;
@@ -165,7 +165,7 @@ public class SpillEffectController : MonoBehaviour
 
     void TickChallengeLeds(bool warningVisible)
     {
-        var target = feedback != null ? feedback.atomBridge : null;
+        var target = feedback != null ? feedback.AtomBridge : null;
         if (target != litBridge && litBridge != null) ClearChallengeLeds();
         if (target == null || !target.SupportsChallengeLeds) { ClearChallengeLeds(); return; }
 

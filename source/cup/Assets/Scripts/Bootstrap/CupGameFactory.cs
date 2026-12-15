@@ -439,11 +439,7 @@ public static class CupGameFactory
         disturbance.gameStateManager = state;
 
         CupCorrectionJudge judge = challengeGO.AddComponent<CupCorrectionJudge>();
-        judge.disturbance = disturbance;
-        judge.calibration = calibration;
-        judge.waterSystem = water;
-        judge.gameStateManager = state;
-        judge.balance = balance;
+        judge.Configure(disturbance, water, calibration, state, balance);
 
         GameObject holderGO = cup.holder.gameObject;
         CupController cupController = holderGO.AddComponent<CupController>();
@@ -485,10 +481,7 @@ public static class CupGameFactory
         spill.rimRadius = cup.rimRadiusWorld;
 
         HapticFeedbackController haptic = feedbackGO.AddComponent<HapticFeedbackController>();
-        haptic.disturbance = disturbance;
-        haptic.judge = judge;
-        haptic.waterSystem = water;
-        haptic.cupController = cupController;
+        haptic.Configure(disturbance, judge, water, cupController);
 
         selector.useRealDevice = useRealDevice;
         selector.atomBridge = atomBridge;

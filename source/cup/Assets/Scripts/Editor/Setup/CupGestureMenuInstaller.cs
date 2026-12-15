@@ -91,16 +91,14 @@ public static class CupGestureMenuInstaller
     static void BindPanel(CanvasGroup group, CupGestureMenu service, Vector2 hintAnchor, params CanvasGroup[] blockers)
     {
         var panel = group.GetComponent<CupShakeSubmitPanel>() ?? group.gameObject.AddComponent<CupShakeSubmitPanel>();
-        panel.menu = service;
-        panel.panel = group;
-        panel.blockers = Compact(blockers);
         Transform frameT = group.transform.Find("Design Frame");
         RectTransform frame = frameT ? (RectTransform)frameT : (RectTransform)group.transform;
-        panel.hint = ExistingHint(frame) ?? CupMenuHint.Create(frame, true, hintAnchor, Vector2.zero, 1f, false);
-        var rect = (RectTransform)panel.hint.transform;
+        var hint = ExistingHint(frame) ?? CupMenuHint.Create(frame, true, hintAnchor, Vector2.zero, 1f, false);
+        panel.Configure(service, group, Compact(blockers), hint);
+        var rect = (RectTransform)hint.transform;
         rect.anchorMin = rect.anchorMax = hintAnchor;
-        panel.hint.gameObject.SetActive(false);
-        Dirty(panel, panel.hint);
+        hint.gameObject.SetActive(false);
+        Dirty(panel, hint);
     }
 
     const string MenuH = CupGameFactory.MenuHorizontalAxis, MenuV = CupGameFactory.MenuVerticalAxis;
@@ -194,17 +192,14 @@ public static class CupGestureMenuInstaller
         group.blocksRaycasts = true;
         var panel = overlay.GetComponent<CupShakeSubmitPanel>();
         if (!panel) panel = Undo.AddComponent<CupShakeSubmitPanel>(overlay);
-        panel.menu = service;
-        panel.panel = group;
-        panel.blockers = new CanvasGroup[0];
-        panel.armDelay = 0.6f;
         var frame = (RectTransform)overlay.transform;
         Vector2 anchor = new Vector2(0.5f, 0.16f);
-        panel.hint = ExistingHint(frame) ?? CupMenuHint.Create(frame, true, anchor, Vector2.zero, 1f, false);
-        var rect = (RectTransform)panel.hint.transform;
+        var hint = ExistingHint(frame) ?? CupMenuHint.Create(frame, true, anchor, Vector2.zero, 1f, false);
+        panel.Configure(service, group, new CanvasGroup[0], hint, armDelay: 0.6f);
+        var rect = (RectTransform)hint.transform;
         rect.anchorMin = rect.anchorMax = anchor;
-        panel.hint.gameObject.SetActive(false);
-        Dirty(group, panel, panel.hint, service);
+        hint.gameObject.SetActive(false);
+        Dirty(group, panel, hint, service);
     }
 
     static void BindEnd(GameObject view, CupGestureMenu service, Button retry, Button title)

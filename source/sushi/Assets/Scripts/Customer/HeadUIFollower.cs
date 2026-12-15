@@ -30,7 +30,7 @@ public class HeadUIFollower : MonoBehaviour
 
         if (head == null)
         {
-            Debug.LogWarning("[HeadUIFollower] Head ボーンが見つかりません。");
+            Debug.LogWarning($"[{nameof(HeadUIFollower)}] Head ボーンが見つかりません。", this);
         }
     }
 

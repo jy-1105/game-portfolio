@@ -7,7 +7,7 @@ public class ImuCalibration : MonoBehaviour
 {
     [Header("参照")]
     [Tooltip("IMU入力を読み取るコンポーネント（IImuInputProvider）。")]
-    public MonoBehaviour providerSource;
+    [SerializeField] private MonoBehaviour providerSource;
 
     [Header("軸と感度（実機の取り付け向きは持ち方調整で決定）")]
     [FormerlySerializedAs("invertX")] [SerializeField] private bool invertPitch = true;
@@ -43,7 +43,9 @@ public class ImuCalibration : MonoBehaviour
         {
             var bridge = providerSource as AtomUdpBridge;
             if (bridge == null || !bridge.isActiveAndEnabled || !bridge.IsConnected || bridge.ReceivedPackets < 1)
+            {
                 return false;
+            }
             double age = Time.realtimeSinceStartupAsDouble - bridge.LastPacketRealtime;
             return age >= 0d && age <= CupGripCalibration.MaximumAge &&
                    CupGripFrame.FiniteVector(bridge.Accel) && CupGripFrame.FiniteVector(bridge.Gyro);
@@ -55,12 +57,14 @@ public class ImuCalibration : MonoBehaviour
     public GripCalibrationPhase GripPhase => capture.Phase;
     public float GripProgress => capture.Progress;
 
+    public void SetProviderSource(MonoBehaviour source) => providerSource = source;
+
     private IImuInputProvider Provider => providerSource as IImuInputProvider;
-    readonly CupGripCalibration capture = new CupGripCalibration();
-    static CupGripFrame sharedGrip;
-    static string sharedDevice;
-    static bool sharedGripValid;
-    static ImuCalibration captureOwner;
+    private readonly CupGripCalibration capture = new CupGripCalibration();
+    private static CupGripFrame sharedGrip;
+    private static string sharedDevice;
+    private static bool sharedGripValid;
+    private static ImuCalibration captureOwner;
     public static bool GripCaptureInProgress => captureOwner != null && captureOwner.GripActive;
     public static int GripFrameVersion { get; private set; }
 
@@ -69,11 +73,11 @@ public class ImuCalibration : MonoBehaviour
     private bool hasZero;
     private static bool sharedZeroValid;
     private static float sharedRollZero, sharedPitchZero;
-    string captureDevice;
-    long inspectedPacket = -1;
+    private string captureDevice;
+    private long inspectedPacket = -1;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetSession()
+    private static void ResetSession()
     {
         // ドメインリロードなしで再生した場合も、前回の補正を持ち越さない。
         sharedGripValid = sharedZeroValid = false;
@@ -85,7 +89,10 @@ public class ImuCalibration : MonoBehaviour
     public static bool TryProjectGripAcceleration(Vector3 sensorSpecificForce, out Vector3 player)
     {
         player = Vector3.zero;
-        if (!sharedGripValid || GripCaptureInProgress || !CupGripFrame.FiniteVector(sensorSpecificForce)) return false;
+        if (!sharedGripValid || GripCaptureInProgress || !CupGripFrame.FiniteVector(sensorSpecificForce))
+        {
+            return false;
+        }
         player = sharedGrip.ProjectAcceleration(sensorSpecificForce);
         return true;
     }
@@ -98,27 +105,42 @@ public class ImuCalibration : MonoBehaviour
             enabled = false;
             return;
         }
-        if (UsesRealGrip) return;
+        if (UsesRealGrip)
+        {
+            return;
+        }
         if (sharedZeroValid)
         {
             rollZero = sharedRollZero;
             pitchZero = sharedPitchZero;
             hasZero = true;
         }
-        else Calibrate();
+        else
+        {
+            Calibrate();
+        }
     }
 
     private void OnDisable() => CancelGripCalibration();
 
     public void RequestGripCalibration()
     {
-        if (UsesRealGrip) OnGripCalibrationRequested?.Invoke();
+        if (UsesRealGrip)
+        {
+            OnGripCalibrationRequested?.Invoke();
+        }
     }
 
     public void BeginGripCalibration()
     {
-        if (!UsesRealGrip) return;
-        if (captureOwner != null && captureOwner != this) captureOwner.CancelGripCalibration();
+        if (!UsesRealGrip)
+        {
+            return;
+        }
+        if (captureOwner != null && captureOwner != this)
+        {
+            captureOwner.CancelGripCalibration();
+        }
         captureOwner = this;
         captureDevice = null;
         capture.Begin();
@@ -128,13 +150,19 @@ public class ImuCalibration : MonoBehaviour
     public void CancelGripCalibration()
     {
         capture.Cancel();
-        if (captureOwner == this) captureOwner = null;
+        if (captureOwner == this)
+        {
+            captureOwner = null;
+        }
         captureDevice = null;
     }
 
     private void Update()
     {
-        if (!UsesRealGrip && Input.GetKeyDown(KeyCode.C)) Calibrate();
+        if (!UsesRealGrip && Input.GetKeyDown(KeyCode.C))
+        {
+            Calibrate();
+        }
         if (!IsConnected)
         {
             capture.Interrupt();
@@ -145,19 +173,34 @@ public class ImuCalibration : MonoBehaviour
         Vector2 target;
         if (providerSource is AtomUdpBridge bridge)
         {
-            if (!TryGetDeviceTilt(bridge, out target)) return;
+            if (!TryGetDeviceTilt(bridge, out target))
+            {
+                return;
+            }
         }
         else
         {
-            if (!hasZero) Calibrate();
+            if (!hasZero)
+            {
+                Calibrate();
+            }
             target = new Vector2(Mathf.DeltaAngle(pitchZero, Provider.RawPitchDeg),
                                  Mathf.DeltaAngle(rollZero, Provider.RawRollDeg));
-            if (invertPitch) target.x = -target.x;
-            if (invertRoll) target.y = -target.y;
+            if (invertPitch)
+            {
+                target.x = -target.x;
+            }
+            if (invertRoll)
+            {
+                target.y = -target.y;
+            }
         }
         // ポーズ中はゲーム時間が進まないため、メニューには平滑化前の左右の傾き（左が正）を渡す。
         // 方向キーの模擬入力はメニューのキー操作と二重にならないよう渡さない。
-        if (UsesRealGrip) CupMenuControls.CupGestureInput.PublishTilt(target.y * Mathf.Sign(rollSensitivity));
+        if (UsesRealGrip)
+        {
+            CupMenuControls.CupGestureInput.PublishTilt(target.y * Mathf.Sign(rollSensitivity));
+        }
         target.x *= pitchSensitivity * tiltGain;
         target.y *= rollSensitivity * tiltGain;
         target = SoftDeadZone(target, deadZone);
@@ -219,10 +262,16 @@ public class ImuCalibration : MonoBehaviour
     /// <summary>小さな傾きを方向を保ったまま弱める。大きさが設定幅の2倍に達すると元の値に戻る。</summary>
     public static Vector2 SoftDeadZone(Vector2 tilt, float deadZone)
     {
-        if (deadZone <= 0f) return tilt;
+        if (deadZone <= 0f)
+        {
+            return tilt;
+        }
         float size = tilt.magnitude;
         float edge = deadZone * 2f;
-        if (size >= edge) return tilt;
+        if (size >= edge)
+        {
+            return tilt;
+        }
         float u = size / edge;
         return tilt * (u * (2f - u));
     }
@@ -235,14 +284,20 @@ public class ImuCalibration : MonoBehaviour
             RequestGripCalibration();
             return;
         }
-        if (IsConnected) TryApplyZero(Provider.RawPitchDeg, Provider.RawRollDeg);
+        if (IsConnected)
+        {
+            TryApplyZero(Provider.RawPitchDeg, Provider.RawRollDeg);
+        }
     }
 
     /// <summary>角度入力用のゼロ点補正。実機では前方向の測定も必要になる。</summary>
     public bool TryApplyZero(float rawPitchDeg, float rawRollDeg)
     {
         if (UsesRealGrip || !IsConnected || float.IsNaN(rawPitchDeg) || float.IsInfinity(rawPitchDeg) ||
-            float.IsNaN(rawRollDeg) || float.IsInfinity(rawRollDeg)) return false;
+            float.IsNaN(rawRollDeg) || float.IsInfinity(rawRollDeg))
+        {
+            return false;
+        }
         rollZero = sharedRollZero = rawRollDeg;
         pitchZero = sharedPitchZero = rawPitchDeg;
         hasZero = sharedZeroValid = true;

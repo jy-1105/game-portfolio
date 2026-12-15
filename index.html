@@ -10,8 +10,8 @@
   <meta property="og:description" content="実物のカップで水を運ぶ卒業研究と、寿司を握って投げるVRゲーム。">
   <meta property="og:image" content="https://jy-1105.github.io/game-portfolio/media/cup.jpg">
   <link rel="icon" href="pad.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261215b">
-  <script defer src="app.js?v=20261215d"></script>
+  <link rel="stylesheet" href="style.css?v=20261215e">
+  <script defer src="app.js?v=20261215e"></script>
 </head>
 <body id="top">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -62,7 +62,7 @@
           <ul class="tags"><li>Unity</li><li>C#</li><li>Arduino</li><li>卒業研究</li></ul>
           <div class="links">
             <a href="#cup-tech" aria-label="こぼさない一歩の実装の工夫">実装の工夫</a>
-            <a href="docs/cup.pdf?v=20261215d" target="_blank" rel="noopener" aria-label="こぼさない一歩の作品説明書 PDF、11ページ"><svg><use href="#doc"/></svg>作品説明書</a>
+            <a href="docs/cup.pdf?v=20261215e" target="_blank" rel="noopener" aria-label="こぼさない一歩の作品説明書 PDF、11ページ"><svg><use href="#doc"/></svg>作品説明書</a>
             <a href="#cup-source" aria-label="こぼさない一歩のソースコード"><svg><use href="#code"/></svg>コード</a>
           </div>
           <a id="cup-download" class="download" href="https://github.com/jy-1105/game-portfolio/releases/download/windows-2026-12-15/Kobosanai-Ippo-Windows.zip" aria-label="こぼさない一歩のWindows版をダウンロード（ZIP、約260 MB）">
@@ -124,29 +124,33 @@
         <details open><summary>センサーの細かな揺れを抑える<svg><use href="#plus"/></svg></summary>
           <div><p>手元を止めても入力値が細かく変わり、画面のカップが揺れていました。小さな傾きを弱めたうえで、前のフレームからの経過時間に応じて入力を滑らかにしました。</p>
           <p>時定数を0.12秒に設定した指数平滑化で、角度のばらつきは <strong class="value">0.86° から 0.24°</strong> に減少しました。</p>
-          <p class="note">模擬入力による200試行で、各試行の角度の標準偏差を平均した値です。<a href="docs/cup.pdf?v=20261215d#page=5" target="_blank" rel="noopener">グラフを見る（PDF 5ページ）</a></p>
-          <a class="inline-code" href="source/cup/Assets/Scripts/Device/ImuCalibration.cs" data-line="164"><svg><use href="#code"/></svg>ImuCalibration.cs</a></div>
+          <p class="note">模擬入力による200試行で、各試行の角度の標準偏差を平均した値です。<a href="docs/cup.pdf?v=20261215e#page=5" target="_blank" rel="noopener">グラフを見る（PDF 5ページ）</a></p>
+          <a class="inline-code" href="source/cup/Assets/Scripts/Device/ImuCalibration.cs" data-line="207"><svg><use href="#code"/></svg>ImuCalibration.cs</a></div>
         </details>
         <details><summary>曲がった直後に持ち直す時間をつくる<svg><use href="#plus"/></svg></summary>
           <div><p>方向転換の直後、カップを立て直す前に失敗と判定されることがありました。そこで、曲がった直後の0.5秒間は成否の判定を保留します。この間も傾きに応じて水がこぼれます。最新のコードでは、チャレンジ中に曲がった直後の1.2秒間は、水が減る速さを通常の30％に抑えています。数値はコードの初期設定です。</p>
-          <a class="inline-code" href="source/cup/Assets/Scripts/Gameplay/Cup/CupCorrectionJudge.cs" data-line="127"><svg><use href="#code"/></svg>CupCorrectionJudge.cs</a></div>
+          <a class="inline-code" href="source/cup/Assets/Scripts/Gameplay/Cup/CupCorrectionJudge.cs" data-line="143"><svg><use href="#code"/></svg>CupCorrectionJudge.cs</a></div>
         </details>
         <details><summary>手の震えと水がこぼれる感覚を振動で伝える<svg><use href="#plus"/></svg></summary>
           <div><p>カップから約20ミリ秒ごとに加速度と角速度を送り、Unityからは手の震えと水の流出量に応じて別々に振動を指示します。カップ側で二つの振動を合成し、上限を超えるときは両方の強さを同じ割合で下げます。</p>
-          <a class="inline-code" href="source/cup/Firmware/CupDeviceController/CupDeviceController.ino" data-line="243"><svg><use href="#code"/></svg>CupDeviceController.ino</a></div>
+          <a class="inline-code" href="source/cup/Firmware/CupDeviceController/CupDeviceController.ino" data-line="302"><svg><use href="#code"/></svg>CupDeviceController.ino</a></div>
         </details>
       </div>
       <section class="sources" id="cup-source">
         <div class="source-title"><h3>ソースコード <small>主な8件</small></h3><a href="https://github.com/jy-1105/game-portfolio/tree/main/source/cup" target="_blank" rel="noopener"><svg><use href="#github"/></svg>全187件をGitHubで見る</a></div>
+        <div class="source-downloads">
+          <a href="downloads/Kobosanai-Ippo-SelectedSource.zip" download aria-label="こぼさない一歩の代表コード（8件、ZIP）をダウンロード"><svg aria-hidden="true"><use href="#download"/></svg>代表コード（8件）<small>ZIP</small></a>
+          <a href="downloads/Kobosanai-Ippo-AllSource.zip" download aria-label="こぼさない一歩の公開コード一式（187件、ZIP）をダウンロード"><svg aria-hidden="true"><use href="#download"/></svg>公開コード一式（187件）<small>ZIP</small></a>
+        </div>
         <div class="source-list">
         <a href="source/cup/Assets/Scripts/Device/CupGripCalibration.cs" data-line="28"><b><svg><use href="#code"/></svg>CupGripCalibration.cs</b><span>握ったときの姿勢と前傾から、操作の基準軸を計算</span></a>
-        <a href="source/cup/Assets/Scripts/Device/ImuCalibration.cs" data-line="164"><b><svg><use href="#code"/></svg>ImuCalibration.cs</b><span>微小な入力を抑えて傾きを滑らかに補間</span></a>
-        <a href="source/cup/Assets/Scripts/Gameplay/Cup/CupCorrectionJudge.cs" data-line="127"><b><svg><use href="#code"/></svg>CupCorrectionJudge.cs</b><span>水の減少と立て直しの成否を別々に判定</span></a>
-        <a href="source/cup/Assets/Scripts/Device/HapticFeedbackController.cs" data-line="211"><b><svg><use href="#code"/></svg>HapticFeedbackController.cs</b><span>手の震えと水の流出を別々の振動に変換</span></a>
-        <a href="source/cup/Assets/Scripts/Device/AtomUdpBridge.cs" data-line="125"><b><svg><use href="#code"/></svg>AtomUdpBridge.cs</b><span>センサー値の受信と振動指示の送信</span></a>
-        <a href="source/cup/Firmware/CupDeviceController/CupDeviceController.ino" data-line="243"><b><svg><use href="#code"/></svg>CupDeviceController.ino</b><span>デバイス側で二つの振動を上限内に合成</span></a>
+        <a href="source/cup/Assets/Scripts/Device/ImuCalibration.cs" data-line="207"><b><svg><use href="#code"/></svg>ImuCalibration.cs</b><span>微小な入力を抑えて傾きを滑らかに補間</span></a>
+        <a href="source/cup/Assets/Scripts/Gameplay/Cup/CupCorrectionJudge.cs" data-line="143"><b><svg><use href="#code"/></svg>CupCorrectionJudge.cs</b><span>水の減少と立て直しの成否を別々に判定</span></a>
+        <a href="source/cup/Assets/Scripts/Device/HapticFeedbackController.cs" data-line="245"><b><svg><use href="#code"/></svg>HapticFeedbackController.cs</b><span>手の震えと水の流出を別々の振動に変換</span></a>
+        <a href="source/cup/Assets/Scripts/Device/AtomUdpBridge.cs" data-line="134"><b><svg><use href="#code"/></svg>AtomUdpBridge.cs</b><span>センサー値の受信と振動指示の送信</span></a>
+        <a href="source/cup/Firmware/CupDeviceController/CupDeviceController.ino" data-line="302"><b><svg><use href="#code"/></svg>CupDeviceController.ino</b><span>デバイス側で二つの振動を上限内に合成</span></a>
         <a href="source/cup/Assets/Scripts/UI/GameResultPresenter.cs" data-line="163"><b><svg><use href="#code"/></svg>GameResultPresenter.cs</b><span>立て直しに3回以上成功すると1段階昇格。基本ランクがSならS+に</span></a>
-        <a href="source/cup/Assets/Scripts/UI/CupShakeSubmitPanel.cs" data-line="88"><b><svg><use href="#code"/></svg>CupShakeSubmitPanel.cs</b><span>カップを振ったときに選択中のボタンを確定</span></a>
+        <a href="source/cup/Assets/Scripts/UI/CupShakeSubmitPanel.cs" data-line="143"><b><svg><use href="#code"/></svg>CupShakeSubmitPanel.cs</b><span>カップを振ったときに選択中のボタンを確定</span></a>
         </div>
       </section>
     </article>
@@ -182,6 +186,10 @@
       </div>
       <section class="sources" id="sushi-source">
         <div class="source-title"><h3>ソースコード <small>主な7件</small></h3><a href="https://github.com/jy-1105/game-portfolio/tree/main/source/sushi" target="_blank" rel="noopener"><svg><use href="#github"/></svg>全40件をGitHubで見る</a></div>
+        <div class="source-downloads">
+          <a href="downloads/VR-Sushi-Dangan-SelectedSource.zip" download aria-label="VR寿司弾丸の代表コード（7件、ZIP）をダウンロード"><svg aria-hidden="true"><use href="#download"/></svg>代表コード（7件）<small>ZIP</small></a>
+          <a href="downloads/VR-Sushi-Dangan-AllSource.zip" download aria-label="VR寿司弾丸の公開コード一式（40件、ZIP）をダウンロード"><svg aria-hidden="true"><use href="#download"/></svg>公開コード一式（40件）<small>ZIP</small></a>
+        </div>
         <div class="source-list">
         <a href="source/sushi/Assets/Scripts/Customer/HeadUIFollower.cs" data-line="41"><b><svg><use href="#code"/></svg>HeadUIFollower.cs</b><span>注文パネルをお客さんの頭に追従させ、カメラに向ける</span></a>
         <a href="source/sushi/Assets/Scripts/Customer/CustomerOrderView.cs" data-line="31"><b><svg><use href="#code"/></svg>CustomerOrderView.cs</b><span>注文アイコンを表示し、残り時間に応じてゲージの色を変更</span></a>

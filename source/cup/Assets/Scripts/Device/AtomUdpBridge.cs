@@ -76,8 +76,14 @@ public class AtomUdpBridge : MonoBehaviour, IImuInputProvider
     /// <summary>上限に近いほど補正を弱め、微弱な振動を感じ取りやすくする。</summary>
     public static float ApplyBoost(float s, float boost, float cap)
     {
-        if (cap <= 0f) return 0f;
-        if (boost <= 0f) return s;
+        if (cap <= 0f)
+        {
+            return 0f;
+        }
+        if (boost <= 0f)
+        {
+            return s;
+        }
         return Mathf.Clamp(s + boost * s * (1f - s / cap), 0f, cap);
     }
 
@@ -111,7 +117,10 @@ public class AtomUdpBridge : MonoBehaviour, IImuInputProvider
             {
                 byte[] packet = imuReceiver.Receive(ref senderEndPoint);
                 string message = Encoding.UTF8.GetString(packet);
-                if (!TryParseImu(message, out Vector3 accel, out Vector3 gyro, out bool advertisesLeds)) continue;
+                if (!TryParseImu(message, out Vector3 accel, out Vector3 gyro, out bool advertisesLeds))
+                {
+                    continue;
+                }
 
                 ApplySensorSample(accel, gyro, advertisesLeds);
             }
@@ -125,8 +134,14 @@ public class AtomUdpBridge : MonoBehaviour, IImuInputProvider
     private void ApplySensorSample(Vector3 accel, Vector3 gyro, bool advertisesLeds)
     {
         // 送信元を切り替える前に、前のデバイスの LED を消す。
-        if (!senderEndPoint.Address.Equals(atomAddress)) ClearLastLed();
-        if (!advertisesLeds) lastLedCommand = ChallengeLed.Off;
+        if (!senderEndPoint.Address.Equals(atomAddress))
+        {
+            ClearLastLed();
+        }
+        if (!advertisesLeds)
+        {
+            lastLedCommand = ChallengeLed.Off;
+        }
         peerAdvertisesLeds = advertisesLeds;
         Accel = accel;
         Gyro = gyro;
@@ -138,7 +153,10 @@ public class AtomUdpBridge : MonoBehaviour, IImuInputProvider
         // フレーム内の短い動きも検出できるよう、有効なサンプルを受信順に渡す。
         CupMenuControls.CupGestureInput.PublishRawPacket(accel, gyro);
 
-        if (logImu) Debug.Log($"[{nameof(AtomUdpBridge)}] ACC: {accel} / GYRO: {gyro}", this);
+        if (logImu)
+        {
+            Debug.Log($"[{nameof(AtomUdpBridge)}] ACC: {accel} / GYRO: {gyro}", this);
+        }
     }
 
     private void OnDisable()
@@ -149,7 +167,10 @@ public class AtomUdpBridge : MonoBehaviour, IImuInputProvider
 
     private void ClearLastLed()
     {
-        if (lastLedCommand != ChallengeLed.Off) TrySendChallengeLed(ChallengeLed.Off);
+        if (lastLedCommand != ChallengeLed.Off)
+        {
+            TrySendChallengeLed(ChallengeLed.Off);
+        }
         lastLedCommand = ChallengeLed.Off;
     }
 
@@ -157,7 +178,10 @@ public class AtomUdpBridge : MonoBehaviour, IImuInputProvider
     {
         // 無効化時にも、最後の消灯だけは送れるようにする。
         if (!peerAdvertisesLeds || atomAddress == null || hapticSender == null || !IsConnected ||
-            (signal != ChallengeLed.Off && !isActiveAndEnabled)) return false;
+            (signal != ChallengeLed.Off && !isActiveAndEnabled))
+        {
+            return false;
+        }
 
         string command;
         switch (signal)
@@ -172,13 +196,19 @@ public class AtomUdpBridge : MonoBehaviour, IImuInputProvider
                 command = "LED,OK";
                 break;
             case ChallengeLed.Off:
-                if (lastLedCommand == ChallengeLed.Off) return true;
+                if (lastLedCommand == ChallengeLed.Off)
+                {
+                    return true;
+                }
                 command = "LED,OFF";
                 break;
             default:
                 return false;
         }
-        if (!Send(command)) return false;
+        if (!Send(command))
+        {
+            return false;
+        }
         lastLedCommand = signal;
         return true;
     }
@@ -190,7 +220,10 @@ public class AtomUdpBridge : MonoBehaviour, IImuInputProvider
 
     public void SendVibration(float frequencyHz, float strength, int durationMs)
     {
-        if (atomAddress == null) return;
+        if (atomAddress == null)
+        {
+            return;
+        }
         Prepare(ref frequencyHz, ref strength, ref durationMs);
         Send(string.Format(CultureInfo.InvariantCulture, "VIB,{0:F1},{1:F2},{2}", frequencyHz, strength, durationMs));
     }
@@ -210,7 +243,10 @@ public class AtomUdpBridge : MonoBehaviour, IImuInputProvider
             SendVibration(frequencyHz, strength, durationMs);
             return;
         }
-        if (atomAddress == null) return;
+        if (atomAddress == null)
+        {
+            return;
+        }
         Prepare(ref frequencyHz, ref strength, ref durationMs);
         string command = string.Format(
             CultureInfo.InvariantCulture, "VIBL,{0},{1:F1},{2:F2},{3},{4:F2}",
@@ -236,7 +272,10 @@ public class AtomUdpBridge : MonoBehaviour, IImuInputProvider
         try
         {
             hapticSender.Send(data, data.Length, new IPEndPoint(atomAddress, hapticSendPort));
-            if (logHaptic) Debug.Log($"[{nameof(AtomUdpBridge)}] 送信: {command}", this);
+            if (logHaptic)
+            {
+                Debug.Log($"[{nameof(AtomUdpBridge)}] 送信: {command}", this);
+            }
             return true;
         }
         catch (SocketException e)
@@ -260,7 +299,10 @@ public class AtomUdpBridge : MonoBehaviour, IImuInputProvider
         advertisesLeds = false;
 
         string[] values = message.Split(',');
-        if (values.Length < 6) return false;
+        if (values.Length < 6)
+        {
+            return false;
+        }
 
         var numbers = new float[6];
         for (int i = 0; i < 6; i++)

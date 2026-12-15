@@ -46,7 +46,7 @@ public class HospitalDoorCloserVerifier : MonoBehaviour
         loads++;
         foreach (GameObject root in loaded.GetRootGameObjects())
         {
-            foreach (ImuCalibration c in root.GetComponentsInChildren<ImuCalibration>(true)) c.providerSource = null;
+            foreach (ImuCalibration c in root.GetComponentsInChildren<ImuCalibration>(true)) c.SetProviderSource(null);
             foreach (AtomUdpBridge b in root.GetComponentsInChildren<AtomUdpBridge>(true)) b.enabled = false;
         }
     }

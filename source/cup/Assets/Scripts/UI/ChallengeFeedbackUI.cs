@@ -163,8 +163,7 @@ public class ChallengeFeedbackUI : MonoBehaviour
         boundJudge = null;
     }
 
-    GamePlayState? CurrentState =>
-        boundJudge != null && boundJudge.gameStateManager != null ? boundJudge.gameStateManager.State : (GamePlayState?)null;
+    GamePlayState? CurrentState => boundJudge != null ? boundJudge.CurrentState : null;
 
     void HandleSuccess() => BeginVerdict(Verdict.Success);
     void HandleFail() => BeginVerdict(Verdict.Fail);

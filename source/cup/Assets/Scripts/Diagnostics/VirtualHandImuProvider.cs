@@ -92,7 +92,7 @@ public sealed class VirtualHandImuProvider : MonoBehaviour, IImuInputProvider
         hand.seedX = (float)random.NextDouble() * 100f;
         hand.seedY = (float)random.NextDouble() * 100f + 200f;
         foreach (AtomUdpBridge bridge in FindObjectsOfType<AtomUdpBridge>()) bridge.enabled = false;
-        calibration.providerSource = hand;
+        calibration.SetProviderSource(hand);
         hand.ReadScales();
         calibration.TryApplyZero(0f, 0f);
         return hand;
@@ -125,7 +125,7 @@ public sealed class VirtualHandImuProvider : MonoBehaviour, IImuInputProvider
         Vector2 drift = new Vector2(Mathf.PerlinNoise(seedX, clock * 0.35f) - 0.5f, Mathf.PerlinNoise(seedY, clock * 0.35f) - 0.5f) * (2f * profile.drift);
         Vector2 tremor = new Vector2(Mathf.Sin(clock * 2f * Mathf.PI * 6.3f + seedX) + 0.5f * Mathf.Sin(clock * 2f * Mathf.PI * 8.9f),
                                      Mathf.Sin(clock * 2f * Mathf.PI * 7.1f + seedY) + 0.5f * Mathf.Sin(clock * 2f * Mathf.PI * 5.7f)) *
-                         ((profile.tremor + (judge.disturbance != null && judge.disturbance.IsActive ? challengeTremor : 0f)) / 1.5f);
+                         ((profile.tremor + (judge.Disturbance != null && judge.Disturbance.IsActive ? challengeTremor : 0f)) / 1.5f);
         Vector2 target = -observed * profile.gain + drift;
         float alpha = profile.response > 0f ? 1f - Mathf.Exp(-dt / profile.response) : 1f;
         Vector2 previous = hand;

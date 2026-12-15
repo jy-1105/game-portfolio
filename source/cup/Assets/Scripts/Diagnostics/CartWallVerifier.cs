@@ -42,7 +42,7 @@ public class CartWallVerifier : MonoBehaviour
         loads++;
         foreach (GameObject root in loaded.GetRootGameObjects())
             foreach (ImuCalibration c in root.GetComponentsInChildren<ImuCalibration>(true))
-                c.providerSource = null;
+                c.SetProviderSource(null);
     }
 
     void Write(string line) => log.WriteLine(line);

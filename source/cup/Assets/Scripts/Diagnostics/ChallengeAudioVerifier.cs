@@ -60,7 +60,7 @@ public class ChallengeAudioVerifier : MonoBehaviour
         loadCount++;
         foreach (GameObject root in loaded.GetRootGameObjects())
             foreach (ImuCalibration c in root.GetComponentsInChildren<ImuCalibration>(true))
-                c.providerSource = null;
+                c.SetProviderSource(null);
     }
 
     void OnDestroy()
@@ -325,7 +325,7 @@ public class ChallengeAudioVerifier : MonoBehaviour
             (bgm.gameOverIntroMusic ? bgm.gameOverIntroMusic.name : "-"));
     }
 
-    float Balance(string field) => (float)typeof(GameBalance).GetField(field).GetValue(judge.balance);
+    float Balance(string field) => (float)typeof(GameBalance).GetField(field).GetValue(judge.Balance);
 
     AudioSource SfxSource() => sfx.GetComponent<AudioSource>();
 

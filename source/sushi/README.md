@@ -14,9 +14,11 @@
 
 非VRの開発ビルドで、録画1回あたりのメインスレッド平均停止時間が4.60 msから0.03 msに、リプレイ画像のメモリ使用量が791 MBから24.7 MBに減少しました。停止時間は1回の実行で録画30回の平均を求め、改修前後を交互に各3回実行して中央値を比較しました。
 
-[ゲーム全体のタイマー](Assets/Scripts/Managers/GameTimer.cs#L15)　／　[注文ごとのタイマー](Assets/Scripts/Customer/CustomerOrderWithTimer.cs#L96)
+[ゲーム全体のタイマー](Assets/Scripts/Managers/GameTimer.cs#L15)　／　[注文ごとのタイマー](Assets/Scripts/Customer/CustomerOrderWithTimer.cs#L101)
 
 ## 主な実装
+
+[代表コード（7件・ZIP）](https://jy-1105.github.io/game-portfolio/downloads/VR-Sushi-Dangan-SelectedSource.zip)　／　[公開コード一式（40件・ZIP）](https://jy-1105.github.io/game-portfolio/downloads/VR-Sushi-Dangan-AllSource.zip)
 
 | 説明書 | ソースコード | 見どころ |
 | --- | --- | --- |

@@ -6,13 +6,13 @@ using UnityEngine;
 public class HapticFeedbackController : MonoBehaviour
 {
     [Header("参照")]
-    public CupDisturbanceSystem disturbance;
-    public CupCorrectionJudge judge;
-    public WaterSystem waterSystem;
+    [SerializeField] private CupDisturbanceSystem disturbance;
+    [SerializeField] private CupCorrectionJudge judge;
+    [SerializeField] private WaterSystem waterSystem;
     [Tooltip("画面上のカップの揺れを取得するコンポーネント。")]
-    public CupController cupController;
+    [SerializeField] private CupController cupController;
     // 模擬入力では送信先を設定しない。
-    public AtomUdpBridge atomBridge;
+    [SerializeField] private AtomUdpBridge atomBridge;
     private CupWaterSfxPlayer waterSfx;
     private bool tremorAudioStarted;
 
@@ -67,17 +67,30 @@ public class HapticFeedbackController : MonoBehaviour
     [Min(0f), Tooltip("再び開始時の振動を鳴らすために必要な、水流の停止時間（秒）。")]
     [SerializeField] private float flowRetapQuiet = 0.5f;
 
-    private struct FlowSample
+    private readonly struct FlowSample
     {
-        public float time;
-        public float amount;
+        public float SampleTime { get; }
+        public float Amount { get; }
+
+        public FlowSample(float sampleTime, float amount)
+        {
+            SampleTime = sampleTime;
+            Amount = amount;
+        }
     }
+
     private readonly Queue<FlowSample> flowSamples = new Queue<FlowSample>();
     private bool flowActive;
     private float lastFlowLossTime = float.NegativeInfinity;
     private float flowStoppedAt = float.NegativeInfinity;
     private float nextFlowPulseTime;
     private float eventBusyUntil;
+
+    public AtomUdpBridge AtomBridge
+    {
+        get => atomBridge;
+        set => atomBridge = value;
+    }
 
     public bool FlowActive => flowActive;
     /// <summary>直近の観測区間で平均した流出速度（水量単位/秒）。</summary>
@@ -111,11 +124,23 @@ public class HapticFeedbackController : MonoBehaviour
         {
             float degrees = (judge != null ? judge.GameTilt.magnitude : 0f)
                           + (cupController != null ? cupController.ShakeAmplitude : 0f);
-            if (degrees < minGameShakeDegrees) return 0f;
+            if (degrees < minGameShakeDegrees)
+            {
+                return 0f;
+            }
             float fullScale = tremorFullScaleDegrees > 0f ? tremorFullScaleDegrees
                             : cupController != null ? cupController.maxCupTilt : 60f;
             return Mathf.Clamp01(degrees / Mathf.Max(1f, fullScale));
         }
+    }
+
+    public void Configure(CupDisturbanceSystem disturbance, CupCorrectionJudge judge,
+        WaterSystem waterSystem, CupController cupController)
+    {
+        this.disturbance = disturbance;
+        this.judge = judge;
+        this.waterSystem = waterSystem;
+        this.cupController = cupController;
     }
 
     private void OnEnable() => Rebind();
@@ -124,13 +149,22 @@ public class HapticFeedbackController : MonoBehaviour
     public void Rebind()
     {
         Unbind();
-        if (cupController == null) cupController = FindObjectOfType<CupController>(true);
-        if (waterSystem != null) waterSfx = waterSystem.GetComponentInChildren<CupWaterSfxPlayer>(true);
+        if (cupController == null)
+        {
+            cupController = FindObjectOfType<CupController>(true);
+        }
+        if (waterSystem != null)
+        {
+            waterSfx = waterSystem.GetComponentInChildren<CupWaterSfxPlayer>(true);
+        }
         if (waterSfx == null)
         {
             foreach (var candidate in FindObjectsOfType<CupWaterSfxPlayer>(true))
             {
-                if (candidate.gameObject.scene != gameObject.scene) continue;
+                if (candidate.gameObject.scene != gameObject.scene)
+                {
+                    continue;
+                }
                 waterSfx = candidate;
                 break;
             }
@@ -210,13 +244,22 @@ public class HapticFeedbackController : MonoBehaviour
 
     private void UpdateTremor()
     {
-        if (!tremorActive || Time.time < nextTremorPulseTime) return;
+        if (!tremorActive || Time.time < nextTremorPulseTime)
+        {
+            return;
+        }
         // 単発振動の再生中は、優先度の低い震えを送らない。
-        if (Layered && Time.time < eventBusyUntil) return;
+        if (Layered && Time.time < eventBusyUntil)
+        {
+            return;
+        }
 
         // 画面がまだ揺れていない間は、次の送信時刻を遅らせずに待つ。
         float level = GameShakeLevel;
-        if (level <= 0f) return;
+        if (level <= 0f)
+        {
+            return;
+        }
 
         float interval = 1f / Mathf.Max(0.1f, tremorRateHz);
         interval *= 1f + Random.Range(-tremorRateJitter, tremorRateJitter);
@@ -237,21 +280,27 @@ public class HapticFeedbackController : MonoBehaviour
 
     private void RecordWaterLost(float amount, bool continuous)
     {
-        if (!continuous || amount <= 0f) return;
-        flowSamples.Enqueue(new FlowSample { time = Time.time, amount = amount });
+        if (!continuous || amount <= 0f)
+        {
+            return;
+        }
+        flowSamples.Enqueue(new FlowSample(Time.time, amount));
         lastFlowLossTime = Time.time;
     }
 
     private void UpdateFlow()
     {
         float now = Time.time;
-        while (flowSamples.Count > 0 && flowSamples.Peek().time < now - flowRateWindow)
+        while (flowSamples.Count > 0 && flowSamples.Peek().SampleTime < now - flowRateWindow)
         {
             flowSamples.Dequeue();
         }
 
         float recentLoss = 0f;
-        foreach (FlowSample sample in flowSamples) recentLoss += sample.amount;
+        foreach (FlowSample sample in flowSamples)
+        {
+            recentLoss += sample.Amount;
+        }
         FlowRate = recentLoss / flowRateWindow;
 
         bool running = now - lastFlowLossTime <= flowStopGrace;
@@ -273,7 +322,10 @@ public class HapticFeedbackController : MonoBehaviour
             }
         }
 
-        if (!flowActive || !flowHaptics || now < nextFlowPulseTime || !CanSendFlow(now)) return;
+        if (!flowActive || !flowHaptics || now < nextFlowPulseTime || !CanSendFlow(now))
+        {
+            return;
+        }
         nextFlowPulseTime = now + flowPulseInterval;
         float strength = Mathf.Lerp(flowMinStrength, flowMaxStrength, Mathf.Clamp01(FlowRate / flowRateForMax));
         if (waterSfx != null && waterSfx.isActiveAndEnabled && flowAudioModulation > 0f &&
@@ -293,7 +345,10 @@ public class HapticFeedbackController : MonoBehaviour
     private void SendEvent(float frequencyHz, float strength, int durationMs)
     {
         eventBusyUntil = Time.time + durationMs / 1000f;
-        if (Layered) StopPulseAudio();
+        if (Layered)
+        {
+            StopPulseAudio();
+        }
         atomBridge?.SendVibration(frequencyHz, strength, durationMs);
     }
 
@@ -311,7 +366,10 @@ public class HapticFeedbackController : MonoBehaviour
 
     private void StopPulseAudio()
     {
-        if (tremorAudioStarted && waterSfx != null) waterSfx.StopTremorAudio();
+        if (tremorAudioStarted && waterSfx != null)
+        {
+            waterSfx.StopTremorAudio();
+        }
         tremorAudioStarted = false;
     }
 
@@ -327,15 +385,27 @@ public class HapticFeedbackController : MonoBehaviour
 
     public void PlayStageWarning(bool isDoor)
     {
-        if (tremorActive) return;
-        if (isDoor) SendEvent(200f, 0.2f, 120);
-        else SendEvent(120f, 0.35f, 200);
+        if (tremorActive)
+        {
+            return;
+        }
+        if (isDoor)
+        {
+            SendEvent(200f, 0.2f, 120);
+        }
+        else
+        {
+            SendEvent(120f, 0.35f, 200);
+        }
     }
 
     public void PlaySpillFeedback(float shakeAmount)
     {
         // 小さな衝撃で課題の震えのリズムを中断しない。
-        if (tremorActive) return;
+        if (tremorActive)
+        {
+            return;
+        }
         float t = Mathf.InverseLerp(4f, 16f, shakeAmount);
         float strength = Mathf.Lerp(0.19f, 0.55f, t);
         int durationMs = (int)Mathf.Lerp(120f, 300f, t);

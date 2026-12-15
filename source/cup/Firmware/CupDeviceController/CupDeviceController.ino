@@ -74,13 +74,20 @@ constexpr uint32_t WARN_LEASE_MS = 1100;
 constexpr uint32_t RESULT_HOLD_MS = 850;
 
 Adafruit_NeoPixel matrix(MATRIX_COUNT, MATRIX_PIN, NEO_GRB + NEO_KHZ800);
-enum class ChallengeLed { Idle, Warning, Failed, Success };
+enum class ChallengeLed
+{
+    Idle,
+    Warning,
+    Failed,
+    Success
+};
 ChallengeLed challengeLed = ChallengeLed::Idle;
 uint32_t cueStartedMs = 0;
 uint32_t lastWarnMs = 0;
 
 // 層の振動の状態（添字1 = 手の震え、2 = 水の流れ）
-struct HapticLayer {
+struct HapticLayer
+{
     bool active;
     float strength;
     unsigned long endTime;
@@ -92,49 +99,67 @@ unsigned long eventEndTime = 0;
 bool eventPlaying = false;
 
 // 色も表示範囲も同じなら、LEDへの再送を省く。
-void drawMatrix(uint32_t color, bool statusOnly) {
+void drawMatrix(uint32_t color, bool statusOnly)
+{
     static uint32_t previousColor = 0xffffffffUL;
     static bool previousStatusOnly = false;
     if (color == previousColor && statusOnly == previousStatusOnly)
+    {
         return;
+    }
 
     previousColor = color;
     previousStatusOnly = statusOnly;
 
-    if (statusOnly) {
+    if (statusOnly)
+    {
         matrix.clear();
         matrix.setPixelColor(MATRIX_COUNT / 2, color);
-    } else {
+    }
+    else
+    {
         matrix.fill(color);
     }
     matrix.show();
 }
 
-void expireChallengeLed(uint32_t now) {
+void expireChallengeLed(uint32_t now)
+{
     // 経過時間で比較するため millis() の折り返しをまたいでも期限は変わらない。
     if (challengeLed == ChallengeLed::Warning && now - lastWarnMs >= WARN_LEASE_MS)
+    {
         challengeLed = ChallengeLed::Idle;
+    }
     if ((challengeLed == ChallengeLed::Failed || challengeLed == ChallengeLed::Success) &&
         now - cueStartedMs >= RESULT_HOLD_MS)
+    {
         challengeLed = ChallengeLed::Idle;
+    }
 }
 
-void handleLedCommand(const char* command) {
+void handleLedCommand(const char* command)
+{
     uint32_t now = millis();
     expireChallengeLed(now);
 
-    if (strcmp(command, "LED,OFF") == 0) {
+    if (strcmp(command, "LED,OFF") == 0)
+    {
         challengeLed = ChallengeLed::Idle;
         return;
     }
 
-    if (strcmp(command, "LED,WARN") == 0) {
+    if (strcmp(command, "LED,WARN") == 0)
+    {
         // 結果を表示している間は後着の警告を捨てる。警告を再受信しても点滅周期は維持する。
         if (challengeLed == ChallengeLed::Failed || challengeLed == ChallengeLed::Success)
+        {
             return;
+        }
 
         if (challengeLed != ChallengeLed::Warning)
+        {
             cueStartedMs = now;
+        }
 
         lastWarnMs = now;
         challengeLed = ChallengeLed::Warning;
@@ -143,35 +168,54 @@ void handleLedCommand(const char* command) {
 
     ChallengeLed next;
     if (strcmp(command, "LED,OK") == 0)
+    {
         next = ChallengeLed::Success;
+    }
     else if (strcmp(command, "LED,FAIL") == 0)
+    {
         next = ChallengeLed::Failed;
+    }
     else
+    {
         return;
+    }
 
     // 同じ結果の再送で表示時間が延びないよう、状態が変わったときだけ開始時刻を更新する。
-    if (next != challengeLed) {
+    if (next != challengeLed)
+    {
         challengeLed = next;
         cueStartedMs = now;
     }
 }
 
-void updateStatusLed() {
+void updateStatusLed()
+{
     uint32_t now = millis();
     expireChallengeLed(now);
 
     if (!wifiReady || !imuUdpReady || !hapticUdpReady)
+    {
         challengeLed = ChallengeLed::Idle;
+    }
 
-    if (challengeLed != ChallengeLed::Idle) {
+    if (challengeLed != ChallengeLed::Idle)
+    {
         uint32_t color = 0; // 警告点滅の消灯期間
-        if (challengeLed == ChallengeLed::Warning) {
+        if (challengeLed == ChallengeLed::Warning)
+        {
             if (((now - cueStartedMs) / WARN_HALF_PERIOD_MS) % 2 == 0)
+            {
                 color = matrix.Color(255, 96, 0);
-        } else if (challengeLed == ChallengeLed::Failed)
+            }
+        }
+        else if (challengeLed == ChallengeLed::Failed)
+        {
             color = matrix.Color(255, 0, 0);
+        }
         else
+        {
             color = matrix.Color(0, 0, 255);
+        }
 
         drawMatrix(color, false);
         return;
@@ -179,15 +223,25 @@ void updateStatusLed() {
 
     uint32_t statusColor;
     if (!speakerReady)
+    {
         statusColor = matrix.Color(255, 0, 255);
+    }
     else if (!imuReady)
+    {
         statusColor = matrix.Color(255, 255, 0);
+    }
     else if (!wifiReady)
+    {
         statusColor = matrix.Color(255, 0, 0);
+    }
     else if (!imuUdpReady || !hapticUdpReady)
+    {
         statusColor = matrix.Color(255, 96, 0);
-    else {
-        if (now - lastLedTime >= LED_CHANGE_MS) {
+    }
+    else
+    {
+        if (now - lastLedTime >= LED_CHANGE_MS)
+        {
             lastLedTime = now;
             ledBluePhase = !ledBluePhase;
         }
@@ -198,7 +252,8 @@ void updateStatusLed() {
 }
 
 // M5UnifiedのSpeaker機能でhapStakを初期化する。
-bool initializeHapStak() {
+bool initializeHapStak()
+{
     M5.Speaker.end();
 
     auto speakerConfig = M5.Speaker.config();
@@ -212,7 +267,8 @@ bool initializeHapStak() {
     speakerConfig.i2s_port = I2S_NUM_0;
     M5.Speaker.config(speakerConfig);
 
-    if (!M5.Speaker.begin()) {
+    if (!M5.Speaker.begin())
+    {
         Serial.println("ERROR: hapStak Speaker.begin failed");
         return false;
     }
@@ -224,13 +280,16 @@ bool initializeHapStak() {
     return true;
 }
 
-void constrainTone(float& frequencyHz, uint32_t& durationMs) {
+void constrainTone(float& frequencyHz, uint32_t& durationMs)
+{
     frequencyHz = constrain(frequencyHz, 20.0f, 500.0f);
     durationMs = constrain(durationMs, 20UL, 1000UL);
 }
 
-void stopLayers() {
-    for (uint8_t i = 1; i <= 2; ++i) {
+void stopLayers()
+{
+    for (uint8_t i = 1; i <= 2; ++i)
+    {
         layers[i].active = false;
         layers[i].strength = 0.0f;
     }
@@ -240,11 +299,14 @@ void stopLayers() {
 }
 
 // 手の震えと水流は別チャンネルで鳴らし、同じ振動子へ出力する。
-void applyLayerMix() {
+void applyLayerMix()
+{
     unsigned long now = millis();
 
-    for (uint8_t i = 1; i <= 2; ++i) {
-        if (layers[i].active && (long)(now - layers[i].endTime) >= 0) {
+    for (uint8_t i = 1; i <= 2; ++i)
+    {
+        if (layers[i].active && (long)(now - layers[i].endTime) >= 0)
+        {
             layers[i].active = false;
         }
     }
@@ -252,12 +314,14 @@ void applyLayerMix() {
     float tremor = layers[1].active ? layers[1].strength : 0.0f;
     float flow = layers[2].active ? layers[2].strength : 0.0f;
 
-    if (tremor <= 0.0f && flow <= 0.0f) {
+    if (tremor <= 0.0f && flow <= 0.0f)
+    {
         return;
     }
 
     float cap = constrain(layerCap, 0.0f, 1.0f);
-    if (cap <= 0.0f) {
+    if (cap <= 0.0f)
+    {
         M5.Speaker.setVolume(0);
         return;
     }
@@ -277,8 +341,10 @@ void applyLayerMix() {
             FULL_CHANNEL_VOLUME * scale * flow / cap, 0.0f, 255.0f))));
 }
 
-bool playVibration(float frequencyHz, float strength, uint32_t durationMs) {
-    if (!speakerReady) {
+bool playVibration(float frequencyHz, float strength, uint32_t durationMs)
+{
+    if (!speakerReady)
+    {
         Serial.println("ERROR: hapStak unavailable");
         return false;
     }
@@ -294,13 +360,16 @@ bool playVibration(float frequencyHz, float strength, uint32_t durationMs) {
     M5.Speaker.setVolume(volume);
 
     bool accepted = M5.Speaker.tone(frequencyHz, durationMs, EVENT_CHANNEL, true);
-    if (accepted) {
+    if (accepted)
+    {
         eventPlaying = true;
         eventEndTime = millis() + durationMs;
 
         Serial.printf("Vibration: %.1f Hz / %.2f / %lu ms / volume %u\n",
                       frequencyHz, strength, static_cast<unsigned long>(durationMs), volume);
-    } else {
+    }
+    else
+    {
         Serial.println("ERROR: vibration request failed");
     }
 
@@ -308,12 +377,15 @@ bool playVibration(float frequencyHz, float strength, uint32_t durationMs) {
 }
 
 // 成功・失敗などの合図が終わるまでは、連続的な震えや水流で上書きしない。
-bool playLayer(int layer, float frequencyHz, float strength, uint32_t durationMs, float cap) {
-    if (!speakerReady || layer < 1 || layer > 2) {
+bool playLayer(int layer, float frequencyHz, float strength, uint32_t durationMs, float cap)
+{
+    if (!speakerReady || layer < 1 || layer > 2)
+    {
         return false;
     }
 
-    if (eventPlaying) {
+    if (eventPlaying)
+    {
         return false;
     }
 
@@ -329,41 +401,50 @@ bool playLayer(int layer, float frequencyHz, float strength, uint32_t durationMs
     return M5.Speaker.tone(frequencyHz, durationMs, layer == 1 ? TREMOR_CHANNEL : FLOW_CHANNEL, true);
 }
 
-void updateHapticMix() {
-    if (eventPlaying && (long)(millis() - eventEndTime) >= 0) {
+void updateHapticMix()
+{
+    if (eventPlaying && (long)(millis() - eventEndTime) >= 0)
+    {
         eventPlaying = false;
     }
 
     bool expired = false;
     unsigned long now = millis();
 
-    for (uint8_t i = 1; i <= 2; ++i) {
-        if (layers[i].active && (long)(now - layers[i].endTime) >= 0) {
+    for (uint8_t i = 1; i <= 2; ++i)
+    {
+        if (layers[i].active && (long)(now - layers[i].endTime) >= 0)
+        {
             expired = true;
         }
     }
 
     // 片方の層が終わったら、残った層を単独の強さに戻す。
-    if (expired) {
+    if (expired)
+    {
         applyLayerMix();
     }
 }
 
 // 起動時・ボタン操作・TEST命令で使用する確認用の振動。
-void playTestVibration() {
+void playTestVibration()
+{
     playVibration(150.0f, 0.22f, 250);
 }
 
 // 振動とLEDで同じ受信ポートを使うため、先頭のコマンド名で処理を振り分ける。
-void handleHapticCommand(char* command) {
+void handleHapticCommand(char* command)
+{
     command[strcspn(command, "\r\n")] = '\0';
 
-    if (strncmp(command, "LED,", 4) == 0) {
+    if (strncmp(command, "LED,", 4) == 0)
+    {
         handleLedCommand(command);
         return;
     }
 
-    if (strcmp(command, "TEST") == 0) {
+    if (strcmp(command, "TEST") == 0)
+    {
         playTestVibration();
         return;
     }
@@ -372,14 +453,16 @@ void handleHapticCommand(char* command) {
     float strength = 0.0f;
     unsigned long durationMs = 0;
 
-    if (strncmp(command, "VIBL,", 5) == 0) {
+    if (strncmp(command, "VIBL,", 5) == 0)
+    {
         int layer = 0;
         // VIBLの5番目の値は任意。省略時の上限は1.0。
         float cap = 1.0f;
 
         int parsed = sscanf(command, "VIBL,%d,%f,%f,%lu,%f",
                             &layer, &frequencyHz, &strength, &durationMs, &cap);
-        if (parsed < 4) {
+        if (parsed < 4)
+        {
             Serial.println("ERROR: invalid layered haptic command");
             return;
         }
@@ -393,7 +476,8 @@ void handleHapticCommand(char* command) {
     Serial.println(command);
 
     int parsed = sscanf(command, "VIB,%f,%f,%lu", &frequencyHz, &strength, &durationMs);
-    if (parsed != 3) {
+    if (parsed != 3)
+    {
         Serial.println("ERROR: invalid haptic command");
         return;
     }
@@ -401,21 +485,26 @@ void handleHapticCommand(char* command) {
     playVibration(frequencyHz, strength, static_cast<uint32_t>(durationMs));
 }
 
-void receiveHapticCommand() {
-    if (!hapticUdpReady) {
+void receiveHapticCommand()
+{
+    if (!hapticUdpReady)
+    {
         return;
     }
 
     // 震えと水流の指示を同じ周期に処理できるよう、1回で最大8パケットを読む。
-    for (int i = 0; i < 8; ++i) {
+    for (int i = 0; i < 8; ++i)
+    {
         int packetSize = hapticUdp.parsePacket();
-        if (packetSize <= 0) {
+        if (packetSize <= 0)
+        {
             return;
         }
 
         char command[96];
         int length = hapticUdp.read(command, sizeof(command) - 1);
-        if (length <= 0) {
+        if (length <= 0)
+        {
             continue;
         }
 
@@ -425,12 +514,15 @@ void receiveHapticCommand() {
 }
 
 // 加速度・角速度を取得し、UnityへUDPで送信する。
-void sendImuData() {
-    if (!wifiReady || !imuReady || !imuUdpReady) {
+void sendImuData()
+{
+    if (!wifiReady || !imuReady || !imuUdpReady)
+    {
         return;
     }
 
-    if (millis() - lastImuSendTime < IMU_SEND_INTERVAL_MS) {
+    if (millis() - lastImuSendTime < IMU_SEND_INTERVAL_MS)
+    {
         return;
     }
 
@@ -447,19 +539,22 @@ void sendImuData() {
     snprintf(message, sizeof(message), "%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,LED1",
              ax, ay, az, gx, gy, gz);
 
-    if (!imuUdp.beginPacket(UNITY_IP, UNITY_IMU_PORT)) {
+    if (!imuUdp.beginPacket(UNITY_IP, UNITY_IMU_PORT))
+    {
         Serial.println("ERROR: IMU UDP beginPacket failed");
         return;
     }
 
     imuUdp.write(reinterpret_cast<const uint8_t*>(message), strlen(message));
 
-    if (!imuUdp.endPacket()) {
+    if (!imuUdp.endPacket())
+    {
         Serial.println("ERROR: IMU UDP endPacket failed");
     }
 }
 
-void startWiFi() {
+void startWiFi()
+{
     Serial.print("Connecting to Wi-Fi: ");
     Serial.println(WIFI_SSID);
     WiFi.mode(WIFI_STA);
@@ -468,9 +563,12 @@ void startWiFi() {
 }
 
 // Wi-Fiの接続状態に応じてUDPソケットと再接続を管理する。
-void updateNetwork() {
-    if (WiFi.status() == WL_CONNECTED) {
-        if (!wifiReady) {
+void updateNetwork()
+{
+    if (WiFi.status() == WL_CONNECTED)
+    {
+        if (!wifiReady)
+        {
             wifiReady = true;
 
             Serial.println();
@@ -483,24 +581,32 @@ void updateNetwork() {
             Serial.println(UNITY_IMU_PORT);
         }
 
-        if (!imuUdpReady) {
-            if (imuUdp.begin(ATOM_IMU_LOCAL_PORT)) {
+        if (!imuUdpReady)
+        {
+            if (imuUdp.begin(ATOM_IMU_LOCAL_PORT))
+            {
                 imuUdpReady = true;
 
                 Serial.print("IMU UDP ready. Local port: ");
                 Serial.println(ATOM_IMU_LOCAL_PORT);
-            } else {
+            }
+            else
+            {
                 Serial.println("ERROR: IMU UDP initialization failed");
             }
         }
 
-        if (!hapticUdpReady) {
-            if (hapticUdp.begin(ATOM_HAPTIC_PORT)) {
+        if (!hapticUdpReady)
+        {
+            if (hapticUdp.begin(ATOM_HAPTIC_PORT))
+            {
                 hapticUdpReady = true;
 
                 Serial.print("Haptic UDP listening: ");
                 Serial.println(ATOM_HAPTIC_PORT);
-            } else {
+            }
+            else
+            {
                 Serial.println("ERROR: Haptic UDP initialization failed");
             }
         }
@@ -509,7 +615,8 @@ void updateNetwork() {
     }
 
     // 切断時は接続状態を解除し、両方のUDPソケットを閉じる。
-    if (wifiReady || imuUdpReady || hapticUdpReady) {
+    if (wifiReady || imuUdpReady || hapticUdpReady)
+    {
         wifiReady = false;
         imuUdpReady = false;
         hapticUdpReady = false;
@@ -522,7 +629,8 @@ void updateNetwork() {
         challengeLed = ChallengeLed::Idle;
     }
 
-    if (millis() - lastReconnectTime >= WIFI_RECONNECT_MS) {
+    if (millis() - lastReconnectTime >= WIFI_RECONNECT_MS)
+    {
         lastReconnectTime = millis();
 
         Serial.println("Retrying Wi-Fi...");
@@ -532,8 +640,10 @@ void updateNetwork() {
 }
 
 // 1秒ごとに初期化・接続・再生状態をシリアル出力する。
-void printStatus() {
-    if (millis() - lastStatusTime < 1000) {
+void printStatus()
+{
+    if (millis() - lastStatusTime < 1000)
+    {
         return;
     }
 
@@ -551,7 +661,8 @@ void printStatus() {
         layers[2].active ? layers[2].strength : 0.0f);
 }
 
-void setup() {
+void setup()
+{
     Serial.begin(115200);
     delay(1500);
 
@@ -573,9 +684,12 @@ void setup() {
     Serial.println("LED initialized");
 
     imuReady = M5.Imu.isEnabled();
-    if (imuReady) {
+    if (imuReady)
+    {
         Serial.println("IMU ready");
-    } else {
+    }
+    else
+    {
         Serial.println("ERROR: IMU unavailable");
     }
 
@@ -583,7 +697,8 @@ void setup() {
     startWiFi();
 
     delay(1000);
-    if (speakerReady) {
+    if (speakerReady)
+    {
         playTestVibration();
     }
 
@@ -591,7 +706,8 @@ void setup() {
     Serial.println("ATOM button = test vibration");
 }
 
-void loop() {
+void loop()
+{
     M5.update();
     updateNetwork();
     sendImuData();
@@ -599,7 +715,8 @@ void loop() {
     updateHapticMix();
     updateStatusLed();
 
-    if (M5.BtnA.wasPressed()) {
+    if (M5.BtnA.wasPressed())
+    {
         playTestVibration();
     }
 

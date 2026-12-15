@@ -26,7 +26,7 @@ public class ImuInputSelector : MonoBehaviour
         if (mockProvider != null) mockProvider.enabled = !real;
 
         MonoBehaviour provider = real ? (MonoBehaviour)atomBridge : mockProvider;
-        if (calibration != null) calibration.providerSource = provider;
-        if (haptic != null) haptic.atomBridge = real ? atomBridge : null;
+        if (calibration != null) calibration.SetProviderSource(provider);
+        if (haptic != null) haptic.AtomBridge = real ? atomBridge : null;
     }
 }

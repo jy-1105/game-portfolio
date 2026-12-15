@@ -110,7 +110,7 @@ $$("[data-line]").forEach(async link => {
     try {
       let source = codeCache.get(url) || window.fileSources?.[url];
       if (!source) {
-        const response = await fetch(url,{signal:request.signal});
+        const response = await fetch(url+"?v=20261215e",{signal:request.signal});
         if(!response.ok) throw new Error("HTTP " + response.status);
         source = await response.text();
         codeCache.set(url,source);

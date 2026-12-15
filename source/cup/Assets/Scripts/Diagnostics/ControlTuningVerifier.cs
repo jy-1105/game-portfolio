@@ -50,7 +50,7 @@ public class ControlTuningVerifier : MonoBehaviour
         loads++;
         foreach (GameObject root in loaded.GetRootGameObjects())
         {
-            foreach (ImuCalibration c in root.GetComponentsInChildren<ImuCalibration>(true)) c.providerSource = null;
+            foreach (ImuCalibration c in root.GetComponentsInChildren<ImuCalibration>(true)) c.SetProviderSource(null);
             foreach (AtomUdpBridge b in root.GetComponentsInChildren<AtomUdpBridge>(true)) b.enabled = false;
         }
     }
@@ -103,8 +103,8 @@ public class ControlTuningVerifier : MonoBehaviour
         yield return Real(0.5f);
 
         yield return Range();
-        float threshold = judge.balance.strongTiltThreshold;
-        float hold = judge.balance.successHoldTime;
+        float threshold = judge.Balance.strongTiltThreshold;
+        float hold = judge.Balance.successHoldTime;
         Write("INFO spill angle " + threshold + " deg, hold " + hold + " s, grace " + graceField.GetValue(judge));
 
         // 短い震えとして、0.5秒ごとに0.08秒だけ閾値を超える。

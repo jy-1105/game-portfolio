@@ -44,7 +44,7 @@ public class MenuFocusShakeVerifier : MonoBehaviour
         loads++;
         foreach (GameObject root in loaded.GetRootGameObjects())
         {
-            foreach (ImuCalibration c in root.GetComponentsInChildren<ImuCalibration>(true)) c.providerSource = null;
+            foreach (ImuCalibration c in root.GetComponentsInChildren<ImuCalibration>(true)) c.SetProviderSource(null);
             foreach (AtomUdpBridge b in root.GetComponentsInChildren<AtomUdpBridge>(true)) b.enabled = false;
         }
     }
@@ -150,7 +150,7 @@ public class MenuFocusShakeVerifier : MonoBehaviour
         var state = FindObjectOfType<GameStateManager>();
         var pause = FindObjectOfType<PauseMenuController>();
         var panel = pause != null && pause.menuRoot != null ? pause.menuRoot.GetComponent<CupShakeSubmitPanel>() : null;
-        Check("pause menu has the shake panel", panel != null && panel.menu != null);
+        Check("pause menu has the shake panel", panel != null && panel.HasMenu);
         if (state == null || panel == null) yield break;
         yield return Begin(state);
 
@@ -161,7 +161,7 @@ public class MenuFocusShakeVerifier : MonoBehaviour
         state.TogglePause();
         yield return Real(0.05f);
         Check("pause menu open", state.State == GamePlayState.Paused && pause.menuRoot.activeInHierarchy);
-        Check("shake legend shown", panel.hint != null && panel.hint.gameObject.activeInHierarchy);
+        Check("shake legend shown", panel.IsHintVisible);
         int before = loads;
         float openedAt = Time.realtimeSinceStartup;
         yield return Shake(8); // メニューを開いた直後の揺れが誤決定につながらないかを調べる。

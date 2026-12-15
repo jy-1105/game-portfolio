@@ -5,14 +5,14 @@ using UnityEngine;
 public class CupCorrectionJudge : MonoBehaviour
 {
     [Header("参照")]
-    public CupDisturbanceSystem disturbance;
-    public ImuCalibration calibration;
-    public WaterSystem waterSystem;
-    public GameStateManager gameStateManager;
+    [SerializeField] private CupDisturbanceSystem disturbance;
+    [SerializeField] private ImuCalibration calibration;
+    [SerializeField] private WaterSystem waterSystem;
+    [SerializeField] private GameStateManager gameStateManager;
     [Tooltip("判定に使う時間・角度・失敗時の減水量")]
-    public GameBalance balance;
+    [SerializeField] private GameBalance balance;
     [Tooltip("ステージの傾きを加える ICupExternalTilt コンポーネント（任意）")]
-    public MonoBehaviour externalTiltSource;
+    [SerializeField] private MonoBehaviour externalTiltSource;
 
     [Header("判定")]
     [Tooltip("プレイヤーの傾きにかける倍率")]
@@ -29,6 +29,10 @@ public class CupCorrectionJudge : MonoBehaviour
     [Min(0f)] [SerializeField] private float turnSpillReliefSeconds = 1.2f;
     [Tooltip("方向転換直後のチャレンジ中に、こぼれる量に掛ける倍率（1で通常どおり）。")]
     [Range(0f, 1f)] [SerializeField] private float turnSpillReliefScale = 0.3f;
+
+    public CupDisturbanceSystem Disturbance => disturbance;
+    public GameBalance Balance => balance;
+    public GamePlayState? CurrentState => gameStateManager != null ? gameStateManager.State : (GamePlayState?)null;
 
     public event Action OnCorrectionSuccess;
     public event Action OnCorrectionFailed;
@@ -57,6 +61,18 @@ public class CupCorrectionJudge : MonoBehaviour
 
     [Obsolete("HoldProgress を使用してください。")]
     public float RimShimmerHold01 => HoldProgress;
+
+    public void Configure(CupDisturbanceSystem disturbance, WaterSystem waterSystem,
+        ImuCalibration calibration, GameStateManager gameStateManager, GameBalance balance)
+    {
+        this.disturbance = disturbance;
+        this.waterSystem = waterSystem;
+        this.calibration = calibration;
+        this.gameStateManager = gameStateManager;
+        this.balance = balance;
+    }
+
+    public void SetExternalTiltSource(MonoBehaviour source) => externalTiltSource = source;
 
     // 参照は生成後に設定されるため、Start で購読する。
     private void Start()

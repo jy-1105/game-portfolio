@@ -149,12 +149,8 @@ namespace CupCaper.Practice
             disturbance.gameStateManager = state;
             disturbance.SetSuppressed(true);
             judge = systems.AddComponent<CupCorrectionJudge>();
-            judge.gameStateManager = state;
-            judge.waterSystem = water;
-            judge.calibration = calibration;
-            judge.balance = balance;
-            judge.disturbance = disturbance;
-            judge.externalTiltSource = this;
+            judge.Configure(disturbance, water, calibration, state, balance);
+            judge.SetExternalTiltSource(this);
             hudController.judge = judge;
             hudController.uiManager = state.uiManager;
 
@@ -200,11 +196,8 @@ namespace CupCaper.Practice
         HapticFeedbackController AddFeedback(GameObject systems, AtomUdpBridge bridge)
         {
             var haptic = systems.AddComponent<HapticFeedbackController>();
-            haptic.atomBridge = bridge;
-            haptic.judge = judge;
-            haptic.disturbance = disturbance;
-            haptic.cupController = cup;
-            haptic.waterSystem = water;
+            haptic.AtomBridge = bridge;
+            haptic.Configure(disturbance, judge, water, cup);
 
             waterSounds = systems.GetComponent<CupWaterSfxPlayer>();
             waterAudio = systems.AddComponent<CupWaterSfxBridge>();

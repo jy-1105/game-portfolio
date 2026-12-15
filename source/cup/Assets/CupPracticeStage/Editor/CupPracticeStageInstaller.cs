@@ -98,7 +98,7 @@ namespace CupCaper.Practice.Editor
                 SetLabel(pause.retryButton, "もう一度");
                 SetLabel(pause.titleButton, "タイトルへ");
                 foreach (var shake in pauseRoot.GetComponentsInChildren<CupShakeSubmitPanel>(true))
-                    shake.menu = gestureMenu;
+                    shake.SetMenu(gestureMenu);
 
                 // ポーズ画面を複製し、ディレクターが制御する練習終了画面として使う。
                 Transform existing = pauseRoot.transform.Find(CompleteOverlayName);
@@ -109,14 +109,14 @@ namespace CupCaper.Practice.Editor
                 var completeShake = complete.GetComponent<CupShakeSubmitPanel>();
                 if (completeShake)
                 {
-                    completeShake.menu = gestureMenu;
-                    completeShake.panel = complete.GetComponent<CanvasGroup>();
+                    completeShake.SetMenu(gestureMenu);
+                    completeShake.SetPanel(complete.GetComponent<CanvasGroup>());
                 }
                 // 通常は終了画面を表示するとポーズ画面は無効になる。
                 // 両方が表示された場合に備え、ポーズ画面側の決定操作を無効にする。
                 var pauseShake = pauseOverlay.GetComponent<CupShakeSubmitPanel>();
                 if (pauseShake && completeShake)
-                    pauseShake.blockers = new[] { complete.GetComponent<CanvasGroup>() };
+                    pauseShake.SetBlockers(new[] { complete.GetComponent<CanvasGroup>() });
 
                 Button retry = FindButton(complete, pause.retryButton.name);
                 Button title = FindButton(complete, pause.titleButton.name);

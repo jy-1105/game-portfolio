@@ -50,10 +50,9 @@ public static class AtomChallengeLedChecks
                     var disturbance = root.AddComponent<CupDisturbanceSystem>();
                     var water = root.AddComponent<WaterSystem>();
                     var judge = root.AddComponent<CupCorrectionJudge>();
-                    judge.disturbance = disturbance;
-                    judge.waterSystem = water;
+                    judge.Configure(disturbance, water, calibration: null, gameStateManager: null, balance: null);
                     var haptic = root.AddComponent<HapticFeedbackController>();
-                    haptic.atomBridge = bridge;
+                    haptic.AtomBridge = bridge;
                     var spill = root.AddComponent<SpillEffectController>();
                     spill.gameStateManager = state;
                     spill.disturbance = disturbance;

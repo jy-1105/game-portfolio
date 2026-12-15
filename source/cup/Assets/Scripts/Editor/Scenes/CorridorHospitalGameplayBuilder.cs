@@ -110,7 +110,7 @@ public static class CorridorHospitalGameplayBuilder
         doorCloser.closeClip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Game/Stages/Hospital/CorridorHospital/Audio/DoorMotor.wav");
 
         var judge = Object.FindObjectOfType<CupCorrectionJudge>(true);
-        judge.externalTiltSource = bridge;
+        judge.SetExternalTiltSource(bridge);
         EditorUtility.SetDirty(judge);
 
         var results = manager.GetComponent<GameResultPresenter>();

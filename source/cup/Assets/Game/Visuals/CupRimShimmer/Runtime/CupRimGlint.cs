@@ -60,14 +60,14 @@ namespace CupRimShimmer
         void Bind()
         {
             if (controller == null || controller.judge == null || controller.gameStateManager == null ||
-                controller.judge.disturbance == null) return;
+                controller.judge.Disturbance == null) return;
             if (rim == null && !CreateRim()) return;
-            if (judge == controller.judge && disturbance == controller.judge.disturbance) return;
+            if (judge == controller.judge && disturbance == controller.judge.Disturbance) return;
 
             Unsubscribe();
             Hide();
             judge = controller.judge;
-            disturbance = judge.disturbance;
+            disturbance = judge.Disturbance;
             disturbance.OnDisturbanceStart += Begin;
             disturbance.OnDisturbanceEnd += End;
             judge.OnCorrectionSuccess += Success;
