@@ -10,7 +10,7 @@
   <meta property="og:description" content="実物のカップで水を運ぶ卒業研究と、寿司を握って投げるVRゲーム。">
   <meta property="og:image" content="https://jy-1105.github.io/game-portfolio/media/cup.jpg">
   <link rel="icon" href="pad.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261215f">
+  <link rel="stylesheet" href="style.css?v=20261215g">
   <script defer src="app.js?v=20261215e"></script>
 </head>
 <body id="top">
@@ -42,7 +42,8 @@
       <div class="intro-copy">
         <div class="eyebrow">GAME PROGRAMMER PORTFOLIO</div>
         <h1>沈 周用<span>ゲームプログラマー志望</span></h1>
-        <p><svg><use href="#hat"/></svg><span class="school">東海大学 情報理工学部 情報メディア学科</span><span class="grad">2027年卒業予定</span></p>
+        <p class="focus">プレイヤーの操作とUIの実装に取り組んでいます。</p>
+        <p class="education"><svg><use href="#hat"/></svg><span class="school">東海大学 情報理工学部 情報メディア学科</span><span class="grad">2027年卒業予定</span></p>
       </div>
       <img class="art" src="character.svg" alt="" width="450" height="198">
     </div>
@@ -115,7 +116,16 @@
           <p>同じ方向に傾けても、持ち方でセンサーの向きが変わります。そこで、握ったままカップを画面に向けて傾けてもらい、その方向をゲーム内の「前」に設定します。</p>
           <a class="clip" href="media/cup.mp4?v=20261215d#t=24" data-video="cup" data-start="24"><svg><use href="#play"/></svg>持ち方の調整を見る <time>0:24</time></a>
         </div>
-        <figure><img loading="lazy" src="media/device.jpg" width="904" height="680" alt="センサーと振動ユニットを組み込んだカップ型デバイス"><figcaption>ATOM Matrix と hapStak を使ったカップ型デバイス</figcaption></figure>
+        <div class="device-photos">
+          <figure>
+            <img loading="lazy" src="media/device.jpg?v=20261215g" width="568" height="896" alt="透明なカップの側面に固定したATOM Matrixと接続ケーブル">
+            <figcaption>側面のATOM Matrix</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" src="media/grip.jpg" width="1080" height="1846" alt="デバイスを取り付けたカップを右手で握った様子">
+            <figcaption>実際の持ち方</figcaption>
+          </figure>
+        </div>
       </div>
       <dl class="roles"><dt>卒業研究題目</dt><dd>カップ型デバイスを用いた手の震えを伴う水運びゲームの制作</dd>
       <dt>担当</dt><dd>企画、デバイスの製作、ゲーム全体の実装。室内の3Dモデルと水のシェーダーには既存素材を使用しました。</dd>
@@ -159,7 +169,7 @@
           <p>お客さんが席に着くと、注文の品と制限時間が表示されます。間違った寿司を届けても注文は残り、時間内ならもう一度挑戦できます。</p>
           <a class="clip" href="media/sushi.mp4#t=15" data-video="sushi" data-start="15"><svg><use href="#play"/></svg>注文から配膳までを見る <time>0:15</time></a>
         </div>
-        <figure><img loading="lazy" src="media/order.jpg" width="779" height="344" alt="まぐろを注文するお客さんの頭上のアイコンと残り時間"><figcaption>お客さんの頭上に注文の品と残り時間を表示</figcaption></figure>
+        <figure><img loading="lazy" src="media/order.jpg?v=20261215g" width="575" height="374" alt="客の頭上に浮かぶサーモンの注文アイコンと、その上にある緑色の残り時間ゲージ"><figcaption>注文の品をアイコンで、残り時間をゲージで表示</figcaption></figure>
       </div>
       <dl class="roles"><dt>制作時の担当</dt><dd>注文アイコン、客の着席、注文・正誤判定、クレーマー対応を担当しました。ゲーム全体の制限時間（90秒）と注文ごとの制限時間を管理するタイマーは、どちらも私が実装しました。注文とクレーマーの処理にはメンバーが一部機能を追加しました。寿司を握って投げる操作は別のメンバーが担当しました。</dd>
       <dt>個人改修</dt><dd>2026年9〜10月に、注文の状態管理、リザルト、録画処理などを改修しました。</dd>
@@ -199,6 +209,7 @@
     <div class="profile">
       <div><h3>沈 周用 <small>SIM JUYONG</small></h3>
       <p>東海大学 情報理工学部 情報メディア学科<br>小坂研究室 ／ 2027年卒業予定</p>
+      <p class="bio">センサーの数値と手元の感覚を照らし合わせ、操作感を調整するのが得意です。初めて遊ぶ人も迷わず操作できるUIを提案し、実装したいです。</p>
       </div>
       <dl id="skills"><dt>ゲーム開発</dt><dd><span>Unity</span><span>C#</span><span>SteamVR</span></dd><dt>デバイス制御</dt><dd><span>Arduino</span><span>C/C++</span><span>ATOM Matrix</span><span>UDP通信</span></dd><dt>開発ツール</dt><dd><span>Git</span><span>GitHub</span><span>Visual Studio</span><span>VS Code</span></dd><dt>授業・個人学習</dt><dd><span>C</span><span>C++</span><span>Python</span></dd></dl>
     </div>
