@@ -1,23 +1,36 @@
-# SIM JUYONG | ゲーム制作ポートフォリオ
+# 沈 周用　ゲーム制作ポートフォリオ
 
-東海大学 情報メディア学科、2027年卒業予定。ゲームプログラマー志望の制作ポートフォリオです。
+東海大学 情報理工学部 情報メディア学科　2027年卒業予定  
+ゲームプログラマーを志望しています。プレイヤーの操作、UI、ゲーム進行に関わる実装に取り組んでいます。
 
-## 掲載作品
+**[ポートフォリオを開く](https://jy-1105.github.io/game-portfolio/)**
 
-- **VR寿司弾丸**：プレイ動画、作品説明書、担当機能、注文システムの構成と開発中に対応した問題
-- **手の震え体験ゲーム**：制作中の卒業研究。全体プレイ動画、音声付きのデバイス振動デモ、3つのギミック
+## 作品とソースコード
 
-## ソースコード
+| 作品 | プレイ動画 | 作品説明書 | 公開コード |
+| --- | --- | --- | --- |
+| [こぼさない一歩](https://jy-1105.github.io/game-portfolio/#cup-tech)　個人制作・卒業研究 | [1分43秒](https://jy-1105.github.io/game-portfolio/media/cup.mp4) | [PDF 11ページ](docs/cup.pdf) | [全187件・主な実装8件](source/cup/) |
+| [VR寿司弾丸](https://jy-1105.github.io/game-portfolio/#sushi-tech)　3名でのチーム制作 | [57秒](https://jy-1105.github.io/game-portfolio/media/sushi.mp4) | [PDF 9ページ](docs/sushi.pdf) | [全40件・主な実装5件](source/sushi/) |
 
-[VR寿司弾丸の主要ソースコード（7ファイル）](source/vr-sushi/README.md)を公開しています。各ファイルの役割と、この公開範囲に含まれないものを記載しています。
+### こぼさない一歩
 
-## 構成・更新
+実物のカップで水を運ぶゲームです。持ち方によって操作の向きがずれないように、プレイヤーが画面に向けて傾けた方向を「前」として記録します。企画、デバイスの製作、ゲームの実装を担当しました。
 
-ビルド不要の静的サイトです。文章・レイアウトは `index.html` で編集します。
-画像・動画・PDFは同じディレクトリに配置しています。
+- [握り方に合わせて基準軸を設定](source/cup/Assets/Scripts/Device/CupGripCalibration.cs#L28)
+- [方向転換後の水の減少と成否判定](source/cup/Assets/Scripts/Gameplay/Cup/CupCorrectionJudge.cs#L108)
+- [手の震えと水の流出を振動で表現](source/cup/Firmware/CupDeviceController/CupDeviceController.ino#L243)
 
-ギミック動画は進捗発表資料のGIF原本から変換しています。音声付きのデバイス動画と全体プレイ動画は、追加提出された動画を使用しています。中間発表資料をもとに操作方法・システム構成を補足しました。
+### VR寿司弾丸
 
-GitHub Pagesの公開元は `main` ブランチの `/ (root)` です。
+寿司を握り、注文したお客さんに投げて届けるVR接客アクションです。注文アイコンを頭上に表示する仕組みを提案・実装し、客の着席や注文の判定などを担当しました。完成後、個人でリプレイの録画処理などを改修しました。
 
-本WebページのデザインにはAIの支援を利用しています。各ゲームの担当範囲はページ内に記載しています。
+- [チーム制作時の担当と個人改修の範囲](source/sushi/README.md)
+- [誤配のあとも注文を受け付ける処理](source/sushi/Assets/Scripts/Customer/CustomerOrderWithTimer.cs#L122)
+- [GPU上での画像縮小と保存枠の再利用](source/sushi/Assets/Scripts/Managers/ReplayRecorder.cs#L43)
+- [Windows版のダウンロード（2026年9月公開版、SteamVR対応機器が必要）](https://github.com/jy-1105/game-portfolio/releases/download/sushi-windows-2026-09-30/VR-Sushi-Dangan-Windows.zip)
+
+## 収録範囲
+
+ゲームの開発コードを閲覧用に公開しています。チーム作品にはメンバーが実装したファイルも含みます。Unityのシーンやモデル、外部パッケージ、プロジェクト設定などは含まれていないため、このリポジトリ単体ではゲームをビルドできません。旧版の `source/vr-sushi/` は以前の資料を参照するために残しています。現在のコードは上の表からご覧ください。
+
+WebページはGitHub Pagesで公開しています。Webページのデザインと実装に生成AIを利用しています。

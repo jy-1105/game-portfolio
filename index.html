@@ -3,265 +3,193 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="東海大学・沈 周用のゲームプログラマーポートフォリオ。VR寿司弾丸と、卒業研究のカップ型デバイスを用いた手の震え体験ゲームを紹介します。">
-  <meta name="theme-color" content="#153f3b">
-  <title>沈 周用 | ゲーム制作ポートフォリオ</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23153f3b'/%3E%3Ctext x='32' y='43' text-anchor='middle' fill='white' font-family='Arial' font-size='32' font-weight='700'%3EJ%3C/text%3E%3C/svg%3E">
-  <style>
-    :root{--paper:#f6f7f8;--white:#fff;--ink:#152521;--muted:#52615c;--line:#d8dfdc;--green:#153f3b;--soft:#edf2ef}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:94px}
-    body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}
-    a{color:var(--green);text-underline-offset:4px}
-    a:hover{text-decoration-thickness:2px}
-    a:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid #285bc4;outline-offset:5px}
-    ::selection{background:#d8e9db}
-    .wrap{max-width:1160px;margin:auto;padding:0 40px}
-    .skip{position:fixed;left:16px;top:-100px;padding:10px 20px;background:var(--green);color:#fff;z-index:99}
-    .skip:focus{top:10px}
-    .topbar{position:sticky;top:0;z-index:10;background:rgba(246,247,248,.97);border-bottom:1px solid var(--line)}
-    .nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-    .brand{color:var(--ink);font-size:15px;font-weight:700;letter-spacing:.04em;text-decoration:none}
-    .navlinks{display:flex;gap:26px;font-size:14px}
-    .navlinks a{color:var(--muted);text-decoration:none;padding:10px 0}
-    .navlinks a:hover{text-decoration:underline}
-    .hero{display:grid;grid-template-columns:.85fr 1.3fr;gap:52px;align-items:center;padding:56px 0 52px}
-    .eyebrow{font-size:13px;color:var(--muted);margin:0 0 15px}
-    h1{font-size:42px;line-height:1.35;letter-spacing:.04em;margin:0 0 4px}
-    .roman{font-size:13px;letter-spacing:.12em;color:var(--muted);margin:0 0 19px}
-    .affiliation{font-size:14px;margin:0 0 19px;color:var(--muted)}
-    .intro{font-size:16px;margin:0 0 23px;line-height:1.9}
-    .links{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-    .button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 17px;border:1px solid var(--line);border-radius:4px;background:#fff;text-decoration:none;font-size:14px;font-weight:600}
-    .button:hover{background:var(--soft)}
-    .button.primary{background:var(--green);border-color:var(--green);color:#fff}
-    .button.primary:hover{background:#235a50}
-    figure{margin:0;min-width:0}
-    img,video{display:block;width:100%;height:auto;border-radius:5px;background:#14201c}
-    video{aspect-ratio:16/9;object-fit:contain}
-    .hero-media{min-width:0}
-    figcaption{font-size:12px;color:var(--muted);line-height:1.7;margin-top:9px}
-    .hero-media figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    .hero-media figcaption a{font-weight:600;font-size:13px}
-    .section{padding:42px 0;border-top:1px solid var(--line)}
-    .section-title{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin:0 0 24px}
-    h2{font-size:25px;line-height:1.5;margin:0;letter-spacing:.015em}
-    .section-title p{font-size:13px;color:var(--muted);margin:0}
-    .project{padding:32px;background:var(--white);border:1px solid var(--line);border-radius:6px;margin:0 0 28px}
-    .project:last-child{margin-bottom:0}
-    .project-meta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted);margin-bottom:12px}
-    .badge{padding:2px 8px;border-radius:3px;background:var(--soft);color:var(--green);font-weight:600}
-    .badge.dev{background:#fff4d7;color:#74500b}
-    h3{font-size:28px;line-height:1.5;margin:0 0 12px;letter-spacing:.01em}
-    .project p{margin:0 0 16px}
-    .project-overview{display:grid;grid-template-columns:1.15fr 1fr;gap:38px}
-    .description{font-size:15px;color:var(--muted)}
-    .tech{font-size:13px;color:var(--muted);margin-bottom:20px!important}
-    .role{border-left:2px solid var(--line);padding-left:24px}
-    h4{font-size:17px;margin:0 0 12px;line-height:1.7}
-    .role h4{font-size:14px}
-    .plain-list{padding-left:1.25em;margin:0;font-size:14px;line-height:1.95;color:var(--muted)}
-    .plain-list li+li{margin-top:5px}
-    .implementation{border-top:1px solid var(--line);margin-top:28px;padding-top:26px}
-    .small-label{font-size:12px!important;color:var(--green);margin-bottom:5px!important}
-    .implementation>p{font-size:14px;color:var(--muted)}
-    .implementation h4{font-size:20px}
-    .code-roles{margin:18px 0;border-top:1px solid var(--line)}
-    .code-roles>div{display:grid;grid-template-columns:235px 1fr;gap:20px;border-bottom:1px solid var(--line);padding:12px 14px;font-size:14px}
-    .code-roles dt,.code-roles dd{margin:0}
-    code{font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;color:var(--green)}
-    .code-roles dd{color:var(--muted)}
-    .note{background:var(--soft);padding:15px 18px;border-radius:4px;font-size:14px;margin-bottom:0!important}
-    details{border-top:1px solid var(--line);margin-top:24px}
-    summary{padding:16px 0 0;cursor:pointer;font-size:14px;font-weight:600;min-height:44px}
-    summary:hover{color:var(--green)}
-    .detail-body{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding-top:23px}
-    .detail-body p{font-size:14px;color:var(--muted);margin-bottom:0}
-    .research-media{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;margin:26px 0}
-    .research-media img{aspect-ratio:16/9;object-fit:contain}
-    .progress{display:grid;grid-template-columns:90px 1fr;font-size:14px;margin:0;border-top:1px solid var(--line)}
-    .progress dt,.progress dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
-    .progress dt{font-weight:600}
-    .progress dd{color:var(--muted)}
-    .skills-list{margin:0}
-    .skills-list>div{display:grid;grid-template-columns:220px 1fr;gap:28px;padding:15px 0;border-bottom:1px solid var(--line)}
-    .skills-list dt,.skills-list dd{margin:0;font-size:14px}
-    .skills-list dt{font-weight:600}
-    .skills-list dd{color:var(--muted)}
-    .about{display:grid;grid-template-columns:1fr 1fr;gap:54px}
-    .facts{display:grid;grid-template-columns:90px 1fr;margin:0;font-size:14px}
-    .facts dt,.facts dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line)}
-    .facts dt{color:var(--muted)}
-    .about-copy p{font-size:15px;color:var(--muted);margin:6px 0 18px}
-    .footer{padding:23px 0;border-top:1px solid var(--line)}
-    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:12px;color:var(--muted)}
-    @media(max-width:900px){.wrap{padding:0 28px}.hero{gap:30px;grid-template-columns:.9fr 1.1fr}h1{font-size:36px}.project{padding:26px}.project-overview{gap:26px}.about{gap:30px}}
-    @media(max-width:700px){html{scroll-padding-top:112px}.wrap{padding:0 20px}.nav{min-height:88px;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}.navlinks{width:100%;gap:0;justify-content:space-between;font-size:13px}.navlinks a{padding:8px 0}.hero{grid-template-columns:1fr;gap:28px;padding:32px 0}.hero h1{font-size:36px}.intro{max-width:500px;font-size:15px}.section{padding:32px 0}.section-title{display:block;margin-bottom:20px}.section-title p{margin-top:6px}h2{font-size:23px}h3{font-size:25px}.project{padding:22px 18px}.project-overview{grid-template-columns:1fr;gap:23px}.role{padding:18px 0 0;border-left:0;border-top:1px solid var(--line)}.implementation h4{font-size:18px}.code-roles>div{grid-template-columns:1fr;gap:3px;padding:11px 0}.detail-body{grid-template-columns:1fr;gap:22px}.research-media{grid-template-columns:1fr;gap:22px}.progress{grid-template-columns:75px 1fr;font-size:13px}.skills-list>div{grid-template-columns:1fr;gap:4px}.about{grid-template-columns:1fr;gap:22px}.footer-inner{align-items:flex-start;font-size:11px}.button{padding:9px 13px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-    @media print{.topbar{position:static}.navlinks,.skip,.links,.footer a{display:none}.wrap{max-width:none;padding:0 15px}.hero{padding:20px 0}.section{padding:20px 0}.project{break-inside:auto}details:not([open]) .detail-body{display:grid}summary{list-style:none}.research-media,.implementation{break-inside:avoid}body{font-size:12px}}
-
-    .feature-section{border-top:1px solid var(--line);margin-top:28px;padding-top:24px}
-    .feature-section>p{font-size:14px;color:var(--muted)}
-    .gameplay-media{margin:24px 0 0}
-    .gameplay-media h4{margin-bottom:12px}
-    .gameplay-media figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    .device-section{display:grid;grid-template-columns:1fr 1.1fr;gap:30px;align-items:start}
-    .device-section p{font-size:14px;color:var(--muted)}
-    .device-section .plain-list{margin-bottom:15px}
-    .gimmicks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:18px 0 26px}
-    .gimmicks h5{font-size:15px;line-height:1.6;margin:12px 0 6px}
-    .gimmicks p{font-size:13px;color:var(--muted);line-height:1.8;margin:0}
-    .gimmicks video{aspect-ratio:16/10;object-fit:contain}
-    @media(max-width:700px){.device-section,.gimmicks{grid-template-columns:1fr;gap:24px}.gimmicks video{aspect-ratio:16/9}.gameplay-media figcaption{display:block}.gameplay-media figcaption a{display:inline-block;margin-top:6px}}
-  </style>
+  <title>沈 周用 | ゲームプログラマー ポートフォリオ</title>
+  <meta name="description" content="東海大学、2027年卒業予定の沈 周用です。Unityで制作した『こぼさない一歩』『VR寿司弾丸』のプレイ動画、担当した実装、作品説明書、ソースコードを紹介します。">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="沈 周用 | ゲーム制作ポートフォリオ">
+  <meta property="og:description" content="実物のカップで水を運ぶ卒業研究と、寿司を握って投げるVRゲーム。">
+  <meta property="og:image" content="https://jy-1105.github.io/game-portfolio/media/cup.jpg">
+  <link rel="icon" href="pad.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
 </head>
 <body id="top">
-  <a class="skip" href="#main">本文へスキップ</a>
-  <header class="topbar">
-    <nav class="wrap nav" aria-label="メインナビゲーション">
-      <a class="brand" href="#top">SIM JUYONG</a>
-      <div class="navlinks"><a href="#works">制作作品</a><a href="#skills">使用技術</a><a href="#about">プロフィール</a><a href="https://github.com/jy-1105" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.1.8-.25.8-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.7-1.29-1.7-1.06-.73.08-.72.08-.72 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.27 3.4.98.1-.76.4-1.27.74-1.56-2.59-.29-5.3-1.29-5.3-5.74 0-1.27.45-2.3 1.2-3.12-.12-.3-.52-1.49.12-3.08 0 0 .97-.31 3.2 1.19A11.1 11.1 0 0 1 12 6.28c.99 0 1.98.14 2.91.39 2.22-1.5 3.19-1.19 3.19-1.19.64 1.59.24 2.78.12 3.08a4.5 4.5 0 0 1 1.2 3.12c0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.81.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zm9 0v6h5m-10 5h6m-6 4h6"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6m-3-15-4 18"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z" fill="currentColor"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16m-8-8v16"/></symbol>
+  <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><path d="M2 21v-2a7 6 0 0 1 14 0v2M16 4a3.5 3.5 0 0 1 0 6.8m2 3a6 6 0 0 1 4 5.7V21"/></symbol>
+  <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+  <symbol id="hat" viewBox="0 0 24 24"><path d="m1 9 11-6 11 6-11 6zm4 2v6q7 6 14 0v-6m4-2v7"/></symbol>
+</svg>
+<a class="skip" href="#works">作品一覧へ</a>
+<header>
+  <div class="wrap nav-bar">
+    <a href="#top" class="brand"><img src="pad.svg" width="36" height="30" alt="">SIM JUYONG</a>
+    <nav aria-label="メイン">
+      <a href="#works">作品一覧</a><a href="#tech">実装の工夫</a><a href="#about">プロフィール</a>
     </nav>
-  </header>
-  <main id="main" class="wrap">
-    <section class="hero" aria-labelledby="hero-title">
-      <div>
-        <p class="eyebrow">ゲームプログラマー志望 · 2027年卒業予定</p>
-        <h1 id="hero-title">沈 周用</h1>
-        <p class="roman">SIM JUYONG</p>
-        <p class="affiliation">東海大学 情報メディア学科</p>
-        <p class="intro">Unity / C#でゲームを制作しています。<br>チームで制作したVRゲームと、<br>カップ型デバイスを使う卒業研究を紹介します。</p>
-        <div class="links"><a class="button primary" href="#works">担当した実装を見る</a><a class="button" href="#tremor">制作中の卒業研究</a></div>
+    <a class="git" href="https://github.com/jy-1105/game-portfolio" target="_blank" rel="noopener" aria-label="GitHub 公開リポジトリ"><svg><use href="#github"/></svg><span>GitHub</span></a>
+  </div>
+</header>
+<main>
+  <div class="intro">
+    <div class="wrap intro-in">
+      <div class="intro-copy">
+        <div class="eyebrow">GAME PROGRAMMER PORTFOLIO</div>
+        <h1>沈 周用<span>ゲームプログラマー志望</span></h1>
+        <p><svg><use href="#hat"/></svg>東海大学 情報理工学部 情報メディア学科<span>2027年卒業予定</span></p>
       </div>
-      <figure class="hero-media" id="sushi-video">
-        <video controls playsinline preload="metadata" poster="./sushi.jpg" aria-label="VR寿司弾丸 プレイ動画"><source src="./sushi-play.mp4" type="video/mp4"><a href="./sushi-play.mp4">プレイ動画を開く</a></video>
-        <figcaption><a href="#sushi">VR寿司弾丸</a><span>プレイ動画 · 日本語字幕付き · 約1分</span></figcaption>
-      </figure>
-    </section>
-
-    <section id="works" class="section" aria-labelledby="works-title">
-      <div class="section-title"><h2 id="works-title">制作作品</h2><p>担当した機能と、開発中に取り組んだこと</p></div>
-      <article class="project" id="sushi" aria-labelledby="sushi-title">
-        <div class="project-meta"><span class="badge">3人チーム制作</span><span>2025.11 — 2026.01</span></div>
-        <h3 id="sushi-title">VR寿司弾丸</h3>
-        <div class="project-overview">
-          <div>
-            <p class="description">客の注文に合わせて寿司を作り、投げて届けるVRゲームです。私はゲームプレイ全般のプログラムを担当しました。</p>
-            <p class="tech">Unity / C# / SteamVR</p>
-            <div class="links"><a class="button" href="#sushi-video">プレイ動画を見る ↑</a><a class="button" href="./vr-sushi-guide.pdf" target="_blank" rel="noopener noreferrer">作品説明書（PDF）↗</a><a class="button primary" href="https://github.com/jy-1105/game-portfolio/releases/download/sushi-windows-2026-09-30/VR-Sushi-Dangan-Windows.zip" aria-describedby="sushi-download-note">実行データをダウンロード（ZIP）↓</a><a class="button" href="https://github.com/jy-1105/game-portfolio/tree/main/source/vr-sushi" target="_blank" rel="noopener noreferrer">ソースコードを見る（GitHub）↗</a></div>
-            <p id="sushi-download-note" style="font-size:12px;color:var(--muted);margin:12px 0 0">Windows用 · 約148MB · SteamVR・対応VR機器が必要です。<br>ZIPをすべて展開し、フォルダー内の <code>New Sushi Master.exe</code> を起動してください。</p>
+      <img class="art" src="character.svg" alt="" width="450" height="198">
+    </div>
+  </div>
+  <section id="works" class="wrap block">
+    <h2>作品一覧<small lang="en">WORKS</small></h2>
+    <div class="works">
+      <article id="tremor" class="work cup">
+        <a href="media/cup.mp4" class="poster" data-video="cup" id="tremor-play-video" aria-label="こぼさない一歩のプレイ動画を再生、1分43秒">
+          <img src="media/cup.jpg" alt="病院の廊下で水がこぼれるゲーム画面と、右手に持った実物のカップ" width="1385" height="884" fetchpriority="high">
+          <span class="watch"><i><svg><use href="#play"/></svg></i>プレイ動画</span><time datetime="PT1M43S">1:43</time>
+        </a>
+        <div class="work-body">
+          <div class="work-title"><h3>こぼさない一歩</h3><span><svg><use href="#person"/></svg>個人制作</span></div>
+          <p>実物のカップを水平に保ち、水をこぼさずに運ぶゲームです。<span class="credit"><b>担当</b>企画、デバイス製作、ゲーム全体の実装</span></p>
+          <ul class="tags"><li>Unity</li><li>C#</li><li>Arduino</li><li>卒業研究</li></ul>
+          <div class="links">
+            <a href="#cup-tech" aria-label="こぼさない一歩の実装の工夫" class="primary">実装の工夫</a>
+            <a href="docs/cup.pdf" target="_blank" rel="noopener" aria-label="こぼさない一歩の作品説明書 PDF、11ページ"><svg><use href="#doc"/></svg>作品説明書</a>
+            <a href="#cup-source" aria-label="こぼさない一歩のソースコード"><svg><use href="#code"/></svg>コード</a>
           </div>
-          <div class="role"><h4>担当した機能</h4><ul class="plain-list"><li>寿司の生成・つかみ・投擲</li><li>注文アイコンと残り時間の頭上UI</li><li>客の生成・空席判定・移動・着席</li><li>注文の正誤判定とスコア管理</li><li>ランク表示とプレイ振り返り演出</li></ul></div>
         </div>
-
-        <section class="implementation" aria-labelledby="order-case-title">
-          <p class="small-label">実装例：注文システム</p>
-          <h4 id="order-case-title">注文の処理と、頭上UIの更新を分ける</h4>
-          <p>注文の生成、タイマー、UI更新、正誤判定が1つのクラスに集中していました。UIの変更と注文処理を分けて扱えるよう、データ・進行・表示を分ける構成に整理しました。</p>
-          <dl class="code-roles" aria-label="注文システムのクラスと役割">
-            <div><dt><code>SushiOrderData</code></dt><dd>注文データを保持する</dd></div>
-            <div><dt><code>CustomerOrderWithTimer</code></dt><dd>注文の進行と、受け取った寿司の正誤を判定する</dd></div>
-            <div><dt><code>CustomerOrderView</code></dt><dd>注文アイコンや残り時間を表示する</dd></div>
-          </dl>
-          <p class="note">寿司を受け取る入口を一本化し、正誤判定を注文管理側に集約しました。寿司の種類の比較にはenumを使い、既存の投擲処理との受け渡し部分で変換しています。</p>
-        </section>
-        <details><summary>ほかに対応したこと：座席管理・リトライ処理</summary>
-          <div class="detail-body">
-            <div><h4>移動中に客が消えたときの座席管理</h4><p>空席を選んで客を生成し、NavMesh上で移動先を設定できた時点で席を予約します。着席後に注文を開始する構成です。移動中に客が破棄されても席が使用中のまま残らないよう、席の予約と解放をまとめて管理しました。</p></div>
-            <div><h4>リトライ後のUIと振り返り画像</h4><p>シーンをまたいで保持するScoreManagerには、新しいシーンのUIをつなぎ直す処理を追加しました。振り返り画像は保存枚数を制限し、使い終えたTexture2DはClear()だけでなくDestroy()で解放しています。</p></div>
+      </article>
+      <article id="sushi" class="work sushi">
+        <a href="media/sushi.mp4" class="poster" data-video="sushi" id="sushi-video" aria-label="VR寿司弾丸のプレイ動画を再生、57秒">
+          <img src="media/sushi.jpg" alt="カウンターの向こうで注文するお客さんと、手前のVRの両手、卵の握り寿司" width="865" height="469" fetchpriority="high">
+          <span class="watch"><i><svg><use href="#play"/></svg></i>プレイ動画</span><time datetime="PT57S">0:57</time>
+        </a>
+        <div class="work-body">
+          <div class="work-title"><h3>VR寿司弾丸</h3><span><svg><use href="#people"/></svg>チーム制作・3名</span></div>
+          <p>寿司を握って投げて届ける、90秒間のVR接客アクションです。<span class="credit"><b>担当</b>注文UI、客の着席、正誤判定、録画処理の改修など</span></p>
+          <ul class="tags"><li>Unity</li><li>C#</li><li>SteamVR</li><li>PC VR</li></ul>
+          <div class="links">
+            <a href="#sushi-tech" aria-label="VR寿司弾丸の実装の工夫" class="primary">実装の工夫</a>
+            <a href="docs/sushi.pdf" target="_blank" rel="noopener" aria-label="VR寿司弾丸の作品説明書 PDF、9ページ"><svg><use href="#doc"/></svg>作品説明書</a>
+            <a href="#sushi-source" aria-label="VR寿司弾丸のソースコード"><svg><use href="#code"/></svg>コード</a>
           </div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="wrap block" id="tech">
+    <h2>実装の工夫<small lang="en">DEVELOPMENT</small></h2>
+    <div class="tabs" aria-label="解説する作品">
+      <a href="#cup-tech" data-tab="cup">こぼさない一歩</a>
+      <a href="#sushi-tech" data-tab="sushi">VR寿司弾丸</a>
+    </div>
+    <article class="case" id="cup-tech">
+      <div class="lead" id="cup-device">
+        <div>
+          <div class="meta">卒業研究　／　2026年6月〜 開発中</div>
+          <h3>握り方が変わっても、画面の「前」をそろえる</h3>
+          <p>手が震えると、水を運ぶという日常の動作がどれほど難しくなるかを体験できるゲームです。実物のカップにセンサーと振動ユニットを取り付け、手元の動きを画面に反映しました。</p>
+          <p>同じ方向に傾けても、持ち方でセンサーの向きが変わります。そこで、握ったままカップを画面に向けて傾けてもらい、その方向をゲーム内の「前」に設定します。</p>
+          <a class="clip" href="media/cup.mp4#t=24" data-video="cup" data-start="24"><svg><use href="#play"/></svg>持ち方の調整を見る <time>0:24</time></a>
+        </div>
+        <figure><img loading="lazy" src="media/device.jpg" width="904" height="680" alt="センサーと振動ユニットを組み込んだカップ型デバイス"><figcaption>ATOM Matrix と hapStak を使ったカップ型デバイス</figcaption></figure>
+      </div>
+      <dl class="roles"><dt>担当</dt><dd>企画、デバイスの製作、ゲーム全体の実装。室内の3Dモデルと水のシェーダーには既存素材を使用しました。</dd>
+      <dt>開発環境</dt><dd>Unity 2022.3 ／ C# ／ Arduino（C/C++）／ Wi-Fi・UDP通信</dd></dl>
+      <div class="topics">
+        <details open><summary>センサーの細かな揺れを抑える<svg><use href="#plus"/></svg></summary>
+          <div><p>手元を止めても入力値が細かく変わり、画面のカップが揺れていました。小さな傾きを弱めたうえで、前のフレームからの経過時間に応じて入力を滑らかにしました。</p>
+          <p>時定数を0.12秒に設定した指数平滑化で、角度のばらつきは <strong>0.86° から 0.24°</strong> に減少しました。</p>
+          <p class="note">模擬入力による200試行で、各試行の角度の標準偏差を平均した値です。<a href="docs/cup.pdf#page=5" target="_blank" rel="noopener">測定方法を読む（PDF 5ページ）</a></p>
+          <a class="inline-code" href="source/cup/Assets/Scripts/Device/ImuCalibration.cs" data-line="164"><svg><use href="#code"/></svg>ImuCalibration.cs</a></div>
         </details>
-
-        <section class="implementation" id="sushi-source" aria-labelledby="sushi-source-title">
-          <h4 id="sushi-source-title">ソースコード（主要7ファイル）</h4>
-          <p>担当した実装のうち、投擲・注文・客の移動・スコア管理に関するコードを公開しています。ファイル名をクリックすると、GitHubでコードを確認できます。</p>
-          <dl class="code-roles" aria-label="公開ソースコードと担当処理">
-            <div><dt><a href="https://github.com/jy-1105/game-portfolio/blob/main/source/vr-sushi/SushiThrowable.cs" target="_blank" rel="noopener noreferrer"><code>SushiThrowable.cs</code> ↗</a></dt><dd>SteamVRのつかみ・投擲、客への受け渡し、同じ寿司の重複判定防止</dd></div>
-            <div><dt><a href="https://github.com/jy-1105/game-portfolio/blob/main/source/vr-sushi/CustomerOrderWithTimer.cs" target="_blank" rel="noopener noreferrer"><code>CustomerOrderWithTimer.cs</code> ↗</a></dt><dd>注文の選択・時間管理・正誤判定、次の注文への切り替え</dd></div>
-            <div><dt><a href="https://github.com/jy-1105/game-portfolio/blob/main/source/vr-sushi/CustomerOrderView.cs" target="_blank" rel="noopener noreferrer"><code>CustomerOrderView.cs</code> ↗</a></dt><dd>注文アイコン・残り時間・タイムゲージの表示</dd></div>
-            <div><dt><a href="https://github.com/jy-1105/game-portfolio/blob/main/source/vr-sushi/SushiOrderData.cs" target="_blank" rel="noopener noreferrer"><code>SushiOrderData.cs</code> ↗</a></dt><dd>寿司の種類・アイコン・注文ボイスのデータ</dd></div>
-            <div><dt><a href="https://github.com/jy-1105/game-portfolio/blob/main/source/vr-sushi/CustomerSpawner.cs" target="_blank" rel="noopener noreferrer"><code>CustomerSpawner.cs</code> ↗</a></dt><dd>空席の確認、客の順次生成、NavMesh上への配置</dd></div>
-            <div><dt><a href="https://github.com/jy-1105/game-portfolio/blob/main/source/vr-sushi/CustomerSitting.cs" target="_blank" rel="noopener noreferrer"><code>CustomerSitting.cs</code> ↗</a></dt><dd>座席への移動・着席、注文の開始、予約席と着席済みの席の解放</dd></div>
-            <div><dt><a href="https://github.com/jy-1105/game-portfolio/blob/main/source/vr-sushi/ScoreManager.cs" target="_blank" rel="noopener noreferrer"><code>ScoreManager.cs</code> ↗</a></dt><dd>得点・統計・ハイスコア、シーンをまたぐUI参照、リプレイ画像の記録と解放</dd></div>
-          </dl>
-          <p class="note">公開しているのはプロジェクトの一部です。寿司の生成、ランク・リプレイを表示するリザルト画面、シーン・Prefabなどは含みません。実行にはページ上部の実行データをご利用ください。</p>
-        </section>
-      </article>
-
-      <article class="project" id="tremor" aria-labelledby="tremor-title">
-        <div class="project-meta"><span class="badge dev">個人制作 · 卒業研究 · 制作中</span><span>2026.06 — 現在</span></div>
-        <h3 id="tremor-title">手の震え体験ゲーム</h3>
-        <div class="project-overview">
-          <div>
-            <p class="description">実物のカップ型デバイスを持ち、水をこぼさずに家の中のゴールを目指すゲームです。手の揺れや不安定さで、日常の動作が難しくなる感覚を体験してもらうことを目的に開発しています。</p>
-            <p class="description">右手でカップ、左手でキーボードを操作します。ランダムに傾くゲーム内のカップを、実物デバイスを動かして補正します。水がなくなるとゲームオーバーになります。</p>
-            <p class="tech">Unity / C# / ATOM Matrix / IMU / Wi-Fi・UDP</p>
-            <p class="description">研究テーマ：<br>コップ型デバイスを用いた手の震え体験ゲームの開発</p>
-          </div>
-          <div class="role"><h4>実装を進めた内容</h4><ul class="plain-list"><li>IMUの値をUnity内のカップ操作に反映</li><li>外乱による傾きと、プレイヤーの補正判定</li><li>水の揺れ・こぼれとWaterゲージの減少</li><li>IMU確認・キャリブレーションからClear / Game Overまでの進行</li><li>振動動作と、室内のギミック</li></ul></div>
-        </div>
-        <div class="gameplay-media" id="tremor-play-video">
-          <h4>プレイ動画</h4>
-          <figure><video controls playsinline preload="metadata" poster="./tremor-play.jpg" aria-label="手の震え体験ゲーム 全体プレイ動画"><source src="./tremor-play.mp4" type="video/mp4"><a href="./tremor-play.mp4">プレイ動画を開く</a></video><figcaption><span>開発中のゲーム全体のプレイ動画 · 約52秒</span><a href="./tremor-play.mp4" target="_blank" rel="noopener noreferrer">動画を別のタブで開く ↗</a></figcaption></figure>
-        </div>
-
-        <section class="feature-section device-section" id="cup-device" aria-labelledby="device-title">
-          <div>
-            <h4 id="device-title">カップ型デバイスと振動</h4>
-            <p>ATOM MatrixのIMUでカップの動きを取得し、Wi-Fi経由のUDP通信でUnityへ送信します。Unity側からは振動命令を送り、手元へのフィードバックにつなげます。</p>
-            <ul class="plain-list"><li>右手：実物のカップを傾けて補正</li><li>左手：キーボードで移動</li></ul>
-            <p>大きな傾きを振動でも伝えるため、強さとタイミングを調整しています。動画では、実物デバイスの振動動作を確認できます。</p>
-          </div>
-          <figure><video controls playsinline preload="metadata" poster="./device-vibration.jpg" aria-label="カップ型デバイス 振動実装の動画 音声あり"><source src="./device-vibration.mp4" type="video/mp4"><a href="./device-vibration.mp4">振動動画を開く</a></video><figcaption>振動機能の動作確認 · 約7秒 · 音声あり<br>再生すると、振動時の音も聞くことができます。</figcaption></figure>
-        </section>
-
-        <section class="feature-section" aria-labelledby="gimmicks-title">
-          <h4 id="gimmicks-title">ゲーム内のギミック</h4>
-          <div class="gimmicks">
-            <div><video controls muted loop playsinline preload="none" poster="./gimmick-books.jpg" aria-label="散らばっている本のギミック"><source src="./gimmick-books.mp4" type="video/mp4"><a href="./gimmick-books.mp4">本のギミック動画を開く</a></video><h5>散らばっている本</h5><p>床に散らばった本がある部屋。</p></div>
-            <div><video controls muted loop playsinline preload="none" poster="./gimmick-child.jpg" aria-label="走り回る子どものギミック"><source src="./gimmick-child.mp4" type="video/mp4"><a href="./gimmick-child.mp4">子どものギミック動画を開く</a></video><h5>走り回る子ども</h5><p>子どもが部屋の中を走り回る。</p></div>
-            <div><video controls muted loop playsinline preload="none" poster="./gimmick-kitchen.jpg" aria-label="水を補給できるキッチンのギミック"><source src="./gimmick-kitchen.mp4" type="video/mp4"><a href="./gimmick-kitchen.mp4">キッチンのギミック動画を開く</a></video><h5>水を補給できるキッチン</h5><p>減った水を補給できる場所。</p></div>
-          </div>
-        </section>
-        <dl class="progress"><dt>調整中</dt><dd>振動の強さ・タイミング、ギミック、ゲームバランス</dd><dt>今後の予定</dt><dd>サウンドの追加と評価実験の準備</dd></dl>
-      </article>
-    </section>
-
-    <section id="skills" class="section" aria-labelledby="skills-title">
-      <div class="section-title"><h2 id="skills-title">使用技術</h2></div>
-      <dl class="skills-list">
-        <div><dt>Unity / C#</dt><dd>VRゲームと卒業研究で使用。SteamVR、UIの実装。</dd></div>
-        <div><dt>デバイス・開発ツール</dt><dd>ATOM Matrix / Arduino / IMU / UDP通信<br>Git / GitHub / Visual Studio</dd></div>
-        <div><dt>授業・学習</dt><dd>C / Pythonのプログラミングとデータ分析。C++はSTLとオブジェクト指向を学習中。</dd></div>
-      </dl>
-    </section>
-
-    <section id="about" class="section" aria-labelledby="about-title">
-      <div class="section-title"><h2 id="about-title">プロフィール</h2></div>
-      <div class="about">
-        <dl class="facts"><dt>氏名</dt><dd>沈 周用（SIM JUYONG）</dd><dt>所属</dt><dd>東海大学 情報理工学部 情報メディア学科<br>小坂研究室</dd><dt>卒業予定</dt><dd>2027年</dd></dl>
-        <div class="about-copy"><p>ゲームプログラマーを志望しています。特に、操作やUI、ゲームの進行に関わる実装に興味があります。</p><p>遊ぶ側として感じた「ここがわかりにくい」「こう動くと使いやすい」を、制作でも考えていきたいです。</p><a href="https://github.com/jy-1105" target="_blank" rel="noopener noreferrer">GitHub：jy-1105 ↗</a></div>
+        <details><summary>曲がった直後に持ち直す時間をつくる<svg><use href="#plus"/></svg></summary>
+          <div><p>方向転換の直後、カップを立て直す前に失敗と判定されることがありました。そこで、曲がった直後の0.5秒間は成否の判定を保留します。この間も傾きに応じて水がこぼれます。最新のコードでは、チャレンジ中に曲がった直後の1.2秒間は、水が減る速さを通常の30％に抑えています。数値はコードの初期設定です。</p>
+          <a class="inline-code" href="source/cup/Assets/Scripts/Gameplay/Cup/CupCorrectionJudge.cs" data-line="127"><svg><use href="#code"/></svg>CupCorrectionJudge.cs</a></div>
+        </details>
+        <details><summary>手の震えと水がこぼれる感覚を振動で伝える<svg><use href="#plus"/></svg></summary>
+          <div><p>カップから約20ミリ秒ごとに加速度と角速度を送り、Unityからは手の震えと水の流出量に応じて別々に振動を指示します。カップ側で二つの振動を合成し、上限を超えるときは両方の強さを同じ割合で下げます。</p>
+          <a class="inline-code" href="source/cup/Firmware/CupDeviceController/CupDeviceController.ino" data-line="243"><svg><use href="#code"/></svg>CupDeviceController.ino</a></div>
+        </details>
       </div>
-    </section>
-  </main>
-  <footer class="footer"><div class="wrap footer-inner"><span>© 2026 SIM JUYONG</span><a href="#top">ページの先頭へ ↑</a></div></footer>
-  <script>
-    // Show the original GIF motion only while the clips are in view.
-    // Native controls remain available when reduced motion is enabled.
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const clips = document.querySelectorAll('.gimmicks video');
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(({ target, isIntersecting }) => {
-          if (!isIntersecting) target.pause();
-          else if (!reducedMotion.matches) target.play().catch(() => {});
-        });
-      }, { threshold: 0.35 });
-      clips.forEach(video => observer.observe(video));
-      reducedMotion.addEventListener('change', event => {
-        if (event.matches) clips.forEach(video => video.pause());
-      });
-    }
-  </script>
+      <section class="sources" id="cup-source">
+        <div class="source-title"><h3>ソースコード <small>主な8件</small></h3><a href="https://github.com/jy-1105/game-portfolio/tree/main/source/cup" target="_blank" rel="noopener"><svg><use href="#github"/></svg>全187件をGitHubで見る</a></div>
+        <div class="source-list">
+        <a href="source/cup/Assets/Scripts/Device/CupGripCalibration.cs" data-line="28"><b><svg><use href="#code"/></svg>CupGripCalibration.cs</b><span>握ったときの姿勢と前傾から、操作の基準軸を計算</span></a>
+        <a href="source/cup/Assets/Scripts/Device/ImuCalibration.cs" data-line="164"><b><svg><use href="#code"/></svg>ImuCalibration.cs</b><span>微小な入力を抑えて傾きを滑らかに補間</span></a>
+        <a href="source/cup/Assets/Scripts/Gameplay/Cup/CupCorrectionJudge.cs" data-line="127"><b><svg><use href="#code"/></svg>CupCorrectionJudge.cs</b><span>水の減少と立て直しの成否を別々に判定</span></a>
+        <a href="source/cup/Assets/Scripts/Device/HapticFeedbackController.cs" data-line="211"><b><svg><use href="#code"/></svg>HapticFeedbackController.cs</b><span>手の震えと水の流出を別々の振動に変換</span></a>
+        <a href="source/cup/Assets/Scripts/Device/AtomUdpBridge.cs" data-line="125"><b><svg><use href="#code"/></svg>AtomUdpBridge.cs</b><span>センサー値の受信と振動指示の送信</span></a>
+        <a href="source/cup/Firmware/CupDeviceController/CupDeviceController.ino" data-line="243"><b><svg><use href="#code"/></svg>CupDeviceController.ino</b><span>デバイス側で二つの振動を上限内に合成</span></a>
+        <a href="source/cup/Assets/Scripts/UI/GameResultPresenter.cs" data-line="222"><b><svg><use href="#code"/></svg>GameResultPresenter.cs</b><span>水の残量と立て直しの成功回数からランクを決定</span></a>
+        <a href="source/cup/Assets/Scripts/UI/CupShakeSubmitPanel.cs" data-line="88"><b><svg><use href="#code"/></svg>CupShakeSubmitPanel.cs</b><span>カップを振ったときに選択中のボタンを確定</span></a>
+        </div><p class="note">ここでは主な実装を8件紹介しています。<a target="_blank" rel="noopener" href="https://github.com/jy-1105/game-portfolio/tree/main/source/cup">公開コード全187ファイルと収録範囲</a></p>
+      </section>
+    </article>
+    <article class="case" id="sushi-tech">
+      <div class="lead">
+        <div>
+          <div class="meta">チーム制作　／　2025年12月・約1か月</div>
+          <h3>投げる相手を見たまま、注文を確認できるように</h3>
+          <p>開発当初は、注文を画面上部に表示する案がありました。VRでは、注文を確認するたびに投げる相手から視線が外れます。そこで、お客さんの頭上に注文のアイコンを表示する方法を提案し、実装しました。</p>
+          <p>お客さんが席に着くと、注文の品と制限時間が表示されます。間違った寿司を届けても注文は残り、時間内ならもう一度挑戦できます。</p>
+          <a class="clip" href="media/sushi.mp4#t=15" data-video="sushi" data-start="15"><svg><use href="#play"/></svg>注文から配膳までを見る <time>0:15</time></a>
+        </div>
+        <figure><img loading="lazy" src="media/order.jpg" width="779" height="344" alt="まぐろを注文するお客さんの頭上のアイコンと残り時間"><figcaption>お客さんの頭上に注文の品と残り時間を表示</figcaption></figure>
+      </div>
+      <dl class="roles"><dt>制作時の担当</dt><dd>注文アイコン、客の着席、注文・正誤判定、クレーマー対応。ゲームタイマーは共同で実装し、注文とクレーマーの処理にはメンバーが一部機能を追加しました。寿司を握って投げる操作は別のメンバーが担当しました。</dd>
+      <dt>個人改修</dt><dd>2026年9〜10月に、注文の状態管理、リザルト、録画処理などを改修しました。</dd>
+      <dt>開発環境</dt><dd>Unity 2022.3 ／ C# ／ SteamVR Plugin（Interaction System）</dd></dl>
+      <div class="topics">
+        <details open><summary>リプレイ録画時のメインスレッドの停止時間を短縮<svg><use href="#plus"/></svg></summary>
+          <div><p>チームメンバーが実装した録画処理では、フルHDの画像をCPUに読み戻すたびに待ち時間が発生していました。完成後、GPU上で画像を幅480ピクセルに縮小し、50枚に達したら古い画像から上書きする方式に改修しました。</p>
+          <div class="metrics"><div>録画1回あたりのメインスレッド平均停止時間<strong>4.60 ms から 0.03 ms</strong></div><div>リプレイ画像のメモリ使用量<strong>791 MB から 24.7 MB</strong></div></div>
+          <p class="note">非VRの開発ビルドで、改修前後を交互に各3回実行し、中央値を比較しました。停止時間は各実行で録画30回分の平均です。<a href="docs/sushi.pdf#page=8" target="_blank" rel="noopener">測定条件を読む（PDF 8ページ）</a></p>
+          <a class="inline-code" href="source/sushi/Assets/Scripts/Managers/ReplayRecorder.cs" data-line="43"><svg><use href="#code"/></svg>ReplayRecorder.cs</a></div>
+        </details>
+        <details><summary>席に着いたお客さんだけが注文する仕組み<svg><use href="#plus"/></svg></summary>
+          <div><p>NavMeshで座席までの経路が最後までつながっているかを確認し、到着して着席した時点で注文処理に通知します。途中までしか経路が見つからなかったときは注文を始めません。</p>
+          <a class="inline-code" href="source/sushi/Assets/Scripts/Customer/CustomerSitting.cs" data-line="68"><svg><use href="#code"/></svg>CustomerSitting.cs</a></div>
+        </details>
+        <details><summary>誤配のあとも同じ注文を受け付ける<svg><use href="#plus"/></svg></summary>
+          <div><p>注文中に届いた寿司の種類を照合し、正解なら100点を加えて注文を終了します。誤配なら10点を引いてそのまま待ち、時間切れなら10点を引いて注文を終了します。ゲーム終了後や次の注文を待つ間は寿司を受け付けません。</p>
+          <a class="inline-code" href="source/sushi/Assets/Scripts/Customer/CustomerOrderWithTimer.cs" data-line="122"><svg><use href="#code"/></svg>CustomerOrderWithTimer.cs</a></div>
+        </details>
+      </div>
+      <section class="sources" id="sushi-source">
+        <div class="source-title"><h3>ソースコード <small>主な5件</small></h3><a href="https://github.com/jy-1105/game-portfolio/tree/main/source/sushi" target="_blank" rel="noopener"><svg><use href="#github"/></svg>全40件をGitHubで見る</a></div>
+        <div class="source-list">
+        <a href="source/sushi/Assets/Scripts/Customer/CustomerOrderWithTimer.cs" data-line="122"><b><svg><use href="#code"/></svg>CustomerOrderWithTimer.cs</b><span>注文と届いた寿司を照合し、誤配なら注文を維持</span></a>
+        <a href="source/sushi/Assets/Scripts/Customer/CustomerSitting.cs" data-line="68"><b><svg><use href="#code"/></svg>CustomerSitting.cs</b><span>座席までの経路を確認し、着席を注文側に通知</span></a>
+        <a href="source/sushi/Assets/Scripts/Customer/AngryCustomer.cs" data-line="114"><b><svg><use href="#code"/></svg>AngryCustomer.cs</b><span>わさびが続けて当たっても撃退処理は一度だけ実行</span></a>
+        <a href="source/sushi/Assets/Scripts/Managers/ReplayRecorder.cs" data-line="43"><b><svg><use href="#code"/></svg>ReplayRecorder.cs</b><span>GPU上で画像を縮小し、保存枠を再利用</span></a>
+        <a href="source/sushi/Assets/Scripts/Managers/PlayResult.cs" data-line="39"><b><svg><use href="#code"/></svg>PlayResult.cs</b><span>スコアと録画画像をリザルト画面に引き継ぐ</span></a>
+        </div><p class="note">ここでは主な実装を5件紹介しています。<a target="_blank" rel="noopener" href="https://github.com/jy-1105/game-portfolio/tree/main/source/sushi">公開コード全40ファイルと収録範囲</a></p>
+      </section>
+      <p class="note build"><a href="https://github.com/jy-1105/game-portfolio/releases/download/sushi-windows-2026-09-30/VR-Sushi-Dangan-Windows.zip">Windows版をダウンロード（ZIP）</a>　2026年9月公開版です。プレイにはSteamVR対応のVR機器が必要です。</p>
+    </article>
+  </section>
+  <section id="about" class="block wrap">
+    <h2>プロフィール<small lang="en">PROFILE</small></h2>
+    <div class="profile">
+      <div><h3>沈 周用 <small>SIM JUYONG</small></h3>
+      <p>東海大学 情報理工学部 情報メディア学科<br>小坂研究室 ／ 2027年卒業予定</p>
+      <p>手をどう動かすか、どこに視線を向けるかを考えながら、プレイヤーの操作やUI、ゲーム進行のプログラムを作ることに興味があります。</p></div>
+      <dl id="skills"><dt>ゲーム開発</dt><dd>Unity、C#、SteamVR</dd><dt>デバイス制御</dt><dd>Arduino、C/C++、ATOM Matrix、UDP通信</dd><dt>開発ツール</dt><dd>Git、GitHub、Visual Studio、VS Code</dd><dt>授業・個人学習</dt><dd>C、C++、Python</dd></dl>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><small>© 2026 SIM JUYONG</small><a href="#top">ページの先頭へ</a></div></footer>
+<dialog id="viewer" aria-labelledby="view-title">
+  <div class="dialog-bar"><h2 id="view-title"></h2><button class="close" aria-label="閉じる" autofocus><svg><use href="#close"/></svg></button></div>
+  <div id="video-content"><video controls playsinline preload="none" aria-labelledby="view-title"></video><div id="chapters"></div></div>
+  <div id="code-content"><div id="code-blurb"></div><pre tabindex="0" aria-label="ソースコード"></pre><div id="code-tools"><a id="raw" download>ファイルを保存</a><a id="github-line" target="_blank" rel="noopener">GitHubで該当行を見る</a></div></div>
+</dialog>
 </body>
 </html>
