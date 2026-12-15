@@ -18,8 +18,6 @@
 
 ## 主な実装
 
-[代表コード（7件・ZIP）](https://jy-1105.github.io/game-portfolio/downloads/VR-Sushi-Dangan-SelectedSource.zip)　／　[公開コード一式（40件・ZIP）](https://jy-1105.github.io/game-portfolio/downloads/VR-Sushi-Dangan-AllSource.zip)
-
 | 説明書 | ソースコード | 見どころ |
 | --- | --- | --- |
 | 3ページ | [HeadUIFollower.cs](Assets/Scripts/Customer/HeadUIFollower.cs#L41) | 注文パネルをお客さんの頭に追従させ、カメラに向ける |

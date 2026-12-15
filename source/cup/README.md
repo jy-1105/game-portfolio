@@ -14,8 +14,6 @@
 
 ## 主な実装
 
-[代表コード（8件・ZIP）](https://jy-1105.github.io/game-portfolio/downloads/Kobosanai-Ippo-SelectedSource.zip)　／　[公開コード一式（187件・ZIP）](https://jy-1105.github.io/game-portfolio/downloads/Kobosanai-Ippo-AllSource.zip)
-
 | 説明書 | ソースコード | 見どころ |
 | --- | --- | --- |
 | 4ページ | [CupGripCalibration.cs](Assets/Scripts/Device/CupGripCalibration.cs#L28) | 握ったときの姿勢と前傾から、操作の基準軸を計算 |
