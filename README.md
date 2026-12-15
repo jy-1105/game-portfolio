@@ -7,10 +7,17 @@
 
 ## 作品とソースコード
 
-| 作品 | プレイ動画 | 作品説明書 | 公開コード |
-| --- | --- | --- | --- |
-| [こぼさない一歩](https://jy-1105.github.io/game-portfolio/#cup-tech)　個人制作・卒業研究 | [1分43秒](https://jy-1105.github.io/game-portfolio/media/cup.mp4) | [PDF 11ページ](docs/cup.pdf) | [全187件・主な実装8件](source/cup/) |
-| [VR寿司弾丸](https://jy-1105.github.io/game-portfolio/#sushi-tech)　3名でのチーム制作 | [57秒](https://jy-1105.github.io/game-portfolio/media/sushi.mp4) | [PDF 9ページ](docs/sushi.pdf) | [全40件・主な実装5件](source/sushi/) |
+| 作品 | プレイ動画 | 作品説明書 | 公開コード | Windows版 |
+| --- | --- | --- | --- | --- |
+| [こぼさない一歩](https://jy-1105.github.io/game-portfolio/#cup-tech)　個人制作・卒業研究 | [1分43秒](https://jy-1105.github.io/game-portfolio/media/cup.mp4) | [PDF 11ページ](docs/cup.pdf) | [全187件・主な実装8件](source/cup/) | [ZIP・約260 MB](https://github.com/jy-1105/game-portfolio/releases/download/windows-2026-12-15/Kobosanai-Ippo-Windows.zip) |
+| [VR寿司弾丸](https://jy-1105.github.io/game-portfolio/#sushi-tech)　3名でのチーム制作 | [57秒](https://jy-1105.github.io/game-portfolio/media/sushi.mp4) | [PDF 9ページ](docs/sushi.pdf) | [全40件・主な実装5件](source/sushi/) | [ZIP・約148 MB](https://github.com/jy-1105/game-portfolio/releases/download/windows-2026-12-15/VR-Sushi-Dangan-Windows.zip) |
+
+### Windows版の起動方法
+
+ZIPファイルをすべて展開し、フォルダー内の実行ファイルを開いてください。実行ファイルと同梱のデータは同じフォルダー構成のままお使いください。
+
+- **こぼさない一歩**　`cup.exe` を起動します。専用カップがない場合は、持ち方の調整画面で「キーボード操作」を選択してください。矢印キーでカップを傾け、A・Dキーで進行方向を変えます。
+- **VR寿司弾丸**　SteamVRと対応VR機器を準備し、`New Sushi Master.exe` を起動します。機器がない場合は、上の表からプレイ動画をご覧いただけます。
 
 ### こぼさない一歩
 
@@ -27,7 +34,6 @@
 - [チーム制作時の担当と個人改修の範囲](source/sushi/README.md)
 - [誤配のあとも注文を受け付ける処理](source/sushi/Assets/Scripts/Customer/CustomerOrderWithTimer.cs#L122)
 - [GPU上での画像縮小と保存枠の再利用](source/sushi/Assets/Scripts/Managers/ReplayRecorder.cs#L43)
-- [Windows版のダウンロード（2026年9月公開版、SteamVR対応機器が必要）](https://github.com/jy-1105/game-portfolio/releases/download/sushi-windows-2026-09-30/VR-Sushi-Dangan-Windows.zip)
 
 ## 収録範囲
 

@@ -64,25 +64,28 @@ h2 small{font-size:12px;margin-top:5px}
 .work-title span{font-size:14px;color:var(--muted);gap:6px;font-weight:600}
 .work-title svg{color:#617696}
 .work-body .overview{line-height:1.75;color:var(--text);margin:9px 0 0}
-.overview span,.lead h3 span,.credit span span{display:inline-block;max-width:100%}
+.overview span,.lead h3 span,.credit span span,.launch dd span{display:inline-block;max-width:100%}
 .cover{position:relative;min-width:0;line-height:0}
 .cover .poster{line-height:1.5}
 .work,.work-body,.lead>*,.profile>*,.roles dd,.profile dd{min-width:0}
 .work-body{align-items:stretch}
-.credit{display:grid;align-content:start;grid-template-columns:2em minmax(0,1fr);align-items:baseline;gap:2px 10px;font-size:.9375rem;line-height:1.7;color:var(--text)}
+.credit,.launch{display:grid;align-content:start;grid-template-columns:2em minmax(0,1fr);align-items:baseline;gap:2px 10px;font-size:.9375rem;line-height:1.7;color:var(--text)}
 .credit{margin:5px 0 14px}
-.credit b{font-weight:700;color:var(--blue)}
+.credit b,.launch dt{font-weight:700;color:var(--blue)}
 .topics summary,.metrics span,figcaption{text-wrap:balance}
-
-
-
-
+.launch{margin-top:11px;font-size:.875rem}
+.launch dt{color:var(--muted)}
+.launch code{font:600 1em/1.5 "Segoe UI",Arial,sans-serif;color:var(--ink);white-space:nowrap}
+.download{display:flex;align-items:center;gap:9px;line-height:1.45;font-size:1rem;padding:12px 17px;min-height:50px;margin-top:10px;border-radius:8px;color:#1347cc;background:#eef4ff;border:1px solid #cddfff}
+.download small{margin-left:auto;font-weight:600;color:#365789;white-space:nowrap;font-size:.875rem;font-variant-numeric:tabular-nums}
+.download:hover{background:#e1edff;border-color:var(--blue)}
 /* 2作品の見出し・説明・担当・技術・リンク・起動案内を行ごとにそろえる */
 @supports (grid-template-rows:subgrid){
  @media(min-width:761px){
   .work,.work-body{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;row-gap:0}
-  .work{grid-row:span 6}
-  .work-body{grid-row:span 5}
+  .work{grid-row:span 9}
+  .work-body{grid-row:span 8}
+  .launch{grid-row:span 2;grid-template-rows:subgrid;row-gap:0;align-items:first baseline}
   .work-title,.tags{align-self:start}
  }
 }
@@ -171,7 +174,7 @@ pre .highlight{background:#244d92;box-shadow:inset 4px 0 #6eaeff}
 pre .comment{color:#94e1cb}
 @media(max-width:1090px){
  .wrap{width:92%}.nav-bar{gap:28px}nav{gap:28px}.intro-in{min-height:215px}.art{width:37%;margin:0}
- .works{column-gap:19px}.work-body{padding:18px}.work-title h3{font-size:23px}.work-title span{font-size:13px}
+ .works{column-gap:19px}.work-body{padding:18px}.work-title h3{font-size:23px}.download{font-size:.9375rem;padding-inline:13px}.work-title span{font-size:13px}
  .links a{font-size:14px;gap:5px}.links{gap:7px}.tags li{padding:4px 8px}
 }
 @media(max-width:900px){
@@ -181,9 +184,10 @@ pre .comment{color:#94e1cb}
  .art{width:35%}.works{column-gap:16px}.work-body{padding:16px 14px}.work-title h3{font-size:22px}
  .links a{font-size:13px;min-height:43px;gap:4px}.links svg{width:16px}
  .credit{font-size:.875rem}.work-title span{font-size:13px;gap:4px}
-
+ .download{gap:6px;padding-inline:11px}.download small{font-size:.8125rem}
  .source-list a{grid-template-columns:17.75rem minmax(0,1fr);gap:16px}
  .profile{grid-template-columns:minmax(0,1fr);row-gap:24px}
+ .launch{column-gap:8px}
  .watch{font-size:14px;bottom:13px;left:14px}.watch i{width:35px;height:35px}.watch svg{width:17px;height:17px}
  .poster time{bottom:15px;right:13px}
  .profile dl,.roles{gap:10px 12px}.lead{grid-template-columns:1.45fr 1fr;gap:4%}
@@ -200,7 +204,7 @@ pre .comment{color:#94e1cb}
  .intro p .grad:before{margin-right:6px}.intro-copy:before{right:25%}
  .works,.lead,.metrics,.profile{grid-template-columns:minmax(0,1fr)}
  .work-body .overview,.credit{flex:none}
-
+ .download{font-size:1rem;gap:9px;padding-inline:14px}
  .source-list a{grid-template-columns:minmax(0,1fr);gap:3px;padding:14px 0}
  .source-list span{padding-left:calc(1.2rem + 10px);font-size:.9375rem}
  .source-list b{align-items:start}.source-list b svg{margin-top:.2em}
@@ -231,8 +235,8 @@ pre .comment{color:#94e1cb}
  .intro p .grad{width:100%;margin:0}.intro p .grad:before{display:none}
  .intro-copy{padding:24px 0 20px}
  .work-body{padding:15px 14px 17px}
-
- .credit{gap:4px 8px}
+ .download{padding:11px;min-height:46px;font-size:.9375rem;gap:6px}
+ .launch,.credit{gap:4px 8px}.launch code{display:inline-block}
  .intro p{display:grid;grid-template-columns:18px minmax(0,1fr)}.intro p .grad{grid-column:2}
  .profile dl{row-gap:12px}.work-title h3{font-size:22px}.work-title span{font-size:13px}
  .links{gap:6px;grid-template-columns:1.02fr 1.14fr .91fr}.links a{font-size:13px}.links svg{width:15px}
@@ -240,21 +244,31 @@ pre .comment{color:#94e1cb}
 }
 @media(max-width:376px){
  .brand{font-size:12px}.nav-bar,nav{gap:10px}.art{width:40%;top:48px}
-
+ .download{font-size:14px;padding-inline:9px;gap:5px}.download small{font-size:12px}
  .work-title{gap:4px}.source-list b{font-size:14px}.source-list span{padding-left:calc(1.12rem + 10px)}
  .links a{font-size:13px}.links svg{display:none}.work-title h3{font-size:20px}.work-title span svg{display:none}
 }
 @media(max-width:350px){
  .brand img{display:none}.nav-bar,nav{gap:8px}
-
+ 
  .intro p{font-size:12px}.intro-in .art{top:60px;width:35%}
  .profile dl{grid-template-columns:1fr;row-gap:2px}.profile dd+dt{margin-top:9px}
  .work-title span{font-size:12px}.lead h3{font-size:20px}
 }
-.build{margin-top:22px}
+@media(max-width:440px),(min-width:761px) and (max-width:910px){
+ .download{font-size:.875rem;gap:6px;padding-inline:10px;min-height:46px}
+ .download small{font-size:.8125rem}
+}
+@media(max-width:399px),(min-width:761px) and (max-width:805px){
+ .download small span{display:none}
+}
+@media(max-width:360px){
+ .download{display:grid;grid-template-columns:auto 1fr;gap:2px 8px}
+ .download svg{grid-row:span 2}.download small{margin:0}.download small span{display:inline}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{
- header,.art,.tabs,.links,footer,.clip,.watch,.poster time{display:none}
+ header,.art,.tabs,.links,.download,footer,.clip,.watch,.poster time{display:none}
  .case[hidden]{display:block!important}.work,.lead,.profile,.sources{break-inside:avoid}
  .wrap{width:98%}.intro-in{min-height:unset}.block{padding-block:18px}
 }
