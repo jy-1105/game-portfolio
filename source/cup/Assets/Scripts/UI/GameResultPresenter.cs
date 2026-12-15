@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
 
-// クリア時の残水量、時間、チャレンジ成功数を確定し、結果画面に渡す。
+/// <summary>ゴール時の残水量とチャレンジ成功数からランクを決め、クリア時間とともに結果画面に渡す。</summary>
 public class GameResultPresenter : MonoBehaviour
 {
     public enum PersonalBestMetric
@@ -20,72 +20,90 @@ public class GameResultPresenter : MonoBehaviour
     [Serializable]
     public class RankThreshold
     {
-        public string rank = "A";
-        [Range(0, 100)] public int minRemainingPercent;
+        [SerializeField] private string rank = "A";
+        [Range(0, 100)] [SerializeField] private int minRemainingPercent;
+
+        public string Rank => rank;
+        public int MinRemainingPercent => minRemainingPercent;
     }
 
     [Header("ゲーム進行")]
-    public GameStateManager gameStateManager;
-    public WaterSystem waterSystem;
+    [SerializeField] private GameStateManager gameStateManager;
+    [SerializeField] private WaterSystem waterSystem;
     [Tooltip("成功回数を取得するチャレンジ判定。未設定ならシーン内で探す。")]
-    public CupCorrectionJudge correctionJudge;
+    [SerializeField] private CupCorrectionJudge correctionJudge;
     [Tooltip("記録条件に住宅ステージの給水回数上限を含めるための参照。")]
-    public CorridorGameBridge corridorBridge;
+    [SerializeField] private CorridorGameBridge corridorBridge;
     [Tooltip("分岐のある住宅ステージの給水回数上限を取得するための参照。")]
-    public CorridorChoicesGameBridge choicesBridge;
+    [SerializeField] private CorridorChoicesGameBridge choicesBridge;
     [Tooltip("病院ステージの給水回数上限を取得するための参照。")]
-    public HospitalGameBridge hospitalBridge;
+    [SerializeField] private HospitalGameBridge hospitalBridge;
     [Tooltip("リザルト画面を開くときに隠すHUD。")]
-    public HudController hud;
+    [SerializeField] private HudController hud;
     [Tooltip("リザルト画面を開くときに隠すその他のオブジェクト。")]
-    public GameObject[] hideOnResult = new GameObject[0];
+    [SerializeField] private GameObject[] hideOnResult = new GameObject[0];
 
     [Header("リザルト画面")]
-    public ResultSequenceController resultController;
+    [SerializeField] private ResultSequenceController resultController;
     [Tooltip("リザルトの背景に使う、表示開始時のゲーム画面のぼかし画像。")]
-    public ResultBackgroundBlur backgroundBlur;
+    [SerializeField] private ResultBackgroundBlur backgroundBlur;
     [Tooltip("リザルトにチャレンジの成功回数を表示する。")]
-    [FormerlySerializedAs("showRefillCount")] public bool showChallengeCount = true;
+    [FormerlySerializedAs("showRefillCount")]
+    [SerializeField] private bool showChallengeCount = true;
     [Tooltip("クリアからリザルトを表示するまでの待ち時間（実時間・秒）。")]
-    [Min(0f)] public float showDelaySeconds = 0f;
+    [Min(0f)] [SerializeField] private float showDelaySeconds = 0f;
 
     [Header("ランク判定")]
     [Tooltip("残水率の下限を上位ランクから順に指定する。最初に条件を満たしたランクを採用する。")]
-    public List<RankThreshold> rankThresholds = new List<RankThreshold>();
+    [SerializeField] private List<RankThreshold> rankThresholds = new List<RankThreshold>();
     [Tooltip("ランクを1段上げるために必要な成功回数。0で昇格なし。")]
-    [Min(0)] public int challengeBonusMinSuccesses = 3;
+    [Min(0)] [SerializeField] private int challengeBonusMinSuccesses = 3;
     [Tooltip("最上位ランクでさらに昇格条件を満たしたときのランク。空欄なら最上位のまま。")]
-    public string topRankBonusRank = "S+";
+    [SerializeField] private string topRankBonusRank = "S+";
 
     [Header("自己ベスト")]
-    public PersonalBestMetric personalBestMetric = PersonalBestMetric.None;
+    [SerializeField] private PersonalBestMetric personalBestMetric = PersonalBestMetric.None;
     [Tooltip("記録を区分するステージ名。空欄なら現在のシーン名を使う。")]
-    public string stageId = "";
+    [SerializeField] private string stageId = "";
     [Tooltip("記録を区分する難易度名。")]
-    public string difficultyId = "default";
+    [SerializeField] private string difficultyId = "default";
     [Tooltip("同じ条件で自己ベストを比較するためのルール番号。")]
-    public string rulesVersion = "1";
+    [SerializeField] private string rulesVersion = "1";
     [Tooltip("初回記録も自己ベスト更新として表示する。無効時は記録だけを保存する。")]
-    public bool celebrateFirstRecord = true;
+    [SerializeField] private bool celebrateFirstRecord = true;
 
+    private GameStateManager boundState;
+    private ResultSequenceController boundController;
+    private bool committed;
+    private bool leaving;
+    private ResultData committedResult;
+    private bool committedIsNewBest;
+    private CursorLockMode savedLockState;
+    private bool savedCursorVisible;
+
+    public GameStateManager StateManager => gameStateManager;
+    public HudController Hud => hud;
+    public ResultSequenceController ResultController => resultController;
     public bool ResultCommitted => committed;
     public ResultData CommittedResult => committedResult;
     public bool CommittedIsNewPersonalBest => committedIsNewBest;
 
-    GameStateManager boundState;
-    ResultSequenceController boundController;
-    bool committed;
-    bool leaving;
-    ResultData committedResult;
-    bool committedIsNewBest;
-    CursorLockMode savedLockState;
-    bool savedCursorVisible;
-
-    void Awake()
+    public float ShowDelaySeconds
     {
-        if (resultController == null) return;
+        get => showDelaySeconds;
+        set => showDelaySeconds = value;
+    }
+
+    private void Awake()
+    {
+        if (resultController == null)
+        {
+            return;
+        }
         if (transform.IsChildOf(resultController.transform))
-            Debug.LogWarning("GameResultPresenter: put this on GameManager, not under the result canvas - hiding the canvas would disable it.", this);
+        {
+            Debug.LogWarning($"[{nameof(GameResultPresenter)}] 結果画面を非表示にすると、このコンポーネントも停止します。GameManager に配置してください。", this);
+        }
 
         // サンプル値で結果画面が再生されないよう、Start より先にデモを無効にする。
         foreach (ResultDemo demo in resultController.GetComponentsInChildren<ResultDemo>(true))
@@ -96,15 +114,18 @@ public class GameResultPresenter : MonoBehaviour
         resultController.Hide();
     }
 
-    void OnEnable() => Rebind();
-    void OnDisable() => Unbind();
+    private void OnEnable() => Rebind();
+    private void OnDisable() => Unbind();
 
     public void Rebind()
     {
         Unbind();
         boundState = gameStateManager;
         boundController = resultController;
-        if (boundState != null) boundState.OnCleared += HandleCleared;
+        if (boundState != null)
+        {
+            boundState.OnCleared += HandleCleared;
+        }
         // ボタンのクリックと画面側の通知を重複して受けないようにする。
         if (boundController != null)
         {
@@ -113,9 +134,12 @@ public class GameResultPresenter : MonoBehaviour
         }
     }
 
-    void Unbind()
+    private void Unbind()
     {
-        if (boundState != null) boundState.OnCleared -= HandleCleared;
+        if (boundState != null)
+        {
+            boundState.OnCleared -= HandleCleared;
+        }
         if (boundController != null)
         {
             boundController.onRetry.RemoveListener(HandleRetry);
@@ -125,10 +149,13 @@ public class GameResultPresenter : MonoBehaviour
         boundController = null;
     }
 
-    void HandleCleared()
+    private void HandleCleared()
     {
         // 到着演出の前に結果を一度だけ確定し、その値で表示と自己ベストをそろえる。
-        if (committed) return;
+        if (committed)
+        {
+            return;
+        }
         committed = true;
 
         committedResult = BuildResult();
@@ -136,34 +163,58 @@ public class GameResultPresenter : MonoBehaviour
         committedResult.rank = ApplyChallengeBonus(committedResult.baseRank, committedResult.challengeSuccessCount);
         committedIsNewBest = RecordPersonalBest(committedResult);
 
-        if (CupCaper.GoalDelivery.CupGoalResultGate.TryBegin(this, ShowPlacedGoalResult)) return;
+        // カップを置く演出が始まった場合は、置き終わってから結果画面を開く。
+        if (CupCaper.GoalDelivery.CupGoalResultGate.TryBegin(this, ShowPlacedGoalResult))
+        {
+            return;
+        }
         HideDuringGoalResult();
 
-        if (showDelaySeconds > 0f) StartCoroutine(ShowResultAfterDelay());
-        else ShowResultScreen();
+        if (showDelaySeconds > 0f)
+        {
+            StartCoroutine(ShowResultAfterDelay());
+        }
+        else
+        {
+            ShowResultScreen();
+        }
     }
 
-    void ShowPlacedGoalResult()
+    private void ShowPlacedGoalResult()
     {
-        if (leaving || !isActiveAndEnabled) return;
+        if (leaving || !isActiveAndEnabled)
+        {
+            return;
+        }
         HideDuringGoalResult();
         ShowResultScreen();
     }
 
-    void HideDuringGoalResult()
+    private void HideDuringGoalResult()
     {
-        if (hud != null) hud.gameObject.SetActive(false);
-        foreach (GameObject go in hideOnResult)
-            if (go != null) go.SetActive(false);
+        if (hud != null)
+        {
+            hud.gameObject.SetActive(false);
+        }
+        foreach (GameObject target in hideOnResult)
+        {
+            if (target != null)
+            {
+                target.SetActive(false);
+            }
+        }
     }
 
-    IEnumerator ShowResultAfterDelay()
+    private IEnumerator ShowResultAfterDelay()
     {
         yield return new WaitForSecondsRealtime(showDelaySeconds);
-        if (!leaving) ShowResultScreen();
+        if (!leaving)
+        {
+            ShowResultScreen();
+        }
     }
 
-    void ShowResultScreen()
+    private void ShowResultScreen()
     {
         savedLockState = Cursor.lockState;
         savedCursorVisible = Cursor.visible;
@@ -172,15 +223,18 @@ public class GameResultPresenter : MonoBehaviour
 
         if (resultController == null)
         {
-            Debug.LogWarning("GameResultPresenter: no ResultSequenceController assigned; result not shown.", this);
+            Debug.LogWarning($"[{nameof(GameResultPresenter)}] {nameof(ResultSequenceController)} が未設定のため、結果画面を表示できません。", this);
             return;
         }
-        if (backgroundBlur != null) backgroundBlur.Capture();
+        if (backgroundBlur != null)
+        {
+            backgroundBlur.Capture();
+        }
         ActivateParents(resultController.transform);
         resultController.Show(committedResult, committedIsNewBest);
     }
 
-    ResultData BuildResult()
+    private ResultData BuildResult()
     {
         float remaining = 0f;
         float spilledPercent = 0f;
@@ -190,11 +244,15 @@ public class GameResultPresenter : MonoBehaviour
             if (Finite(max) && max > 0f)
             {
                 if (Finite(waterSystem.CurrentWater))
+                {
                     remaining = Mathf.Clamp01(waterSystem.CurrentWater / max);
+                }
             }
             // 補充できるため、こぼした総量はカップの容量（100%）を超えることがある。
             if (Finite(waterSystem.TotalSpilled) && Finite(max) && max > 0f)
+            {
                 spilledPercent = Mathf.Max(0f, waterSystem.TotalSpilled / max * 100f);
+            }
         }
         CupCorrectionJudge judge = correctionJudge != null ? correctionJudge : FindObjectOfType<CupCorrectionJudge>();
 
@@ -209,38 +267,59 @@ public class GameResultPresenter : MonoBehaviour
         return data;
     }
 
-    string EvaluateRank(ResultData data)
+    private string EvaluateRank(ResultData data)
     {
         int percent = DisplayedPercent(data.remainingFraction);
-        foreach (RankThreshold t in rankThresholds)
-            if (t != null && !string.IsNullOrWhiteSpace(t.rank) && percent >= t.minRemainingPercent)
-                return t.rank.Trim();
+        foreach (RankThreshold threshold in rankThresholds)
+        {
+            if (threshold != null && !string.IsNullOrWhiteSpace(threshold.Rank) && percent >= threshold.MinRemainingPercent)
+            {
+                return threshold.Rank.Trim();
+            }
+        }
         return "—";
     }
 
-    // 必要な成功数に達したら、残水量で決めたランクを一段だけ上げる。最上位なら topRankBonusRank（S+）にする。
-    string ApplyChallengeBonus(string rank, int successes)
+    // 立て直しに必要な回数だけ成功したら、残水量で決めたランクを一段上げる。
+    private string ApplyChallengeBonus(string rank, int successes)
     {
-        if (challengeBonusMinSuccesses <= 0 || successes < challengeBonusMinSuccesses) return rank;
+        if (challengeBonusMinSuccesses <= 0 || successes < challengeBonusMinSuccesses)
+        {
+            return rank;
+        }
+        // 基本ランクが最上位のときは、設定されていれば特別ランクを使う。
         foreach (RankThreshold top in rankThresholds)
         {
-            if (top == null || string.IsNullOrWhiteSpace(top.rank)) continue;
-            if (string.Equals(top.rank.Trim(), rank, StringComparison.OrdinalIgnoreCase) && !string.IsNullOrWhiteSpace(topRankBonusRank))
+            if (top == null || string.IsNullOrWhiteSpace(top.Rank))
+            {
+                continue;
+            }
+            if (string.Equals(top.Rank.Trim(), rank, StringComparison.OrdinalIgnoreCase)
+                && !string.IsNullOrWhiteSpace(topRankBonusRank))
+            {
                 return topRankBonusRank.Trim();
+            }
             break;
         }
         for (int i = 1; i < rankThresholds.Count; i++)
         {
-            RankThreshold t = rankThresholds[i];
-            if (t == null || !string.Equals(t.rank?.Trim(), rank, StringComparison.OrdinalIgnoreCase)) continue;
+            RankThreshold threshold = rankThresholds[i];
+            if (threshold == null || !string.Equals(threshold.Rank?.Trim(), rank, StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
             for (int j = i - 1; j >= 0; j--)
-                if (rankThresholds[j] != null && !string.IsNullOrWhiteSpace(rankThresholds[j].rank))
-                    return rankThresholds[j].rank.Trim();
+            {
+                if (rankThresholds[j] != null && !string.IsNullOrWhiteSpace(rankThresholds[j].Rank))
+                {
+                    return rankThresholds[j].Rank.Trim();
+                }
+            }
         }
         return rank;
     }
 
-    bool RecordPersonalBest(ResultData data)
+    private bool RecordPersonalBest(ResultData data)
     {
         float value;
         bool higherIsBetter;
@@ -263,7 +342,10 @@ public class GameResultPresenter : MonoBehaviour
         // 初回記録では TryRecord が false を返すため、保存後の値で初回更新を確認する。
         bool hadBest = PersonalBestStore.TryGet(scope, out _, out _);
         bool improved = PersonalBestStore.TryRecord(scope, value, higherIsBetter);
-        if (improved) return true;
+        if (improved)
+        {
+            return true;
+        }
         return celebrateFirstRecord && !hadBest && PersonalBestStore.TryGet(scope, out _, out _);
     }
 
@@ -283,9 +365,12 @@ public class GameResultPresenter : MonoBehaviour
                "|metric=" + personalBestMetric;
     }
 
-    void HandleRetry()
+    private void HandleRetry()
     {
-        if (!BeginLeaving()) return;
+        if (!BeginLeaving())
+        {
+            return;
+        }
         if (gameStateManager != null)
         {
             gameStateManager.RestartScene();
@@ -297,9 +382,12 @@ public class GameResultPresenter : MonoBehaviour
         }
     }
 
-    void HandleTitle()
+    private void HandleTitle()
     {
-        if (!BeginLeaving()) return;
+        if (!BeginLeaving())
+        {
+            return;
+        }
         if (gameStateManager != null)
         {
             gameStateManager.ReturnToTitle();
@@ -311,22 +399,30 @@ public class GameResultPresenter : MonoBehaviour
         }
     }
 
-    bool BeginLeaving()
+    private bool BeginLeaving()
     {
-        if (leaving) return false;
+        if (leaving)
+        {
+            return false;
+        }
         leaving = true;
         Cursor.lockState = savedLockState;
         Cursor.visible = savedCursorVisible;
         return true;
     }
 
-    static void ActivateParents(Transform t)
+    private static void ActivateParents(Transform target)
     {
-        for (Transform p = t.parent; p != null; p = p.parent)
-            if (!p.gameObject.activeSelf) p.gameObject.SetActive(true);
+        for (Transform parent = target.parent; parent != null; parent = parent.parent)
+        {
+            if (!parent.gameObject.activeSelf)
+            {
+                parent.gameObject.SetActive(true);
+            }
+        }
     }
 
-    static int DisplayedPercent(float fraction) => Mathf.RoundToInt(Mathf.Clamp01(fraction) * 100f);
+    private static int DisplayedPercent(float fraction) => Mathf.RoundToInt(Mathf.Clamp01(fraction) * 100f);
 
-    static bool Finite(float v) => !float.IsNaN(v) && !float.IsInfinity(v);
+    private static bool Finite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
 }

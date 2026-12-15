@@ -10,9 +10,9 @@ using UnityEngine.UI;
 namespace CupCaper.Practice
 {
     /// <summary>
-    /// Runs only in the practice scene. The main game's systems own input, motion, tilt judgment,
-    /// feedback, the water HUD, the start countdown and the pause menu; this director only drives
-    /// the short scripted route and the tutorial-only instruction card.
+    /// 練習シーン専用。短い経路の進行と操作説明カードの表示を制御する。
+    /// 入力、移動、傾きの判定、フィードバックは本編と同じ仕組みを使う。
+    /// 水量表示、開始時のカウントダウン、ポーズメニューも本編と共通。
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class CupPracticeDirector : MonoBehaviour, ICupExternalTilt
@@ -62,8 +62,8 @@ namespace CupCaper.Practice
         float challengeStartedAt, goalHintAt;
         bool turnPrompt, goalPrompt, ready, waitingForCup, finished;
 
-        // The systems prefab sets the native random magnitude to zero. Its normal start/end lifecycle
-        // remains intact; the judge adds this one repeatable left lean through the stage-tilt API.
+        // プレハブ側でランダムな傾きをゼロにし、開始と終了の処理は本編と共通にする。
+        // 判定時にステージの傾き用 API を通して、毎回同じ左向きの傾きを加える。
         public bool ExternalTiltActive => disturbance != null && disturbance.IsActive;
         public Vector2 ExternalTilt => ExternalTiltActive
             ? new Vector2(0f, FixedLeftLean * Mathf.Clamp01((Time.time - challengeStartedAt) / ChallengeRamp))
@@ -87,7 +87,7 @@ namespace CupCaper.Practice
                 return;
             }
 
-            // Configure native scene references before the first Awake/OnEnable/Start of the rig.
+            // リグの Awake、OnEnable、Start が最初に呼ばれる前に、シーン内の参照を設定する。
             var mount = new GameObject("Practice actors");
             mount.transform.SetParent(transform, false);
             mount.SetActive(false);
@@ -98,7 +98,7 @@ namespace CupCaper.Practice
             cup = player.GetComponentInChildren<CupController>(true);
             playerCamera = player.GetComponentInChildren<Camera>(true);
 
-            // The prefab's GameStateManager carries the title scene name used by the pause menu.
+            // プレハブの GameStateManager に、ポーズメニューで使うタイトルシーン名が保存されている。
             state = systems.GetComponent<GameStateManager>();
             if (!state) state = systems.AddComponent<GameStateManager>();
             state.runner = runner;
@@ -123,7 +123,7 @@ namespace CupCaper.Practice
             water = systems.AddComponent<WaterSystem>();
             water.balance = balance;
             water.gameStateManager = state;
-            water.waterFillImage = hudController.waterFill;   // the main game's cup icon in the top left
+            water.waterFillImage = hudController.waterFill;   // 画面左上のカップアイコンは本編と共通
             runner.waterSystem = water;
             runner.forwardSpeed = WalkSpeed;
             runner.SetHeld(true);
@@ -135,12 +135,12 @@ namespace CupCaper.Practice
                 exits = ChoiceRouteAssist.Exit.East
             } };
             runner.routeAssist = route;
-            // World obstacles constrain the capsule normally. Practice has no wall-collision loss trigger.
+            // 障害物との当たり判定は残し、練習中は壁にぶつかっても失敗にしない。
             var collision = player.GetComponent<CollisionHandler>();
             if (collision) collision.enabled = false;
 
-            // Same input path as the main stages: the ATOM receiver stays open the whole time, so a cup
-            // that connects late is picked up without reloading. Arrow keys only in the developer mode.
+            // 本編と同じく ATOM の受信を続け、後から接続してもシーンを読み直さずに使えるようにする。
+            // 矢印キーでの操作は開発者モードに限る。
             calibration = systems.GetComponent<ImuCalibration>();
             var bridge = systems.AddComponent<AtomUdpBridge>();
             var mock = systems.AddComponent<MockImuInputProvider>();
@@ -235,8 +235,8 @@ namespace CupCaper.Practice
         {
             if (!ready) yield break;
             hud.ShowStart();
-            // The HUD's StartCountdown runs the main game's start: it waits for the cup (or opens the grip
-            // wizard) and counts 3-2-1. A late cup simply lets the countdown begin when it arrives.
+            // 本編の StartCountdown でカップの接続を待ち、必要に応じて持ち方の調整画面を開く。
+            // 接続が遅れた場合も、準備が整ってから 3、2、1 とカウントダウンする。
             while (state.State != GamePlayState.Playing) yield return null;
             runner.SetHeld(false);
             phase = Phase.FirstLeg;
@@ -247,7 +247,7 @@ namespace CupCaper.Practice
         {
             if (!ready || finished) return;
             hud.SetKeyboardInput(!calibration.UsesRealGrip);
-            // The pause menu and grip wizard carry their own hints; keep the tutorial card out of their way.
+            // ポーズ中や持ち方の調整中は、それぞれの案内と重ならないように説明カードを隠す。
             hud.SetCardVisible(state.State != GamePlayState.Paused && !CupGripCalibrationView.IsVisible);
             if (phase == Phase.Intro) return;
             HoldWhileCupIsMissing();
@@ -292,18 +292,18 @@ namespace CupCaper.Practice
             }
         }
 
-        // A cup that stops sending freezes walking, draining and the challenge clock (all scaled time)
-        // until packets return; the run then continues from the same place. The pause menu owns
-        // time while it is open, so the hold only applies during play.
+        // カップからの受信が途切れたら、ゲーム内時間を止めて歩行、水量の減少、チャレンジの計時を一時停止する。
+        // 受信が戻ったら、中断した位置から再開する。
+        // ポーズ中はメニュー側が時間を管理するため、プレイ中だけ停止処理を行う。
         void HoldWhileCupIsMissing()
         {
             if (!calibration.UsesRealGrip || CupGripCalibrationView.BlocksInput) return;
             if (state.State != GamePlayState.Playing)
             {
-                waitingForCup = false;   // re-evaluated as soon as play resumes
+                waitingForCup = false;   // プレイ再開時に判定し直す
                 return;
             }
-            // A single late packet (Wi-Fi jitter, a long frame) must not flash the hold on and off.
+            // Wi-Fi の揺らぎやフレーム落ちによる一時的な受信の遅れでは停止しない。
             bool stale = !calibration.HasFreshGripSample;
             if (!stale) missingSince = -1f;
             else if (missingSince < 0f) missingSince = Time.realtimeSinceStartup;
@@ -343,7 +343,7 @@ namespace CupCaper.Practice
 
         IEnumerator Deliver()
         {
-            // Use the same visible glass and water. The actor rig remains scene-owned for clean retries.
+            // カップと水はそのまま使い、リトライ時にリグを作り直せるようシーン内に残す。
             cup.enabled = false;
             waterAudio.enabled = false;
             cup.GetComponent<CupFootstepBob>().enabled = false;
@@ -390,8 +390,8 @@ namespace CupCaper.Practice
             ShowEndPanel("カップが空になった", "台所に戻って、もう一度水をくもう");
         }
 
-        // The run is over: hand input to the completion panel only. The pause menu and the state
-        // manager's shortcut keys (P / C / R) are switched off so one key never opens two menus.
+        // 練習終了後は終了画面だけで入力を受け付ける。
+        // 一度の入力で二つのメニューが開かないよう、ポーズメニューとショートカットキー（P / C / R）を無効にする。
         void ShowEndPanel(string heading, string message)
         {
             finished = true;
@@ -454,7 +454,7 @@ namespace CupCaper.Practice
             if (state) state.OnGameOver -= WaterRanOut;
             if (completeRetry) completeRetry.onClick.RemoveListener(RetryFromPanel);
             if (completeTitle) completeTitle.onClick.RemoveListener(TitleFromPanel);
-            // Never carry a frozen clock into the next scene.
+            // 時間が止まったまま次のシーンに移らないようにする。
             if (waitingForCup) Time.timeScale = 1f;
             if (balance) Destroy(balance);
         }

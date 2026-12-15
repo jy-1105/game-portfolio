@@ -11,7 +11,7 @@
   <meta property="og:image" content="https://jy-1105.github.io/game-portfolio/media/cup.jpg">
   <link rel="icon" href="pad.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=20261215b">
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=20261215d"></script>
 </head>
 <body id="top">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -51,7 +51,7 @@
     <h2>作品一覧<small lang="en">WORKS</small></h2>
     <div class="works">
       <article id="tremor" class="work cup">
-        <div class="cover"><a href="media/cup.mp4" class="poster" data-video="cup" id="tremor-play-video" aria-label="こぼさない一歩のプレイ動画を再生、1分43秒">
+        <div class="cover"><a href="media/cup.mp4?v=20261215d" class="poster" data-video="cup" id="tremor-play-video" aria-label="こぼさない一歩のプレイ動画を再生、1分43秒">
           <img src="media/cup.jpg" alt="病院の廊下で水がこぼれるゲーム画面と、右手に持った実物のカップ" width="1385" height="884" fetchpriority="high">
           <span class="watch"><i><svg><use href="#play"/></svg></i>プレイ動画</span><time datetime="PT1M43S">1:43</time>
         </a></div>
@@ -62,7 +62,7 @@
           <ul class="tags"><li>Unity</li><li>C#</li><li>Arduino</li><li>卒業研究</li></ul>
           <div class="links">
             <a href="#cup-tech" aria-label="こぼさない一歩の実装の工夫">実装の工夫</a>
-            <a href="docs/cup.pdf?v=20261215c" target="_blank" rel="noopener" aria-label="こぼさない一歩の作品説明書 PDF、11ページ"><svg><use href="#doc"/></svg>作品説明書</a>
+            <a href="docs/cup.pdf?v=20261215d" target="_blank" rel="noopener" aria-label="こぼさない一歩の作品説明書 PDF、11ページ"><svg><use href="#doc"/></svg>作品説明書</a>
             <a href="#cup-source" aria-label="こぼさない一歩のソースコード"><svg><use href="#code"/></svg>コード</a>
           </div>
           <a id="cup-download" class="download" href="https://github.com/jy-1105/game-portfolio/releases/download/windows-2026-12-15/Kobosanai-Ippo-Windows.zip" aria-label="こぼさない一歩のWindows版をダウンロード（ZIP、約260 MB）">
@@ -86,7 +86,7 @@
           <ul class="tags"><li>Unity</li><li>C#</li><li>SteamVR</li><li>PC VR</li></ul>
           <div class="links">
             <a href="#sushi-tech" aria-label="VR寿司弾丸の実装の工夫">実装の工夫</a>
-            <a href="docs/sushi.pdf" target="_blank" rel="noopener" aria-label="VR寿司弾丸の作品説明書 PDF、9ページ"><svg><use href="#doc"/></svg>作品説明書</a>
+            <a href="docs/sushi.pdf?v=20261215d" target="_blank" rel="noopener" aria-label="VR寿司弾丸の作品説明書 PDF、9ページ"><svg><use href="#doc"/></svg>作品説明書</a>
             <a href="#sushi-source" aria-label="VR寿司弾丸のソースコード"><svg><use href="#code"/></svg>コード</a>
           </div>
           <a id="sushi-download" class="download" href="https://github.com/jy-1105/game-portfolio/releases/download/windows-2026-12-15/VR-Sushi-Dangan-Windows.zip" aria-label="VR寿司弾丸のWindows版をダウンロード（ZIP、約148 MB）">
@@ -113,17 +113,18 @@
           <h3><span>握り方が変わっても、</span><span>画面の「前」をそろえる</span></h3>
           <p>手が震えると、水を運ぶという日常の動作がどれほど難しくなるかを体験できるゲームです。実物のカップにセンサーと振動ユニットを取り付け、手元の動きを画面に反映しました。</p>
           <p>同じ方向に傾けても、持ち方でセンサーの向きが変わります。そこで、握ったままカップを画面に向けて傾けてもらい、その方向をゲーム内の「前」に設定します。</p>
-          <a class="clip" href="media/cup.mp4#t=24" data-video="cup" data-start="24"><svg><use href="#play"/></svg>持ち方の調整を見る <time>0:24</time></a>
+          <a class="clip" href="media/cup.mp4?v=20261215d#t=24" data-video="cup" data-start="24"><svg><use href="#play"/></svg>持ち方の調整を見る <time>0:24</time></a>
         </div>
         <figure><img loading="lazy" src="media/device.jpg" width="904" height="680" alt="センサーと振動ユニットを組み込んだカップ型デバイス"><figcaption>ATOM Matrix と hapStak を使ったカップ型デバイス</figcaption></figure>
       </div>
-      <dl class="roles"><dt>担当</dt><dd>企画、デバイスの製作、ゲーム全体の実装。室内の3Dモデルと水のシェーダーには既存素材を使用しました。</dd>
+      <dl class="roles"><dt>卒業研究題目</dt><dd>カップ型デバイスを用いた手の震えを伴う水運びゲームの制作</dd>
+      <dt>担当</dt><dd>企画、デバイスの製作、ゲーム全体の実装。室内の3Dモデルと水のシェーダーには既存素材を使用しました。</dd>
       <dt>開発環境</dt><dd class="tools"><span>Unity 2022.3</span><span>C#</span><span>Arduino（C/C++）</span><span>Wi-Fi・UDP通信</span></dd></dl>
       <div class="topics">
         <details open><summary>センサーの細かな揺れを抑える<svg><use href="#plus"/></svg></summary>
           <div><p>手元を止めても入力値が細かく変わり、画面のカップが揺れていました。小さな傾きを弱めたうえで、前のフレームからの経過時間に応じて入力を滑らかにしました。</p>
           <p>時定数を0.12秒に設定した指数平滑化で、角度のばらつきは <strong class="value">0.86° から 0.24°</strong> に減少しました。</p>
-          <p class="note">模擬入力による200試行で、各試行の角度の標準偏差を平均した値です。<a href="docs/cup.pdf?v=20261215c#page=5" target="_blank" rel="noopener">グラフを見る（PDF 5ページ）</a></p>
+          <p class="note">模擬入力による200試行で、各試行の角度の標準偏差を平均した値です。<a href="docs/cup.pdf?v=20261215d#page=5" target="_blank" rel="noopener">グラフを見る（PDF 5ページ）</a></p>
           <a class="inline-code" href="source/cup/Assets/Scripts/Device/ImuCalibration.cs" data-line="164"><svg><use href="#code"/></svg>ImuCalibration.cs</a></div>
         </details>
         <details><summary>曲がった直後に持ち直す時間をつくる<svg><use href="#plus"/></svg></summary>
@@ -144,7 +145,7 @@
         <a href="source/cup/Assets/Scripts/Device/HapticFeedbackController.cs" data-line="211"><b><svg><use href="#code"/></svg>HapticFeedbackController.cs</b><span>手の震えと水の流出を別々の振動に変換</span></a>
         <a href="source/cup/Assets/Scripts/Device/AtomUdpBridge.cs" data-line="125"><b><svg><use href="#code"/></svg>AtomUdpBridge.cs</b><span>センサー値の受信と振動指示の送信</span></a>
         <a href="source/cup/Firmware/CupDeviceController/CupDeviceController.ino" data-line="243"><b><svg><use href="#code"/></svg>CupDeviceController.ino</b><span>デバイス側で二つの振動を上限内に合成</span></a>
-        <a href="source/cup/Assets/Scripts/UI/GameResultPresenter.cs" data-line="222"><b><svg><use href="#code"/></svg>GameResultPresenter.cs</b><span>水の残量と立て直しの成功回数からランクを決定</span></a>
+        <a href="source/cup/Assets/Scripts/UI/GameResultPresenter.cs" data-line="163"><b><svg><use href="#code"/></svg>GameResultPresenter.cs</b><span>立て直しに3回以上成功すると1段階昇格。基本ランクがSならS+に</span></a>
         <a href="source/cup/Assets/Scripts/UI/CupShakeSubmitPanel.cs" data-line="88"><b><svg><use href="#code"/></svg>CupShakeSubmitPanel.cs</b><span>カップを振ったときに選択中のボタンを確定</span></a>
         </div>
       </section>
@@ -160,14 +161,14 @@
         </div>
         <figure><img loading="lazy" src="media/order.jpg" width="779" height="344" alt="まぐろを注文するお客さんの頭上のアイコンと残り時間"><figcaption>お客さんの頭上に注文の品と残り時間を表示</figcaption></figure>
       </div>
-      <dl class="roles"><dt>制作時の担当</dt><dd>注文アイコン、客の着席、注文・正誤判定、クレーマー対応。ゲームタイマーは共同で実装し、注文とクレーマーの処理にはメンバーが一部機能を追加しました。寿司を握って投げる操作は別のメンバーが担当しました。</dd>
+      <dl class="roles"><dt>制作時の担当</dt><dd>注文アイコン、客の着席、注文・正誤判定、クレーマー対応を担当しました。ゲーム全体の制限時間（90秒）と注文ごとの制限時間を管理するタイマーは、どちらも私が実装しました。注文とクレーマーの処理にはメンバーが一部機能を追加しました。寿司を握って投げる操作は別のメンバーが担当しました。</dd>
       <dt>個人改修</dt><dd>2026年9〜10月に、注文の状態管理、リザルト、録画処理などを改修しました。</dd>
       <dt>開発環境</dt><dd class="tools"><span>Unity 2022.3</span><span>C#</span><span>SteamVR Plugin（Interaction System）</span></dd></dl>
       <div class="topics">
         <details open><summary><span>リプレイ録画時のメインスレッドの停止時間を短縮</span><svg><use href="#plus"/></svg></summary>
           <div><p>チームメンバーが実装した録画処理では、フルHDの画像をCPUに読み戻すたびに待ち時間が発生していました。完成後、GPU上で画像を幅480ピクセルに縮小し、50枚に達したら古い画像から上書きする方式に改修しました。</p>
           <div class="metrics"><div><span>録画1回あたりのメインスレッド平均停止時間</span><strong>4.60 ms から 0.03 ms</strong></div><div><span>リプレイ画像のメモリ使用量</span><strong>791 MB から 24.7 MB</strong></div></div>
-          <p class="note">非VRの開発ビルドで、改修前後を交互に各3回実行し、中央値を比較しました。停止時間は各実行で録画30回分の平均です。<a href="docs/sushi.pdf#page=8" target="_blank" rel="noopener">測定条件を読む（PDF 8ページ）</a></p>
+          <p class="note">非VRの開発ビルドで、改修前後を交互に各3回実行し、中央値を比較しました。停止時間は各実行で録画30回分の平均です。<a href="docs/sushi.pdf?v=20261215d#page=8" target="_blank" rel="noopener">測定条件を読む（PDF 8ページ）</a></p>
           <a class="inline-code" href="source/sushi/Assets/Scripts/Managers/ReplayRecorder.cs" data-line="43"><svg><use href="#code"/></svg>ReplayRecorder.cs</a></div>
         </details>
         <details><summary>席に着いたお客さんだけが注文する仕組み<svg><use href="#plus"/></svg></summary>
@@ -180,8 +181,10 @@
         </details>
       </div>
       <section class="sources" id="sushi-source">
-        <div class="source-title"><h3>ソースコード <small>主な5件</small></h3><a href="https://github.com/jy-1105/game-portfolio/tree/main/source/sushi" target="_blank" rel="noopener"><svg><use href="#github"/></svg>全40件をGitHubで見る</a></div>
+        <div class="source-title"><h3>ソースコード <small>主な7件</small></h3><a href="https://github.com/jy-1105/game-portfolio/tree/main/source/sushi" target="_blank" rel="noopener"><svg><use href="#github"/></svg>全40件をGitHubで見る</a></div>
         <div class="source-list">
+        <a href="source/sushi/Assets/Scripts/Customer/HeadUIFollower.cs" data-line="41"><b><svg><use href="#code"/></svg>HeadUIFollower.cs</b><span>注文パネルをお客さんの頭に追従させ、カメラに向ける</span></a>
+        <a href="source/sushi/Assets/Scripts/Customer/CustomerOrderView.cs" data-line="31"><b><svg><use href="#code"/></svg>CustomerOrderView.cs</b><span>注文アイコンを表示し、残り時間に応じてゲージの色を変更</span></a>
         <a href="source/sushi/Assets/Scripts/Customer/CustomerOrderWithTimer.cs" data-line="122"><b><svg><use href="#code"/></svg>CustomerOrderWithTimer.cs</b><span>注文と届いた寿司を照合し、誤配なら注文を維持</span></a>
         <a href="source/sushi/Assets/Scripts/Customer/CustomerSitting.cs" data-line="68"><b><svg><use href="#code"/></svg>CustomerSitting.cs</b><span>座席までの経路を確認し、着席を注文側に通知</span></a>
         <a href="source/sushi/Assets/Scripts/Customer/AngryCustomer.cs" data-line="114"><b><svg><use href="#code"/></svg>AngryCustomer.cs</b><span>わさびが続けて当たっても撃退処理は一度だけ実行</span></a>

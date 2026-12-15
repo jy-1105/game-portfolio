@@ -12,7 +12,7 @@ public class GameTimer : MonoBehaviour
     public static GameTimer Instance { get; private set; }
 
     [Header("時間")]
-    [SerializeField] private float timeLimit = 120f;
+    [SerializeField] private float timeLimit = 90f;
     [SerializeField] private TextMeshProUGUI timerText;
 
     [Header("終了処理")]

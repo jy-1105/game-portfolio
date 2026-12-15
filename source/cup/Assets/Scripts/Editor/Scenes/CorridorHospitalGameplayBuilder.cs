@@ -116,11 +116,13 @@ public static class CorridorHospitalGameplayBuilder
         var results = manager.GetComponent<GameResultPresenter>();
         if (results != null)
         {
-            results.corridorBridge = null;
-            results.choicesBridge = null;
-            results.hospitalBridge = bridge;
-            results.stageId = StageId; // 自己ベストはステージごとに記録する。
-            EditorUtility.SetDirty(results);
+            var resultSettings = new SerializedObject(results);
+            resultSettings.FindProperty("corridorBridge").objectReferenceValue = null;
+            resultSettings.FindProperty("choicesBridge").objectReferenceValue = null;
+            resultSettings.FindProperty("hospitalBridge").objectReferenceValue = bridge;
+            // 自己ベストはステージごとに記録する。
+            resultSettings.FindProperty("stageId").stringValue = StageId;
+            resultSettings.ApplyModifiedProperties();
         }
 
         foreach (var surfaces in Object.FindObjectsOfType<FootstepSurfaceResolver>(true))

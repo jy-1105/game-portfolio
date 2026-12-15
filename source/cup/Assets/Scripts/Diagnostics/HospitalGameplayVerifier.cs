@@ -136,7 +136,7 @@ public sealed class HospitalGameplayVerifier : MonoBehaviour
         Check(name + " finished", stage.IsFinished && stage.CompletedChoices == 3);
 
         var results = FindObjectOfType<GameResultPresenter>(true);
-        Check(name + " result", results.ResultCommitted && results.resultController.gameObject.activeInHierarchy,
+        Check(name + " result", results.ResultCommitted && results.ResultController.gameObject.activeInHierarchy,
             "rank=" + results.CommittedResult.rank + " water=" + results.CommittedResult.remainingFraction.ToString("0.00") +
             " time=" + results.CommittedResult.clearTimeSeconds.ToString("0.0") + " challenges=" + results.CommittedResult.challengeSuccessCount);
 

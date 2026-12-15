@@ -18,8 +18,8 @@ using Object = UnityEngine.Object;
 namespace CupCaper.Practice.Editor
 {
     /// <summary>
-    /// Connects the practice scene to the main game's UI and adds it as the leftmost slot of the
-    /// title's stage select. Safe to run again: every step checks what is already there.
+    /// 練習シーンを本編の UI に接続し、タイトルのステージ選択の左端に追加する。
+    /// 再実行しても重複しないよう、各手順で既存の設定を確認する。
     /// </summary>
     public static class CupPracticeStageInstaller
     {
@@ -59,7 +59,7 @@ namespace CupCaper.Practice.Editor
             }
         }
 
-        // The pause menu's 「タイトルへ」 reads the title scene from GameStateManager, a serialized field.
+        // ポーズメニューの「タイトルへ」は GameStateManager に保存したタイトルシーン名を参照する。
         static void PrepareSystemsPrefab()
         {
             var root = PrefabUtility.LoadPrefabContents(SystemsPrefabPath);
@@ -93,14 +93,14 @@ namespace CupCaper.Practice.Editor
 
                 var gestureMenu = service.GetComponent<CupGestureMenu>();
                 var pause = pauseRoot.GetComponent<PauseMenuController>();
-                pause.gameState = null;   // the director assigns the runtime GameStateManager
+                pause.gameState = null;   // 実行時にディレクターが GameStateManager を設定する
                 var pauseOverlay = pause.menuRoot;
                 SetLabel(pause.retryButton, "もう一度");
                 SetLabel(pause.titleButton, "タイトルへ");
                 foreach (var shake in pauseRoot.GetComponentsInChildren<CupShakeSubmitPanel>(true))
                     shake.menu = gestureMenu;
 
-                // Completion panel: a second copy of the pause overlay, driven by the director.
+                // ポーズ画面を複製し、ディレクターが制御する練習終了画面として使う。
                 Transform existing = pauseRoot.transform.Find(CompleteOverlayName);
                 if (existing) Object.DestroyImmediate(existing.gameObject);
                 var complete = Object.Instantiate(pauseOverlay, pauseRoot.transform, false);
@@ -112,8 +112,8 @@ namespace CupCaper.Practice.Editor
                     completeShake.menu = gestureMenu;
                     completeShake.panel = complete.GetComponent<CanvasGroup>();
                 }
-                // While the end panel is open the (disabled) pause overlay never shows, but keep the
-                // pause panel from reacting if both were ever visible.
+                // 通常は終了画面を表示するとポーズ画面は無効になる。
+                // 両方が表示された場合に備え、ポーズ画面側の決定操作を無効にする。
                 var pauseShake = pauseOverlay.GetComponent<CupShakeSubmitPanel>();
                 if (pauseShake && completeShake)
                     pauseShake.blockers = new[] { complete.GetComponent<CanvasGroup>() };
@@ -171,7 +171,7 @@ namespace CupCaper.Practice.Editor
                     tutorial.transform.SetSiblingIndex(home.transform.GetSiblingIndex());
                     menu.tutorialStageButton = tutorial;
                 }
-                // Left to right: チュートリアル, 家, 病院 inside the card's 860 px inner width.
+                // カードの内幅 860 px に、左からチュートリアル、家、病院の順で並べる。
                 Place(tutorial, 530f);
                 Place(home, 825f);
                 Place(hospital, 1120f);

@@ -236,7 +236,7 @@ public class HospitalGameBridge : MonoBehaviour, ICupExternalTilt, IStageLoadRea
         goalMarker = HospitalGoalMarker.Create(stage.transform, GoalMarkerLocalPosition(), goalMarkerScale, goalPillarHeight);
         var presenter = FindObjectOfType<GameResultPresenter>(true);
         if (goalMarker != null && presenter != null)
-            presenter.showDelaySeconds = Mathf.Max(0f, goalCelebrationSeconds);
+            presenter.ShowDelaySeconds = Mathf.Max(0f, goalCelebrationSeconds);
     }
 
     void BindPlayerCollision()

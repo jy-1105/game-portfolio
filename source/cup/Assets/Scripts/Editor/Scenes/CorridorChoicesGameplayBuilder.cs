@@ -134,9 +134,12 @@ public static class CorridorChoicesGameplayBuilder
         var results = manager.GetComponent<GameResultPresenter>();
         if (results != null)
         {
-            results.corridorBridge = null;
-            results.choicesBridge = bridge;
-            results.stageId = StageId; // 自己ベストはステージごとに記録する。
+            var resultSettings = new SerializedObject(results);
+            resultSettings.FindProperty("corridorBridge").objectReferenceValue = null;
+            resultSettings.FindProperty("choicesBridge").objectReferenceValue = bridge;
+            // 自己ベストはステージごとに記録する。
+            resultSettings.FindProperty("stageId").stringValue = StageId;
+            resultSettings.ApplyModifiedProperties();
         }
 
         foreach (var sfx in Object.FindObjectsOfType<CupWaterSfxBridge>(true)) sfx.refill = null; // 旧マップ専用の補充ポイントを外す。

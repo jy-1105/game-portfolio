@@ -5,13 +5,13 @@ using UnityEngine;
 
 namespace CupCaper.GoalDelivery
 {
-    // The production presenter commits the result on arrival. Only opening the
-    // result view and starting its music are held until the visible cup is down.
+    // 本編と同じく、ゴール到着時に結果を確定する。
+    // リザルト画面の表示と BGM の再生だけを、カップを置き終えるまで待つ。
     [DisallowMultipleComponent]
     public sealed class CupGoalResultGate : MonoBehaviour
     {
-        // Do not change either stage merely by importing the package. This method
-        // is a live callback on installed projects, including stripped players.
+        // パッケージを取り込んだだけでは、家と病院の挙動を変えない。
+        // 組み込みの判定には、コードストリッピング後も残るコールバックを使う。
         public static bool Installed { get; } = typeof(GameResultPresenter).GetMethod(
             "ShowPlacedGoalResult", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.DeclaredOnly) != null;
 
@@ -24,8 +24,8 @@ namespace CupCaper.GoalDelivery
 
         public static bool TryBegin(GameResultPresenter presenter, Action show)
         {
-            if (!presenter || show == null || !presenter.resultController) return false;
-            GameStateManager manager = presenter.gameStateManager;
+            if (!presenter || show == null || !presenter.ResultController) return false;
+            GameStateManager manager = presenter.StateManager;
             if (!manager || manager.State != GamePlayState.Clear || !manager.runner) return false;
             Transform coaster = CupGoalDeliveryTable.FindCoaster(presenter);
             if (!coaster || coaster.gameObject.scene != manager.gameObject.scene) return false;
@@ -48,8 +48,8 @@ namespace CupCaper.GoalDelivery
         void Hold(GameResultPresenter presenter, GameStateManager manager, CupController cup)
         {
             state = manager;
-            // The ordinary Clear state already stops the runner, water and timer.
-            // Temporarily suppress R, the native Clear-state restart shortcut.
+            // 移動、水量の変化、タイマーは Clear 状態に入ると停止する。
+            // 演出中は R キーによるリトライも一時的に無効にする。
             restoreManager = state.enabled;
             if (restoreManager) state.enabled = false;
             if (IsSafeOverlay(state.clearPanel, presenter, cup))
@@ -57,8 +57,8 @@ namespace CupCaper.GoalDelivery
                 restoreLegacyPanel = state.clearPanel.activeSelf;
                 state.clearPanel.SetActive(false);
             }
-            if (presenter.hud && IsSafeOverlay(presenter.hud.gameObject, presenter, cup))
-                presenter.hud.gameObject.SetActive(false);
+            if (presenter.Hud && IsSafeOverlay(presenter.Hud.gameObject, presenter, cup))
+                presenter.Hud.gameObject.SetActive(false);
 
             foreach (var root in manager.gameObject.scene.GetRootGameObjects())
             {
@@ -76,7 +76,7 @@ namespace CupCaper.GoalDelivery
             if (!candidate) return false;
             Transform panel = candidate.transform;
             return !cup.transform.IsChildOf(panel) && !presenter.transform.IsChildOf(panel)
-                && !presenter.gameStateManager.transform.IsChildOf(panel);
+                && !presenter.StateManager.transform.IsChildOf(panel);
         }
 
         void Placed(GameResultPresenter presenter, Action show)
@@ -96,8 +96,8 @@ namespace CupCaper.GoalDelivery
             if (state)
             {
                 if (restoreManager) state.enabled = true;
-                // Leave the old text panel off during the native blur capture. The result view
-                // activates its own ancestors if a project nests it in the legacy canvas.
+                // ぼかし用の背景を撮る間は、旧テキストパネルを非表示にしておく。
+                // リザルト画面が旧 Canvas 内にある場合は、画面側で親オブジェクトを有効にする。
                 if (restoreOverlay && restoreLegacyPanel && state.clearPanel) state.clearPanel.SetActive(true);
             }
             state = null;
@@ -106,7 +106,7 @@ namespace CupCaper.GoalDelivery
 
         void OnDestroy()
         {
-            // A scene change owns its own UI and never receives this callback.
+            // 遷移先の UI に影響しないよう、元のシーンが残っているときだけ表示を戻す。
             if (inProgress) Release(gameObject.scene.isLoaded);
         }
     }

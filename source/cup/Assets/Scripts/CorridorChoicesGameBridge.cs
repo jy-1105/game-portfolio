@@ -175,7 +175,7 @@ public class CorridorChoicesGameBridge : MonoBehaviour
         goalMarker = HospitalGoalMarker.Create(parent, parent != null ? parent.InverseTransformPoint(point) : point);
         if (goalMarker == null) return;
         var presenter = FindObjectOfType<GameResultPresenter>(true);
-        if (presenter != null) presenter.showDelaySeconds = Mathf.Max(0f, goalCelebrationSeconds);
+        if (presenter != null) presenter.ShowDelaySeconds = Mathf.Max(0f, goalCelebrationSeconds);
     }
 
     void HandleSpill(float amount)

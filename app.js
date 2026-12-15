@@ -3,7 +3,7 @@
 const $ = selector => document.querySelector(selector);
 const $$ = selector => Array.from(document.querySelectorAll(selector));
 const videos = {
-  cup: {name: "こぼさない一歩", chapters: [[0,"振動の強さ"],[24,"持ち方の調整"],[31,"水を運ぶ"],[80,"水の補給"],[94,"リザルト"]]},
+  cup: {name: "こぼさない一歩", chapters: [[0,"振動の強さ"],[24,"持ち方の調整"],[31,"水を運ぶ"],[80,"水の補給"],[91,"リザルト"]]},
   sushi: {name: "VR寿司弾丸", chapters: [[0,"遊び方"],[15,"注文の表示"],[21,"寿司を届ける"],[27,"クレーマー対応"],[43,"リザルト"]]}
 };
 
@@ -81,7 +81,7 @@ $$("[data-video]").forEach(link => link.addEventListener("click", e => {
     chapters.append(button);
   });
   video.poster = "media/" + key + ".jpg";
-  video.src = "media/" + key + ".mp4";
+  video.src = link.href.split("#")[0];
   seek(Number(link.dataset.start || 0));
 }));
 

@@ -44,7 +44,7 @@ namespace CupCaper.GoalDelivery.Editor
                 return;
             }
 
-            // Stage edits beside the source so replacement is a same-volume operation.
+            // 同じボリューム内で置き換えられるよう、元ファイルと同じフォルダに一時ファイルを作る。
             string temp = path + "." + Guid.NewGuid().ToString("N") + "~";
             try
             {
@@ -68,8 +68,8 @@ namespace CupCaper.GoalDelivery.Editor
                 throw new InvalidOperationException("A partial or conflicting result hook already exists. The source was left intact.");
 
             var options = RegexOptions.Multiline | RegexOptions.CultureInvariant;
-            // A narrow structural match protects local result, rank and record customizations.
-            // A changed presentation contract must be reviewed; never replace a whole donor script.
+            // リザルトやランク、記録の処理を残すため、想定した構造に一致する箇所だけを書き換える。
+            // 表示の流れが異なる場合はスクリプト全体を上書きせず、手作業で確認する。
             var pattern = new Regex("(?<commit>" + Commit + @")(?<gap>\s+)(?<hide>" + Hide +
                                     @")(?<tail>\s+" + Delay + @")", options);
             var matches = pattern.Matches(input);

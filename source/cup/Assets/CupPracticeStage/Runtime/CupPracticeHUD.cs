@@ -5,9 +5,9 @@ using UnityEngine.UI;
 namespace CupCaper.Practice
 {
     /// <summary>
-    /// Tutorial-only interface: one short goal and the control hint for the current step.
-    /// Water, countdown, pause and the end buttons all come from the main game's UI.
-    /// This component reads no keys of its own.
+    /// チュートリアル専用。現在の手順の目標と操作方法を短く表示する。
+    /// 水量表示、カウントダウン、ポーズメニュー、終了時のボタンには本編の UI を使う。
+    /// このコンポーネントではキー入力を受け取らない。
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class CupPracticeHUD : MonoBehaviour
@@ -30,7 +30,7 @@ namespace CupCaper.Practice
                 SceneManager.MoveGameObjectToScene(canvas.gameObject, gameObject.scene);
             var overlay = canvas.gameObject.AddComponent<Canvas>();
             overlay.renderMode = RenderMode.ScreenSpaceOverlay;
-            overlay.sortingOrder = 30;   // under the countdown (90) and the pause menu
+            overlay.sortingOrder = 30;   // カウントダウン（90）とポーズメニューの背面に表示
             var scaler = canvas.gameObject.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1280, 720);
@@ -38,7 +38,7 @@ namespace CupCaper.Practice
             scaler.matchWidthOrHeight = .4f;
 
             card = Panel("Practice instruction", canvas, Ink);
-            // Tall enough for a two-line direction (hand action, then what to check on screen).
+            // 手元の操作と画面で確認する内容を 2 行で表示できる高さにする。
             Place(card, .5f, 0, 0, 89, 670, 112);
             var edge = Panel("Water edge", card, Water);
             Place(edge, 0, .5f, 1.5f, 0, 3, 112);
@@ -47,7 +47,7 @@ namespace CupCaper.Practice
             ShowStart();
         }
 
-        /// <summary>Use the main game's menu fonts; the bundled subset lacks many of the card's kanji.</summary>
+        /// <summary>同梱のサブセットには説明に必要な漢字が足りないため、本編のメニューと同じフォントを使う。</summary>
         public void UseFonts(Font headingFont, Font bodyFont)
         {
             if (heading && headingFont) heading.font = headingFont;

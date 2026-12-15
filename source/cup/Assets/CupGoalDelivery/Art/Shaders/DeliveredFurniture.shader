@@ -99,7 +99,7 @@ Shader "CupGoalDelivery/Furniture Finish"
         void VertexHome(inout appdata_full v,out Input o) { UNITY_INITIALIZE_OUTPUT(Input,o); o.homeUv=v.texcoord.xy; }
         void surf(Input i,inout SurfaceOutputStandard o)
         {
-            // The built-in and universal passes share the same metre-scaled finishes.
+            // Built-in と URP で模様の大きさがそろうよう、どちらもメートル単位で計算する。
             float2 uv=i.homeUv;
             float g=1;
             if (_Grain>.5 && _Grain<1.5) {

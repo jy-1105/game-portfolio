@@ -5,12 +5,12 @@ using UnityEngine.SceneManagement;
 
 namespace CupCaper.GoalDelivery
 {
-    // Place the destination before the player approaches; the native goal still owns its trigger.
+    // プレイヤーが近づく前にテーブルを配置し、到着判定は既存のゴールに任せる。
     [DisallowMultipleComponent]
     [DefaultExecutionOrder(500)]
     public sealed class CupGoalDeliveryTable : MonoBehaviour
     {
-        // Without the old marker the table is hard to spot, so a warm spotlight shines down on it.
+        // マーカーがなくてもテーブルを見つけやすいよう、上から暖色のスポットライトで照らす。
         static readonly Color SpotColor = new Color(1f, .8f, .48f);
         const float SpotIntensity = 14f, SpotPulse = .1f, SpotPulseSpeed = 2f;
         GameStateManager owner;
@@ -27,7 +27,7 @@ namespace CupCaper.GoalDelivery
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void CheckInitiallyLoadedScenes()
         {
-            // Also works when entering Play Mode with scene reload disabled.
+            // シーンの再読み込みを無効にして再生した場合も、読み込み済みのシーンに配置する。
             for (int i = 0; i < SceneManager.sceneCount; ++i)
                 InstallIn(SceneManager.GetSceneAt(i));
         }
@@ -37,8 +37,8 @@ namespace CupCaper.GoalDelivery
         static void InstallIn(Scene scene)
         {
             if (!scene.IsValid() || !scene.isLoaded || !CupGoalResultGate.Installed) return;
-            // These are the home/hospital gameplay scenes used by the native title loader.
-            // A sample or practice scene can share the same components without acquiring a table.
+            // タイトルから読み込む家と病院のプレイ用シーンだけを対象にする。
+            // 同じコンポーネントを使うサンプルや練習用のシーンには配置しない。
             bool homeScene = scene.name == "CorridorHomeChoices_Gameplay_Quality" ||
                              scene.name == "CorridorHomeChoices_Gameplay";
             bool hospitalScene = scene.name == "CorridorHospital_Gameplay";
@@ -83,7 +83,7 @@ namespace CupCaper.GoalDelivery
             var collider = goal.GetComponent<Collider>();
             Vector3 floor = collider ? collider.bounds.center : goal.position;
             floor.y = collider ? collider.bounds.min.y : goal.position.y;
-            // The last merge leads directly into the private room (local +X on the shipped home).
+            // 最後の合流地点から自室に向かう方向を使う。家ステージではローカルの +X 方向。
             Vector3 heading = bridge.stage ? bridge.stage.transform.right : goal.right;
             if (bridge.stage)
             {
@@ -123,7 +123,7 @@ namespace CupCaper.GoalDelivery
                 }
             }
             heading = Horizontal(heading);
-            // Beyond the terminal route sample, between the family lounge's existing furniture.
+            // 経路の終点より少し先にある家族ラウンジの家具の間に置く。
             if (!anchor.Place("HospitalTable", stage.transform.TransformPoint(goal) + heading * .84f,
                 heading, bridge.gameStateManager)) return;
             bridge.showGoalMarker = false;
@@ -132,7 +132,7 @@ namespace CupCaper.GoalDelivery
 
         void Start()
         {
-            // MockupBootstrap creates the older home bridge during Start; this component runs afterward.
+            // 旧版の家ステージでは、MockupBootstrap が Start でブリッジを生成してから処理する。
             var legacy = GetComponent<CorridorHomeStage>();
             if (!legacy || coaster) return;
             foreach (var root in gameObject.scene.GetRootGameObjects())
@@ -154,7 +154,7 @@ namespace CupCaper.GoalDelivery
             Vector3 floor = area ? area.bounds.center : bridge.goal.transform.position;
             if (area) floor.y = area.bounds.min.y;
             Vector3 heading = Horizontal(room.forward);
-            // This map already contains a collider specifically named for the intended landing table.
+            // このマップでは、カップを置くテーブルのコライダーを名前で特定できる。
             foreach (var top in room.GetComponentsInChildren<BoxCollider>())
             {
                 if (top.isTrigger || !top.enabled || !top.name.Replace('_', ' ').EndsWith("Cup landing table", StringComparison.OrdinalIgnoreCase)) continue;
@@ -162,7 +162,7 @@ namespace CupCaper.GoalDelivery
                 receiver.Place("Coaster", surface - heading * .19f, heading, bridge.gameStateManager);
                 return;
             }
-            // Some revisions rename baked collider nodes. Verify the original tabletop geometrically.
+            // ベイク済みのコライダー名が異なる場合は、位置と形状から天板を探す。
             Vector3 expected = floor + heading * 1.78f;
             Ray down = new Ray(expected + Vector3.up * .95f, Vector3.down);
             foreach (var top in room.GetComponentsInChildren<BoxCollider>())
@@ -207,11 +207,11 @@ namespace CupCaper.GoalDelivery
                 if (any) bounds.Encapsulate(r.bounds); else { bounds = r.bounds; any = true; }
             }
             Vector3 top = new Vector3(bounds.center.x, bounds.max.y, bounds.center.z);
-            // Hang the light just under the ceiling (or 1.6 m above the table when nothing is overhead).
+            // 照明を天井のすぐ下に置き、天井がなければ天板の 1.6 m 上に置く。
             float height = 1.6f;
             if (Physics.Raycast(top + Vector3.up * .05f, Vector3.up, out RaycastHit ceiling, 4f, ~0, QueryTriggerInteraction.Ignore))
                 height = Mathf.Clamp(ceiling.distance - .1f, .9f, 2.2f);
-            float radius = Mathf.Max(bounds.extents.x, bounds.extents.z) + .9f;   // a pool reaching past the table onto the floor
+            float radius = Mathf.Max(bounds.extents.x, bounds.extents.z) + .9f;   // テーブルの周りの床まで照らす
 
             var go = new GameObject("GoalTableSpotlight");
             go.transform.SetParent(model, true);
@@ -229,16 +229,16 @@ namespace CupCaper.GoalDelivery
 
         void Update()
         {
-            // A slow breath draws the eye without flashing.
+            // 点滅させずに目を引くよう、明るさをゆっくり変える。
             if (spot) spot.intensity = SpotIntensity * (1f + SpotPulse * Mathf.Sin(Time.time * SpotPulseSpeed));
         }
 
         public static Transform FindCoaster(GameResultPresenter presenter)
         {
-            if (!presenter || !presenter.gameStateManager) return null;
+            if (!presenter || !presenter.StateManager) return null;
             foreach (var root in presenter.gameObject.scene.GetRootGameObjects())
                 foreach (var delivery in root.GetComponentsInChildren<CupGoalDeliveryTable>())
-                    if (delivery.owner == presenter.gameStateManager && delivery.coaster) return delivery.coaster;
+                    if (delivery.owner == presenter.StateManager && delivery.coaster) return delivery.coaster;
             return null;
         }
     }

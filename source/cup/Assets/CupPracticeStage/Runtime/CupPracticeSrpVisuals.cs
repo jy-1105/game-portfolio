@@ -6,8 +6,8 @@ using UnityEngine.Rendering;
 
 namespace CupCaper.Practice
 {
-    // The production cup uses Built-in-only refraction. Keep its meshes and liquid
-    // simulation in URP, with a separate glass material for the practice scene.
+    // 本編のカップの屈折表現は Built-in 専用。
+    // URP ではメッシュと水のシミュレーションを残し、練習用のガラスマテリアルに切り替える。
     [DefaultExecutionOrder(10000)]
     public sealed class CupPracticeSrpVisuals : MonoBehaviour
     {

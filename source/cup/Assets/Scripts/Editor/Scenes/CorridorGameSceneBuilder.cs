@@ -141,8 +141,8 @@ public static class CorridorGameSceneBuilder
         PrefabUtility.SaveAsPrefabAssetAndConnect(hud.gameObject, PrefabFolder + "/HUD.prefab", InteractionMode.AutomatedAction);
 
         GameResultPresenter results = ResultUIInstaller.Install(scene);
-        GameObject resultsRoot = results != null && results.resultController != null
-            ? results.resultController.transform.root.gameObject : null;
+        GameObject resultsRoot = results != null && results.ResultController != null
+            ? results.ResultController.transform.root.gameObject : null;
         GameOverPresenter gameOver = ResultUIInstaller.InstallGameOver(scene);
         ResultUIInstaller.InstallMusic(scene);
         GameplaySfxInstaller.Install(scene);

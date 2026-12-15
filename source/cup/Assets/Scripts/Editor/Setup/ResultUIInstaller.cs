@@ -176,13 +176,20 @@ public static class ResultUIInstaller
 
         GameResultPresenter presenter = state.GetComponent<GameResultPresenter>();
         if (presenter == null) presenter = Undo.AddComponent<GameResultPresenter>(state.gameObject);
-        Undo.RecordObject(presenter, "Install Result UI");
-        presenter.gameStateManager = state;
-        presenter.resultController = controller;
-        if (presenter.waterSystem == null) presenter.waterSystem = FindInScene<WaterSystem>(scene);
-        if (presenter.corridorBridge == null) presenter.corridorBridge = FindInScene<CorridorGameBridge>(scene);
-        if (presenter.hud == null) presenter.hud = FindInScene<HudController>(scene);
-        if (presenter.backgroundBlur == null) presenter.backgroundBlur = FindOrCreateBlur(controller.transform);
+        var settings = new SerializedObject(presenter);
+        settings.FindProperty("gameStateManager").objectReferenceValue = state;
+        settings.FindProperty("resultController").objectReferenceValue = controller;
+
+        // 再設定時はシーンで割り当てた参照を残し、未設定の項目だけ補う。
+        var water = settings.FindProperty("waterSystem");
+        var corridor = settings.FindProperty("corridorBridge");
+        var hud = settings.FindProperty("hud");
+        var blur = settings.FindProperty("backgroundBlur");
+        if (water.objectReferenceValue == null) water.objectReferenceValue = FindInScene<WaterSystem>(scene);
+        if (corridor.objectReferenceValue == null) corridor.objectReferenceValue = FindInScene<CorridorGameBridge>(scene);
+        if (hud.objectReferenceValue == null) hud.objectReferenceValue = FindInScene<HudController>(scene);
+        if (blur.objectReferenceValue == null) blur.objectReferenceValue = FindOrCreateBlur(controller.transform);
+        settings.ApplyModifiedProperties();
 
         CupGameFactory.EnsureEventSystem();
         CupGestureMenuInstaller.InstallEnds(scene);

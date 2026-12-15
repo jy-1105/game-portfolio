@@ -5,8 +5,8 @@ using CupCaper.GameplaySFX;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Drives the existing view model, including its current liquid and the calibrated starting pose.
-// The caller owns the win condition, score snapshot, and result presentation.
+// 水量と補正後の姿勢を引き継ぎ、プレイ中のモデルでカップを置く動きを再生する。
+// クリア判定、スコアの確定、リザルト表示は呼び出し側で行う。
 [DisallowMultipleComponent]
 [DefaultExecutionOrder(11000)]
 public sealed class CupGoalDeliverySequence : MonoBehaviour
@@ -56,9 +56,9 @@ public sealed class CupGoalDeliverySequence : MonoBehaviour
     Vector3 surfaceStartOffset, surfaceEndOffset;
     Quaternion surfaceStartRotation, surfaceEndRotation;
     readonly List<HandPart> hands = new List<HandPart>(3);
-    // The view-model arm bends against the cup's camera-space tilt. While reaching down to the
-    // table the camera pitches and the cup stands upright, so that bend would kink the wrist;
-    // ease it out and keep the hand and sleeve in their modelled shape, as in the tutorial.
+    // 通常はカメラから見たカップの傾きと逆向きに腕を曲げる。
+    // テーブルに置くときはカメラが下を向き、カップが直立するため、そのままでは手首が不自然に曲がる。
+    // チュートリアルと同様に腕の曲げを徐々に弱め、手と袖をモデル本来の形に戻す。
     readonly List<CupCaperVisuals.CupCaperArmDeformer> arms = new List<CupCaperVisuals.CupCaperArmDeformer>(2);
     readonly List<float> armBends = new List<float>(2);
     Action onPlaced;
@@ -78,8 +78,8 @@ public sealed class CupGoalDeliverySequence : MonoBehaviour
         return true;
     }
 
-    // The production rig has Glass and WaterVolume alongside Hand/Nails/Sleeve.
-    // The legacy prefab instead uses its imported cup mesh or the procedural cylinder.
+    // 本編では Glass と WaterVolume が Hand、Nails、Sleeve と同じ階層にある。
+    // 旧プレハブでは読み込んだカップのメッシュか、動的に生成した円柱を使う。
     static Renderer FindShell(Transform pivot)
     {
         Transform glass = pivot.Find("Glass");
@@ -117,7 +117,7 @@ public sealed class CupGoalDeliverySequence : MonoBehaviour
         Quaternion flatFacing = Quaternion.LookRotation(flatForward, Vector3.up);
         upright = flatFacing * cup.cupBaseRotation;
 
-        // Compute the true bottom of the visible upright shell (models have different pivots).
+        // モデルごとにピボットが異なるため、カップを直立させて外形から底面の位置を求める。
         pivot.rotation = upright;
         Bounds bounds = shell.bounds;
         Vector3 baseCenter = new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
@@ -135,7 +135,7 @@ public sealed class CupGoalDeliverySequence : MonoBehaviour
         RegisterHand(pivot.Find("Sleeve"));
         RegisterHand(cup.transform.Find("Arm"));
 
-        // Legacy flat water is a sibling of Cup. Other rigs carry liquid inside the cup hierarchy.
+        // 旧モデルの平らな水面は Cup と同じ階層にあり、ほかのモデルではカップの子になっている。
         if (cup.waterSurface && !cup.waterSurface.IsChildOf(pivot) && cup.waterSurface.gameObject.activeInHierarchy)
         {
             surface = cup.waterSurface;
@@ -218,7 +218,7 @@ public sealed class CupGoalDeliverySequence : MonoBehaviour
         }
 
         float withdraw = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((elapsed - ReachTime) / WithdrawTime));
-        // Release sideways first, then draw the forearm back toward the lower-right edge.
+        // 先に手を横へ離し、画面右下に向かって前腕を引く。
         Vector3 returnTo = cameraRig.position + cameraRig.forward * .20f
                          + cameraRig.right * .54f - cameraRig.up * .36f;
         Vector3 pull = (returnTo - position) * (withdraw * withdraw)
@@ -231,7 +231,7 @@ public sealed class CupGoalDeliverySequence : MonoBehaviour
         }
 
         if (elapsed < ReachTime + WithdrawTime + SettleTime) return;
-        // The hand is now past the framing edge; leave the actual glass attached to the coaster.
+        // 手が画面外に出たら、カップはコースターに置いたまま手だけを非表示にする。
         foreach (var hand in hands)
             foreach (var render in hand.renderers)
                 if (render) render.enabled = false;
@@ -267,8 +267,8 @@ public sealed class CupGoalDeliverySequence : MonoBehaviour
         var owner = controller ? controller.gameStateManager : null;
         Scene scene = gameObject.scene;
         RestoreInterrupted();
-        // Deactivation can mean an unload or retry. Only a manager that survives to the
-        // next frame in the same scene may reveal the already-earned result.
+        // シーンの解放やリトライでも無効化されるため、次のフレームまで待つ。
+        // 同じシーンに管理側のオブジェクトが残っている場合だけ、確定済みの結果を表示する。
         if (!quitting && callback != null && owner && owner.gameObject.activeInHierarchy && scene.isLoaded)
             owner.StartCoroutine(CompleteIfSceneSurvives(owner, scene, callback));
     }
