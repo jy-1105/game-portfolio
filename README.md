@@ -9,14 +9,14 @@
 
 | 作品 | プレイ動画 | 作品説明書 | 公開コード | Windows版 |
 | --- | --- | --- | --- | --- |
-| [こぼさない一歩](https://jy-1105.github.io/game-portfolio/#cup-tech)　個人制作・卒業研究 | [1分43秒](https://jy-1105.github.io/game-portfolio/media/cup.mp4?v=20261215d) | [PDF 7ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=d809ebde) | [主要コード](source/cup/)・[C# 12件のZIP](https://jy-1105.github.io/game-portfolio/docs/Kobosanai-Ippo-SelectedSource.zip) | [12月15日版 ZIP・約260 MB](https://github.com/jy-1105/game-portfolio/releases/download/windows-2026-12-15/Kobosanai-Ippo-Windows.zip) |
+| [こぼさない一歩](https://jy-1105.github.io/game-portfolio/#cup-tech)　個人制作・卒業研究 | [1分43秒](https://jy-1105.github.io/game-portfolio/media/cup.mp4?v=20261215d) | [PDF 7ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=d809ebde) | [主要コード](source/cup/)・[C# 12件のZIP](https://jy-1105.github.io/game-portfolio/docs/Kobosanai-Ippo-SelectedSource.zip) | [x64 ZIP・約256 MB](https://github.com/jy-1105/game-portfolio/releases/download/cup-windows-2026-12-27/Kobosanai-Ippo-Windows-x64.zip) |
 | [VR寿司弾丸](https://jy-1105.github.io/game-portfolio/#sushi-tech)　3名でのチーム制作 | [57秒](https://jy-1105.github.io/game-portfolio/media/sushi.mp4) | [PDF 9ページ](docs/sushi.pdf) | [全40件・主な実装7件](source/sushi/) | [ZIP・約148 MB](https://github.com/jy-1105/game-portfolio/releases/download/windows-2026-12-15/VR-Sushi-Dangan-Windows.zip) |
 
 ### Windows版の起動方法
 
 ZIPファイルをすべて展開し、フォルダー内の実行ファイルを開いてください。実行ファイルと同梱のデータは同じフォルダー構成のままお使いください。
 
-- **こぼさない一歩**　12月15日版では `cup.exe` を起動します。専用カップがない場合は、持ち方の調整画面で「キーボード操作」を選択してください。矢印キーでカップを傾け、A・Dキーで進行方向を変えます。専用カップを使ったプレイの様子は、[プレイ動画（1分43秒）](https://jy-1105.github.io/game-portfolio/media/cup.mp4?v=20261215d)でご覧いただけます。
+- **こぼさない一歩**　`Kobosanai-Ippo.exe` を起動します。専用デバイスがない場合は「スタート」→「チュートリアル」→「持ち方の調整」→「キーボード操作」を選んでください。方向キーでカップの傾きを調整し、A・Dキーで左右に曲がります。専用カップを使ったプレイの様子は、[プレイ動画（1分43秒）](https://jy-1105.github.io/game-portfolio/media/cup.mp4?v=20261215d)でご覧いただけます。
 - **VR寿司弾丸**　SteamVRと対応VR機器を準備し、`New Sushi Master.exe` を起動します。機器がない場合は、上の表からプレイ動画をご覧いただけます。
 
 ### こぼさない一歩
