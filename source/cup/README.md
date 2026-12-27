@@ -1,48 +1,67 @@
-# こぼさない一歩
+# こぼさない一歩 ｜ 主要ソースコード
 
-[作品紹介](https://jy-1105.github.io/game-portfolio/#cup-tech)　／　[プレイ動画](https://jy-1105.github.io/game-portfolio/media/cup.mp4?v=20261215d)　／　[作品説明書（PDF）](../../docs/cup.pdf)
+[作品紹介](https://jy-1105.github.io/game-portfolio/#cup-tech)　／　[作品説明書（全7ページ）](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=d809ebde)　／　[主要ソースをダウンロード（C# 12ファイル・ZIP）](https://jy-1105.github.io/game-portfolio/docs/Kobosanai-Ippo-SelectedSource.zip)
 
-実物のカップを傾けて揺れを抑え、水を残したまま目的地を目指す体感型ゲームです。
+振動するカップ型デバイスを傾け、画面のカップを立て直しながら水を運ぶゲームです。キーボードだけでもプレイできます。
 
-卒業研究「カップ型デバイスを用いた手の震えを伴う水運びゲームの制作」として、2026年6月から個人で開発しています。企画、カップ型デバイスの製作、ゲーム全般を担当しました。室内の3Dモデルと水のシェーダーには既存素材を利用しています。
+2026年6月～12月に卒業研究として個人で制作しました。企画、ゲーム実装、デバイス製作、マイコン制御を担当しました。室内の3Dモデルと水のシェーダーには既存素材を使用しています。
 
-## 操作の流れ
+## 作品説明書とコードの対応
 
-カップの加速度と角速度を約20ミリ秒ごとにWi-Fi経由で送り、Unityで持ち方を補正します。画面上で起きた揺れと水の流出は、振動に変えてカップへ返します。
-
-方向転換後に立て直す猶予を設けています。説明書の成否判定の保留に加え、現在はチャレンジ中に曲がった直後の流出量も調整しています。最新のコードの初期値は、判定保留が0.5秒間、流出量は1.2秒間だけ通常の30％です。
-
-## 主な実装
-
-| 説明書 | ソースコード | 見どころ |
+| 作品説明書 | 実装 | コード |
 | --- | --- | --- |
-| 4ページ | [CupGripCalibration.cs](Assets/Scripts/Device/CupGripCalibration.cs#L28) | 握ったときの姿勢と前傾から、操作の基準軸を計算 |
-| 5ページ | [ImuCalibration.cs](Assets/Scripts/Device/ImuCalibration.cs#L207) | 微小な入力を抑えて傾きを滑らかに補間 |
-| 3ページ | [CupCorrectionJudge.cs](Assets/Scripts/Gameplay/Cup/CupCorrectionJudge.cs#L143) | 水の減少と立て直しの成否を別々に判定 |
-| 6ページ | [HapticFeedbackController.cs](Assets/Scripts/Device/HapticFeedbackController.cs#L245) | 手の震えと水の流出を別々の振動に変換 |
-| 7ページ | [AtomUdpBridge.cs](Assets/Scripts/Device/AtomUdpBridge.cs#L134) | センサー値の受信と振動指示の送信 |
-| 7ページ | [CupDeviceController.ino](Firmware/CupDeviceController/CupDeviceController.ino#L302) | デバイス側で二つの振動を上限内に合成 |
-| 9ページ | [GameResultPresenter.cs](Assets/Scripts/UI/GameResultPresenter.cs#L163) | 水の残量と立て直しの成功回数からランクを決定 |
-| 10ページ | [CupShakeSubmitPanel.cs](Assets/Scripts/UI/CupShakeSubmitPanel.cs#L143) | カップを振ったときに選択中のボタンを確定 |
+| [4ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=d809ebde#page=4) | 持ち方に合わせて前後・左右の軸を求める | [CupGripCalibration.cs](Assets/Scripts/Device/CupGripCalibration.cs#L46-L49) |
+| [5ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=d809ebde#page=5) | 手の震えと水の流れを表す振動を合成する | [CupDeviceController.ino](Firmware/CupDeviceController/CupDeviceController.ino#L328-L342)（参考・ZIP対象外） |
+| [6ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=d809ebde#page=6) | 方向キーを押す時間に応じてカップを傾ける | [SteerBalance.cs](Assets/Scripts/Gameplay/Cup/Keyboard/SteerBalance.cs#L102) |
+| [7ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=d809ebde#page=7) | プレイ用とクリア用のBGMを事前に読み込む | [BackgroundMusicController.cs](Assets/Scripts/Audio/BackgroundMusicController.cs#L79-L80) |
 
-チャレンジに3回以上成功すると、残水量で決まる基本ランクが1段階上がります。基本ランクがSの場合はS+になります。
+## 提出版の抜粋
 
-リザルトの「残った水」はゴール時の残量、「こぼした水」はプレイ中にこぼした水の累計です。給水器で補充できるため、合計は100%を超えることがあります。
+以下の4項目で紹介するC#ファイル12件とREADMEをZIPに収録しました。コード閲覧用のため、ZIP単体では実行できません。
 
-## 収録範囲
+## 1. 持ち方に合わせた入力補正
 
-C# 176件、シェーダー10件、カップのファームウェア1件の計187ファイルを公開しています。ゲームの動作に関わる主な処理は上の表から確認できます。
+センサーの向きは、カップの持ち方によって変わります。センサーの軸をそのまま使うと、前に傾けたつもりでも横に傾くことがあります。そこで、プレイの前に「水平に持つ」「前に傾ける」「水平に戻す」の三つの姿勢を測り、プレイヤーから見た右・前・上の軸を求めます。
 
-- [ゲームの主要な処理](Assets/Scripts)　／　[ステージ・メニュー・演出](Assets/Game)　／　[練習ステージ](Assets/CupPracticeStage)　／　[ゴール演出](Assets/CupGoalDelivery)
+- **基準軸の計算** — `TryCreate` は、水平時の重力の向きを「上」とします。前に傾けた姿勢との差から前後の向きを取り出し、外積で「右」と「前」を求めます。傾きが小さすぎて前の向きが決まらない場合や、大きすぎる場合は失敗を返します。
+- **傾きの計算** — `MeasureTilt` は、加速度をこの三つの軸に投影し、前後と左右の傾き（度）を返します。
+- **サンプルの選別** — `CupGripCalibration.Feed` は、古いデータ、重複したデータ、カップを動かしている間のデータを基準に使いません。
+
+[ImuCalibration.cs](Assets/Scripts/Device/ImuCalibration.cs) は、この結果をプレイ中のカップの傾きに反映します。
+
+## 2. BGM の事前読み込み
+
+ステージの初期化時に、プレイ用とクリア用のBGMに対して`LoadAudioData()`を呼び出し、両方のAudioClipで「Load In Background」を有効にしています。これにより、最初の再生時に集中していた読み込みの負荷を抑えています。
+
+読み込みの要求は `Awake` で一度だけ行い、曲の切り替えとフェードは `Update` で行います。「Load In Background」は音声ファイルのインポート設定なので、本資料のコードには現れません。
+
+## 3. 方向キーで水平を保つ操作
+
+キーボードでも、傾きすぎたカップを手首で受け止める感覚に近づけるため、行き過ぎた傾きを反対のキーで受け止める操作にしました。
+
+- [SteerBalance.cs](Assets/Scripts/Gameplay/Cup/Keyboard/SteerBalance.cs) — `Move` は、押した向きへカップを動かし続けます。キーを離しても、直前の向きへゆっくり傾き続けます。`Judge` は、水平に近い範囲でキーを操作している時間を合計します。範囲を外れても、短い猶予の間はたまった時間を減らしません。
+- [SteerBalanceSettings.cs](Assets/Scripts/Gameplay/Cup/Keyboard/SteerBalanceSettings.cs) — 範囲、必要な時間、猶予、動く速さの項目です。実際の値は、チュートリアル・家・病院で共有する設定アセットにあり、コード内の初期値とは異なるものがあります。
+- [CupCorrectionJudge.cs](Assets/Scripts/Gameplay/Cup/CupCorrectionJudge.cs) — `StartKeyboardBalance` で開始し、`Evaluate` で成功と時間切れを決めます。設定アセットがない場合に使う以前の操作の分岐も残っていますが、現在の三つのステージでは使用していません。
+- [CupInputMode.cs](Assets/Scripts/Device/CupInputMode.cs)、[ImuInputSelector.cs](Assets/Scripts/Device/ImuInputSelector.cs)、[MockImuInputProvider.cs](Assets/Scripts/Device/MockImuInputProvider.cs) — 専用デバイスとキーボードの切り替えと、方向キーの読み取りを行います。
+
+## 4. 給水器の手前で押した旋回キーの予約
+
+「家」では、給水器のすぐ先に部屋の出口があります。出口へ曲がるキーを早めに押しても給水を逃さないよう、入力を一つだけ覚えておき、給水の後に一度だけ曲がります。
+
+1. [AutoRunner90TurnController.cs](Assets/Scripts/Gameplay/Player/AutoRunner90TurnController.cs) の `CheckTurnInput` が A・D キーを読みます。
+2. [ChoiceRouteAssist.cs](Assets/Scripts/Stages/Home/ChoiceRouteAssist.cs) の `RequestTurn` が曲がれる交差点を探し、曲がる直前に `turnGate` を呼びます。
+3. [CorridorChoicesGameBridge.cs](Assets/Scripts/CorridorChoicesGameBridge.cs) の `CanReserve` が、給水で止まる地点が出口より手前にあるかを調べ、`Reserve` が向きを記録します。給水後、`UpdateReservedTurn` が旋回を一度だけ実行します。
+
+また、`ChoiceRouteAssist.LimitAdvance` は、直進できない交差点を 1 フレームで通り越さないよう、進む距離を交差点までに抑えます。
+
+## 抜粋の範囲
+
+シーン、プレハブ、設定アセット、音声、画面表示、センサー通信、チュートリアルの進行、給水処理の本体は含めていません。主な依存先は `AtomUdpBridge`（センサー通信）、`CupDisturbanceSystem`（傾きの発生）、`GameStateManager`（進行の管理）、`GameBalance`（調整値）、`WaterSystem`（水量）、`HomeAutoRefill`（給水）です。
+
+## その他の公開コード
+
+上記12件以外は、以前に公開した参考実装です。提出版の内容と異なる場合があります。
+
 - [デバイス側のプログラム](Firmware/CupDeviceController/CupDeviceController.ino)　ATOM Matrix、hapStak、M5Unified、Adafruit NeoPixel を使用。Wi-Fiの設定と送信先IPアドレスは例示用の値です。
-
-### 開発用ツールと動作確認
-
-シーンやUIを組み立てるエディター拡張と、動作を確認するためのコードも収録しています。
-
-- [シーンの構築](Assets/Scripts/Editor/Scenes)　／　[UI・音声の設定](Assets/Scripts/Editor/Setup)
-- [動作確認用のコード](Assets/Scripts/Diagnostics)　／　[センサー入力の検証](Assets/Editor/CupGripCalibrationChecks.cs)
-
-## 開発環境
-
-Unity 2022.3、C#、Arduino（C/C++）を使用しています。外部パッケージや配布素材のコード、シーン、モデル、設定、メタデータなどは含みません。コード閲覧用で、このフォルダだけではゲームを起動できません。
+- [ステージ・メニュー・演出](Assets/Game)　／　[練習ステージ](Assets/CupPracticeStage)　／　[ゴール演出](Assets/CupGoalDelivery)
+- [シーンの構築](Assets/Scripts/Editor/Scenes)　／　[UI・音声の設定](Assets/Scripts/Editor/Setup)　／　[動作確認用のコード](Assets/Scripts/Diagnostics)

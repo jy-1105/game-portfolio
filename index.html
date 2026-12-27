@@ -10,8 +10,8 @@
   <meta property="og:description" content="実物のカップで水を運ぶ卒業研究と、寿司を握って投げるVRゲーム。">
   <meta property="og:image" content="https://jy-1105.github.io/game-portfolio/media/cup.jpg">
   <link rel="icon" href="pad.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261215g">
-  <script defer src="app.js?v=20261215e"></script>
+  <link rel="stylesheet" href="style.css?v=20261227a">
+  <script defer src="app.js?v=927c0e1c"></script>
 </head>
 <body id="top">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -58,16 +58,16 @@
         </a></div>
         <div class="work-body">
           <div class="work-title"><h3>こぼさない一歩</h3><span><svg><use href="#person"/></svg>個人制作</span></div>
-          <p class="overview"><span>実物のカップを水平に保ち、</span><span>水をこぼさずに運ぶゲームです。</span></p>
+          <p class="overview"><span>振動するカップを傾け、</span><span>画面のカップを立て直して</span><span>水を運びます。</span></p>
           <div class="credit"><b>担当</b><span><span>企画、デバイス製作、</span><span>ゲーム全体の実装</span></span></div>
           <ul class="tags"><li>Unity</li><li>C#</li><li>Arduino</li><li>卒業研究</li></ul>
           <div class="links">
             <a href="#cup-tech" aria-label="こぼさない一歩の実装の工夫">実装の工夫</a>
-            <a href="docs/cup.pdf?v=20261215e" target="_blank" rel="noopener" aria-label="こぼさない一歩の作品説明書 PDF、11ページ"><svg><use href="#doc"/></svg>作品説明書</a>
+            <a href="docs/cup.pdf?v=d809ebde" target="_blank" rel="noopener" aria-label="こぼさない一歩の作品説明書 PDF、7ページ"><svg><use href="#doc"/></svg>作品説明書</a>
             <a href="#cup-source" aria-label="こぼさない一歩のソースコード"><svg><use href="#code"/></svg>コード</a>
           </div>
-          <a id="cup-download" class="download" href="https://github.com/jy-1105/game-portfolio/releases/download/windows-2026-12-15/Kobosanai-Ippo-Windows.zip" aria-label="こぼさない一歩のWindows版をダウンロード（ZIP、約260 MB）">
-            <svg aria-hidden="true"><use href="#download"/></svg><strong>Windows版をダウンロード</strong><small><span>ZIP · </span>260 MB</small>
+          <a id="cup-download" class="download" href="https://github.com/jy-1105/game-portfolio/releases/download/windows-2026-12-15/Kobosanai-Ippo-Windows.zip" aria-label="こぼさない一歩のWindows版（12月15日版）（ZIP、約260 MB）">
+            <svg aria-hidden="true"><use href="#download"/></svg><strong>Windows版（12月15日版）</strong><small><span>ZIP · </span>260 MB</small>
           </a>
           <dl class="launch">
             <dt>起動</dt><dd>解凍後に <span><code>cup.exe</code> を実行</span></dd>
@@ -110,10 +110,10 @@
     <article class="case" id="cup-tech">
       <div class="lead" id="cup-device">
         <div>
-          <div class="meta">卒業研究<span>2026年6月から開発中</span></div>
-          <h3><span>握り方が変わっても、</span><span>画面の「前」をそろえる</span></h3>
-          <p>手が震えると、水を運ぶという日常の動作がどれほど難しくなるかを体験できるゲームです。実物のカップにセンサーと振動ユニットを取り付け、手元の動きを画面に反映しました。</p>
-          <p>同じ方向に傾けても、持ち方でセンサーの向きが変わります。そこで、握ったままカップを画面に向けて傾けてもらい、その方向をゲーム内の「前」に設定します。</p>
+          <div class="meta">卒業研究<span>2026年6月～12月（完成）</span></div>
+          <h3><span>持ち方が変わっても、</span><span>画面の「前」をそろえる</span></h3>
+          <p>手が震える中で水を運ぶ難しさを、カップの振動で表現しました。画面のカップが右に傾いたら、手元のカップを左に傾けて立て直します。</p>
+          <p>持ち方によってセンサーの向きが変わると、前に傾けても画面では横に傾くことがあります。そこで、プレイ前にカップを水平に持ち、画面側に傾けてから元に戻す操作で「前」を決めます。</p>
           <a class="clip" href="media/cup.mp4?v=20261215d#t=24" data-video="cup" data-start="24"><svg><use href="#play"/></svg>持ち方の調整を見る <time>0:24</time></a>
         </div>
         <div class="device-photos">
@@ -128,35 +128,49 @@
         </div>
       </div>
       <dl class="roles"><dt>卒業研究題目</dt><dd>カップ型デバイスを用いた手の震えを伴う水運びゲームの制作</dd>
-      <dt>担当</dt><dd>企画、デバイスの製作、ゲーム全体の実装。室内の3Dモデルと水のシェーダーには既存素材を使用しました。</dd>
+      <dt>担当</dt><dd>企画、デバイスの製作、マイコン制御、ゲーム全体の実装。室内の3Dモデルと水のシェーダーには既存素材を使用しました。</dd>
       <dt>開発環境</dt><dd class="tools"><span>Unity 2022.3</span><span>C#</span><span>Arduino（C/C++）</span><span>Wi-Fi・UDP通信</span></dd></dl>
       <div class="topics">
-        <details open><summary>センサーの細かな揺れを抑える<svg><use href="#plus"/></svg></summary>
-          <div><p>手元を止めても入力値が細かく変わり、画面のカップが揺れていました。小さな傾きを弱めたうえで、前のフレームからの経過時間に応じて入力を滑らかにしました。</p>
-          <p>時定数を0.12秒に設定した指数平滑化で、角度のばらつきは <strong class="value">0.86° から 0.24°</strong> に減少しました。</p>
-          <p class="note">模擬入力による200試行で、各試行の角度の標準偏差を平均した値です。<a href="docs/cup.pdf?v=20261215e#page=5" target="_blank" rel="noopener">グラフを見る（PDF 5ページ）</a></p>
-          <a class="inline-code" href="source/cup/Assets/Scripts/Device/ImuCalibration.cs" data-line="207"><svg><use href="#code"/></svg>ImuCalibration.cs</a></div>
+        <details open><summary>持ち方に合わせてセンサーの基準軸を補正<svg><use href="#plus"/></svg></summary>
+          <div><p>水平時の加速度から上方向を決め、内積を使って前傾時の加速度から鉛直成分を取り除きます。残った成分と上方向の外積を使い、左右と前後の軸を求めます。</p>
+          <p>センサーを水平に90°回して画面側に20°傾けた模擬入力では、固定軸で左と判定された傾きを、補正後は前と判定できました。</p>
+          <p class="note">センサーの向き5通りと入力5方向を組み合わせた模擬入力で、補正後の方向のずれは<strong class="value">全25通りで0.01°未満</strong>でした。<a href="docs/cup.pdf?v=d809ebde#page=4" target="_blank" rel="noopener">補正前後の比較（PDF 4ページ）</a></p>
+          <a class="inline-code" href="source/cup/Assets/Scripts/Device/CupGripCalibration.cs" data-line="46"><svg><use href="#code"/></svg>CupGripCalibration.cs</a></div>
         </details>
-        <details><summary>曲がった直後に持ち直す時間をつくる<svg><use href="#plus"/></svg></summary>
-          <div><p>方向転換の直後、カップを立て直す前に失敗と判定されることがありました。そこで、曲がった直後の0.5秒間は成否の判定を保留します。この間も傾きに応じて水がこぼれます。最新のコードでは、チャレンジ中に曲がった直後の1.2秒間は、水が減る速さを通常の30％に抑えています。数値はコードの初期設定です。</p>
-          <a class="inline-code" href="source/cup/Assets/Scripts/Gameplay/Cup/CupCorrectionJudge.cs" data-line="143"><svg><use href="#code"/></svg>CupCorrectionJudge.cs</a></div>
+        <details><summary>手の震えと水の流れを振動で伝える<svg><use href="#plus"/></svg></summary>
+          <div><p>カップから約20ミリ秒ごとに加速度と角速度を送り、Unityからはゲーム内の揺れと水がこぼれる速さに応じて振動を指示します。</p>
+          <p>水の流れは手の震えより高い周波数で表します。マイコンで二つの振動を合成し、強さが上限を超えるときは両方を同じ割合で弱めます。</p>
+          <p class="note"><a href="docs/cup.pdf?v=d809ebde#page=3" target="_blank" rel="noopener">システム構成（PDF 3ページ）</a>　<a href="docs/cup.pdf?v=d809ebde#page=5" target="_blank" rel="noopener">振動制御（PDF 5ページ）</a></p>
+          <a class="inline-code" href="source/cup/Firmware/CupDeviceController/CupDeviceController.ino" data-line="330"><svg><use href="#code"/></svg>CupDeviceController.ino</a></div>
         </details>
-        <details><summary>手の震えと水がこぼれる感覚を振動で伝える<svg><use href="#plus"/></svg></summary>
-          <div><p>カップから約20ミリ秒ごとに加速度と角速度を送り、Unityからは手の震えと水の流出量に応じて別々に振動を指示します。カップ側で二つの振動を合成し、上限を超えるときは両方の強さを同じ割合で下げます。</p>
-          <a class="inline-code" href="source/cup/Firmware/CupDeviceController/CupDeviceController.ino" data-line="302"><svg><use href="#code"/></svg>CupDeviceController.ino</a></div>
+        <details><summary>方向キーを押す長さでバランスを取る<svg><use href="#plus"/></svg></summary>
+          <div><p>「チュートリアル」の「持ち方の調整」で「キーボード操作」を選ぶと、専用カップなしで遊べます。キーを離しても慣性ですぐには止まらないため、水平に近づいたら反対のキーに切り替えて勢いを抑えます。</p>
+          <p>左右の調整には←・→キーを使い、「↑ ↓」が表示されたら↑・↓キーで前後の傾きを戻します。水平に近い範囲でキーを操作した時間を合計して成功を判定します。</p>
+          <p class="note"><a href="docs/cup.pdf?v=d809ebde#page=6" target="_blank" rel="noopener">キーボード操作の手順（PDF 6ページ）</a></p>
+          <a class="inline-code" href="source/cup/Assets/Scripts/Gameplay/Cup/Keyboard/SteerBalance.cs" data-line="102"><svg><use href="#code"/></svg>SteerBalance.cs</a></div>
+        </details>
+        <details><summary>BGMを事前に読み込み、操作開始時の負荷を軽減<svg><use href="#plus"/></svg></summary>
+          <div><p>Unity Profilerで、BGMの初回再生時にデコード処理がメインスレッドを占有していることを確認しました。ステージの読み込み中に、プレイ用とクリア用のBGMをバックグラウンドでデコードするように変更しました。</p>
+          <div class="metrics"><div><span>自宅の最大フレーム時間</span><strong>92.4 ms から 8.2 ms</strong></div><div><span>病院の最大フレーム時間</span><strong>110.1 ms から 9.4 ms</strong></div></div>
+          <p class="note">Windows開発ビルドに模擬入力を与え、操作開始の0.1秒前から0.5秒後までの最大フレーム時間を測定し、変更前後各3回の中央値を比較しました。<a href="docs/cup.pdf?v=d809ebde#page=7" target="_blank" rel="noopener">測定結果（PDF 7ページ）</a></p>
+          <a class="inline-code" href="source/cup/Assets/Scripts/Audio/BackgroundMusicController.cs" data-line="79"><svg><use href="#code"/></svg>BackgroundMusicController.cs</a></div>
         </details>
       </div>
       <section class="sources" id="cup-source">
-        <div class="source-title"><h3>ソースコード <small>主な8件</small></h3><a href="https://github.com/jy-1105/game-portfolio/tree/main/source/cup" target="_blank" rel="noopener"><svg><use href="#github"/></svg>全187件をGitHubで見る</a></div>
+        <div class="source-title">
+          <h3>ソースコード <small>主な6件</small></h3>
+          <div class="source-actions">
+            <a href="docs/Kobosanai-Ippo-SelectedSource.zip" download><svg><use href="#download"/></svg>主要コード（C# 12件・ZIP）</a>
+            <a href="https://github.com/jy-1105/game-portfolio/tree/main/source/cup" target="_blank" rel="noopener"><svg><use href="#github"/></svg>GitHubで見る</a>
+          </div>
+        </div>
         <div class="source-list">
-        <a href="source/cup/Assets/Scripts/Device/CupGripCalibration.cs" data-line="28"><b><svg><use href="#code"/></svg>CupGripCalibration.cs</b><span>握ったときの姿勢と前傾から、操作の基準軸を計算</span></a>
-        <a href="source/cup/Assets/Scripts/Device/ImuCalibration.cs" data-line="207"><b><svg><use href="#code"/></svg>ImuCalibration.cs</b><span>微小な入力を抑えて傾きを滑らかに補間</span></a>
-        <a href="source/cup/Assets/Scripts/Gameplay/Cup/CupCorrectionJudge.cs" data-line="143"><b><svg><use href="#code"/></svg>CupCorrectionJudge.cs</b><span>水の減少と立て直しの成否を別々に判定</span></a>
-        <a href="source/cup/Assets/Scripts/Device/HapticFeedbackController.cs" data-line="245"><b><svg><use href="#code"/></svg>HapticFeedbackController.cs</b><span>手の震えと水の流出を別々の振動に変換</span></a>
-        <a href="source/cup/Assets/Scripts/Device/AtomUdpBridge.cs" data-line="134"><b><svg><use href="#code"/></svg>AtomUdpBridge.cs</b><span>センサー値の受信と振動指示の送信</span></a>
-        <a href="source/cup/Firmware/CupDeviceController/CupDeviceController.ino" data-line="302"><b><svg><use href="#code"/></svg>CupDeviceController.ino</b><span>デバイス側で二つの振動を上限内に合成</span></a>
-        <a href="source/cup/Assets/Scripts/UI/GameResultPresenter.cs" data-line="163"><b><svg><use href="#code"/></svg>GameResultPresenter.cs</b><span>立て直しに3回以上成功すると1段階昇格。基本ランクがSならS+に</span></a>
-        <a href="source/cup/Assets/Scripts/UI/CupShakeSubmitPanel.cs" data-line="143"><b><svg><use href="#code"/></svg>CupShakeSubmitPanel.cs</b><span>カップを振ったときに選択中のボタンを確定</span></a>
+        <a href="source/cup/Assets/Scripts/Device/CupGripCalibration.cs" data-line="46"><b><svg><use href="#code"/></svg>CupGripCalibration.cs</b><span>水平時と前傾時の加速度から操作の基準軸を計算</span></a>
+        <a href="source/cup/Assets/Scripts/Audio/BackgroundMusicController.cs" data-line="79"><b><svg><use href="#code"/></svg>BackgroundMusicController.cs</b><span>ステージの初期化時にプレイ用とクリア用のBGMを読み込む</span></a>
+        <a href="source/cup/Assets/Scripts/Device/ImuCalibration.cs" data-line="268"><b><svg><use href="#code"/></svg>ImuCalibration.cs</b><span>持ち方に合わせた基準軸でプレイ中の傾きを計算</span></a>
+        <a href="source/cup/Assets/Scripts/Gameplay/Cup/Keyboard/SteerBalance.cs" data-line="102"><b><svg><use href="#code"/></svg>SteerBalance.cs</b><span>方向キーを離しても慣性が残るように傾きを制御</span></a>
+        <a href="source/cup/Assets/Scripts/Gameplay/Cup/CupCorrectionJudge.cs" data-line="307"><b><svg><use href="#code"/></svg>CupCorrectionJudge.cs</b><span>カップを立て直したか、時間切れになったかを判定</span></a>
+        <a href="source/cup/Assets/Scripts/CorridorChoicesGameBridge.cs" data-line="431"><b><svg><use href="#code"/></svg>CorridorChoicesGameBridge.cs</b><span>給水器の手前で受け付けた旋回入力を給水後に一度だけ実行</span></a>
         </div>
       </section>
     </article>

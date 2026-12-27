@@ -9,25 +9,26 @@
 
 | 作品 | プレイ動画 | 作品説明書 | 公開コード | Windows版 |
 | --- | --- | --- | --- | --- |
-| [こぼさない一歩](https://jy-1105.github.io/game-portfolio/#cup-tech)　個人制作・卒業研究 | [1分43秒](https://jy-1105.github.io/game-portfolio/media/cup.mp4?v=20261215d) | [PDF 11ページ](docs/cup.pdf) | [全187件・主な実装8件](source/cup/) | [ZIP・約260 MB](https://github.com/jy-1105/game-portfolio/releases/download/windows-2026-12-15/Kobosanai-Ippo-Windows.zip) |
+| [こぼさない一歩](https://jy-1105.github.io/game-portfolio/#cup-tech)　個人制作・卒業研究 | [1分43秒](https://jy-1105.github.io/game-portfolio/media/cup.mp4?v=20261215d) | [PDF 7ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=d809ebde) | [主要コード](source/cup/)・[C# 12件のZIP](https://jy-1105.github.io/game-portfolio/docs/Kobosanai-Ippo-SelectedSource.zip) | [12月15日版 ZIP・約260 MB](https://github.com/jy-1105/game-portfolio/releases/download/windows-2026-12-15/Kobosanai-Ippo-Windows.zip) |
 | [VR寿司弾丸](https://jy-1105.github.io/game-portfolio/#sushi-tech)　3名でのチーム制作 | [57秒](https://jy-1105.github.io/game-portfolio/media/sushi.mp4) | [PDF 9ページ](docs/sushi.pdf) | [全40件・主な実装7件](source/sushi/) | [ZIP・約148 MB](https://github.com/jy-1105/game-portfolio/releases/download/windows-2026-12-15/VR-Sushi-Dangan-Windows.zip) |
 
 ### Windows版の起動方法
 
 ZIPファイルをすべて展開し、フォルダー内の実行ファイルを開いてください。実行ファイルと同梱のデータは同じフォルダー構成のままお使いください。
 
-- **こぼさない一歩**　`cup.exe` を起動します。専用カップがない場合は、持ち方の調整画面で「キーボード操作」を選択してください。矢印キーでカップを傾け、A・Dキーで進行方向を変えます。専用カップを使ったプレイの様子は、[プレイ動画（1分43秒）](https://jy-1105.github.io/game-portfolio/media/cup.mp4?v=20261215d)でご覧いただけます。
+- **こぼさない一歩**　12月15日版では `cup.exe` を起動します。専用カップがない場合は、持ち方の調整画面で「キーボード操作」を選択してください。矢印キーでカップを傾け、A・Dキーで進行方向を変えます。専用カップを使ったプレイの様子は、[プレイ動画（1分43秒）](https://jy-1105.github.io/game-portfolio/media/cup.mp4?v=20261215d)でご覧いただけます。
 - **VR寿司弾丸**　SteamVRと対応VR機器を準備し、`New Sushi Master.exe` を起動します。機器がない場合は、上の表からプレイ動画をご覧いただけます。
 
 ### こぼさない一歩
 
 卒業研究「カップ型デバイスを用いた手の震えを伴う水運びゲームの制作」
 
-実物のカップで水を運ぶゲームです。持ち方によって操作の向きがずれないように、プレイヤーが画面に向けて傾けた方向を「前」として記録します。企画、デバイスの製作、ゲームの実装を担当しました。
+振動するカップ型デバイスを傾け、画面のカップを立て直しながら水を運びます。2026年6月から12月にかけて、企画、ゲーム実装、デバイス製作、マイコン制御を一人で担当しました。
 
-- [握り方に合わせて基準軸を設定](source/cup/Assets/Scripts/Device/CupGripCalibration.cs#L28)
-- [方向転換後の水の減少と成否判定](source/cup/Assets/Scripts/Gameplay/Cup/CupCorrectionJudge.cs#L124)
-- [手の震えと水の流出を振動で表現](source/cup/Firmware/CupDeviceController/CupDeviceController.ino#L302)
+- [持ち方に合わせて操作の基準軸を設定](source/cup/Assets/Scripts/Device/CupGripCalibration.cs#L46-L49)
+- [手の震えと水の流れを振動で表現](source/cup/Firmware/CupDeviceController/CupDeviceController.ino#L328-L342)（デバイス側の参考コード）
+- [方向キーを押す時間でカップの傾きを調整](source/cup/Assets/Scripts/Gameplay/Cup/Keyboard/SteerBalance.cs#L102)
+- [BGMの事前読み込みで操作開始時の負荷を軽減](source/cup/Assets/Scripts/Audio/BackgroundMusicController.cs#L79-L80)
 
 ### VR寿司弾丸
 

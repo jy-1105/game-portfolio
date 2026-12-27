@@ -31,7 +31,8 @@ public class ImuCalibration : MonoBehaviour
 
     public event Action OnGripCalibrationRequested;
     public bool IsConnected => Provider != null && Provider.IsConnected;
-    public bool IsMock => Provider is MockImuInputProvider;
+    public bool IsMock => MockProvider != null;
+    public MockImuInputProvider MockProvider => providerSource as MockImuInputProvider;
     public bool UsesRealGrip => providerSource is AtomUdpBridge;
     public float GyroMagnitude => Provider != null ? Provider.GyroMagnitude : 0f;
     public float RawRollDeg => Provider != null ? Provider.RawRollDeg : 0f;
@@ -58,6 +59,15 @@ public class ImuCalibration : MonoBehaviour
     public float GripProgress => capture.Progress;
 
     public void SetProviderSource(MonoBehaviour source) => providerSource = source;
+
+    /// <summary>模擬入力の平滑化の残りだけを消す。ゼロ点と実機の補正値は変えない。</summary>
+    public void ClearMockTilt()
+    {
+        if (IsMock)
+        {
+            CalibratedTilt = Vector2.zero;
+        }
+    }
 
     private IImuInputProvider Provider => providerSource as IImuInputProvider;
     private readonly CupGripCalibration capture = new CupGripCalibration();
@@ -276,7 +286,7 @@ public class ImuCalibration : MonoBehaviour
         return tilt * (u * (2f - u));
     }
 
-    /// <summary>実機は持ち方を取り直し、模擬入力は現在の角度をゼロ点にする。</summary>
+    /// <summary>実機は持ち方を取り直し、角度入力は現在の角度をゼロ点にする。方向キーのゼロ点は常に 0 度。</summary>
     public void Calibrate()
     {
         if (UsesRealGrip)
@@ -284,7 +294,12 @@ public class ImuCalibration : MonoBehaviour
             RequestGripCalibration();
             return;
         }
-        if (IsConnected)
+        if (IsMock)
+        {
+            // 方向キーを押している途中の角度をゼロ点にすると、離した後もカップが傾いたままになる。
+            TryApplyZero(0f, 0f);
+        }
+        else if (IsConnected)
         {
             TryApplyZero(Provider.RawPitchDeg, Provider.RawRollDeg);
         }

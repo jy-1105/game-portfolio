@@ -48,6 +48,27 @@ public class ChoiceRouteAssist : MonoBehaviour
 
     public bool IsStoppedAtNode => stoppedAtNode;
     public bool IsSliding => sliding;
+    float TurnInputRange => Time.time - lastTurnTime <= chainSeconds
+        ? Mathf.Max(bufferDistance, chainDistance) : bufferDistance;
+
+    // A/D を受け付ける分岐の直前は、時間のかかる変化型のチャレンジを始めない。
+    public bool IsNearKeyboardTurn()
+    {
+        if (stoppedAtNode || sliding) return true;
+        if (nodes == null || nodes.Length == 0) return false;
+        int heading = HeadingIndex();
+        Vector2 forward = Direction(heading);
+        Vector2 here = LocalPosition();
+        float reach = TurnInputRange;
+        Exit side = Compass[(heading + 1) % 4] | Compass[(heading + 3) % 4];
+        for (int i = 0; i < nodes.Length; i++)
+        {
+            if ((nodes[i].exits & side) == 0) continue;
+            if (!OnLane(nodes[i].position - here, forward, out float distance)) continue;
+            if (distance >= -lateTolerance && distance <= reach) return true;
+        }
+        return false;
+    }
 
     public void Bind(AutoRunner90TurnController owner, CharacterController characterController)
     {
@@ -57,23 +78,84 @@ public class ChoiceRouteAssist : MonoBehaviour
 
     public bool CanAdvance(bool isTurning) => !isTurning && !stoppedAtNode && !sliding;
 
+    // 直進できない交点が前方にあれば、前進量をそこまでに抑える。
+    // lateTolerance より先へ出ると交点を見失い、止まることも曲がることもできなくなるため。
+    public float LimitAdvance(float distance)
+    {
+        if (nodes == null || distance <= 0f) return distance;
+        int heading = HeadingIndex();
+        Vector2 here = LocalPosition();
+        Vector2 forward = Direction(heading);
+        for (int i = 0; i < nodes.Length; i++)
+        {
+            if ((nodes[i].exits & Compass[heading]) != 0) continue;
+            if (!OnLane(nodes[i].position - here, forward, out float along)) continue;
+            if (along >= -lateTolerance) distance = Mathf.Min(distance, Mathf.Max(0f, along));
+        }
+        return distance;
+    }
+
     public void ClearState()
     {
         stoppedAtNode = false;
         sliding = false;
     }
 
+    // 旋回を始める直前の判定結果。座標は基準オブジェクトのローカルXZ。
+    public struct TurnCandidate
+    {
+        public int node;
+        public float angle;
+        public Vector2 from;
+        public Vector2 forward;
+        public float along;
+    }
+
+    // 旋回を始める直前に呼ぶ。true を返すと今回の入力を保留し、旋回・位置補正・水の消費・待ち時間を変えない。
+    [NonSerialized] public Func<TurnCandidate, bool> turnGate;
+
     public void RequestTurn(float angle)
     {
+        if (runner == null || !TryFindTurn(angle, out TurnCandidate candidate)) return;
+        if (turnGate != null && turnGate(candidate)) return;
+        BeginTurn(candidate);
+    }
+
+    // 通常の受付範囲で、入力した向きに曲がれる交点を探す。
+    public bool TryFindTurn(float angle, out TurnCandidate candidate) => FindTurn(angle, HeadingIndex(), out candidate);
+
+    // 給水器へ向いている間など、向きを指定して判定する。
+    public bool TryFindTurn(float angle, Vector3 worldHeading, out TurnCandidate candidate) =>
+        FindTurn(angle, HeadingIndex(worldHeading), out candidate);
+
+    // 受付範囲は見ずに、指定した交点が今の通路の前方にあり、その向きに曲がれるかを調べる。
+    public bool TryGetLaneTurn(int node, float angle, out TurnCandidate candidate)
+    {
         int heading = HeadingIndex();
-        Exit wanted = Compass[(heading + (angle > 0f ? 1 : 3)) % 4];
+        candidate = new TurnCandidate { node = node, angle = angle, from = sliding ? slideTarget : LocalPosition(), forward = Direction(heading) };
+        if (nodes == null || node < 0 || node >= nodes.Length) return false;
+        if ((nodes[node].exits & WantedExit(heading, angle)) == 0) return false;
+        if (!OnLane(nodes[node].position - candidate.from, candidate.forward, out candidate.along)) return false;
+        return candidate.along >= -lateTolerance;
+    }
+
+    // 判定に使った通路上で、ワールド座標の点が現在地から何 m 先にあるか。通路から外れていれば false。
+    public bool AlongTurnLane(TurnCandidate candidate, Vector3 worldPoint, out float along)
+    {
+        Vector3 p = space != null ? space.InverseTransformPoint(worldPoint) : worldPoint;
+        return OnLane(new Vector2(p.x, p.z) - candidate.from, candidate.forward, out along);
+    }
+
+    bool FindTurn(float angle, int heading, out TurnCandidate candidate)
+    {
+        Exit wanted = WantedExit(heading, angle);
         // 旋回中の追加入力は、現在地ではなく前の旋回の着地点を基準に判定する。
         Vector2 here = sliding ? slideTarget : LocalPosition();
         Vector2 forward = Direction(heading);
+        candidate = new TurnCandidate { node = -1, angle = angle, from = here, forward = forward };
+        if (nodes == null) return false;
 
-        float reach = Time.time - lastTurnTime <= chainSeconds ? Mathf.Max(bufferDistance, chainDistance) : bufferDistance;
-
-        int best = -1;
+        float reach = TurnInputRange;
         float bestDistance = float.MaxValue;
         for (int i = 0; i < nodes.Length; i++)
         {
@@ -81,18 +163,24 @@ public class ChoiceRouteAssist : MonoBehaviour
             if (!OnLane(nodes[i].position - here, forward, out float along)) continue;
             if (along < -lateTolerance || along > reach) continue;
             if (Mathf.Abs(along) >= bestDistance) continue;
-            best = i;
+            candidate.node = i;
+            candidate.along = along;
             bestDistance = Mathf.Abs(along);
         }
-        if (best < 0 || runner == null) return;
+        return candidate.node >= 0;
+    }
 
-        slideTarget = nodes[best].position;
+    static Exit WantedExit(int heading, float angle) => Compass[(heading + (angle > 0f ? 1 : 3)) % 4];
+
+    void BeginTurn(TurnCandidate candidate)
+    {
+        slideTarget = nodes[candidate.node].position;
         slideSpeed = (slideTarget - LocalPosition()).magnitude / Mathf.Max(runner.turnDuration, 0.01f);
         slideElapsed = 0f;
         sliding = true;
         stoppedAtNode = false;
 
-        runner.BeginRouteTurn(angle);
+        runner.BeginRouteTurn(candidate.angle);
         // 旋回の消費で水が尽きた場合は移動を始めない。
         if (!runner.IsTurning) sliding = false;
         else lastTurnTime = Time.time;
@@ -191,9 +279,10 @@ public class ChoiceRouteAssist : MonoBehaviour
         return new Vector2(p.x, p.z);
     }
 
-    int HeadingIndex()
+    int HeadingIndex() => HeadingIndex(runner != null ? runner.TargetForward : transform.forward);
+
+    int HeadingIndex(Vector3 heading)
     {
-        Vector3 heading = runner != null ? runner.TargetForward : transform.forward;
         Vector3 f = space != null ? space.InverseTransformDirection(heading) : heading;
         float yaw = Mathf.Atan2(f.x, f.z) * Mathf.Rad2Deg;
         return ((Mathf.RoundToInt(yaw / 90f) % 4) + 4) % 4;

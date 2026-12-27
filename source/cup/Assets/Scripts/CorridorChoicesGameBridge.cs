@@ -45,6 +45,8 @@ public class CorridorChoicesGameBridge : MonoBehaviour
     public float resumeDelay = 0.6f;
     [Tooltip("給水器に向くときと進行方向に戻るときの旋回速度（度/秒）。")]
     public float faceTurnSpeed = 240f;
+    [Tooltip("キーボード操作で、給水器の手前で押した出口の旋回を給水と向き直りの後に一度だけ行う。")]
+    public bool reserveExitTurnAtRefill = true;
 
     [Header("ゴール判定")]
     [Tooltip("クリアに必要な残水率の下限。この値を超えるとクリア。0なら水が残っていればクリア。")]
@@ -83,16 +85,34 @@ public class CorridorChoicesGameBridge : MonoBehaviour
     Quaternion returnRotation;
     Coroutine facing;
 
+    // 給水器の手前で受けた出口の旋回。交点と向きの1件だけを持つ。
+    bool turnReserved;
+    int reservedNode = -1;
+    float reservedAngle;
+    bool reservedStopSeen;
+    bool runningReservedTurn;
+    int stopBeganFrame = -1;
+    ChoiceRouteAssist gatedAssist;
+    AutoRunner90TurnController hookedRunner;
+
     public int RefillCount => refillCount;
     bool RefillAvailable => refillCount < maxRefills;
     bool IsPlaying => gameStateManager != null && gameStateManager.State == GamePlayState.Playing;
     bool IsFinished => gameStateManager != null &&
         (gameStateManager.State == GamePlayState.GameOver || gameStateManager.State == GamePlayState.Clear);
 
-    void OnEnable() => Bind();
+    void OnEnable()
+    {
+        Bind();
+        HookTurns();
+        CupInputMode.Changed += ClearReservedTurn;
+    }
 
     void OnDisable()
     {
+        CupInputMode.Changed -= ClearReservedTurn;
+        UnhookTurns();
+        ClearReservedTurn();
         Unbind();
         SetPrompt(false, false);
         if (facing != null) StopCoroutine(facing);
@@ -215,6 +235,7 @@ public class CorridorChoicesGameBridge : MonoBehaviour
     void Update()
     {
         MirrorRunningState();
+        HookTurns();
 
         bool full = waterSystem != null && waterSystem.CurrentWater >= waterSystem.MaxWater;
         bool turningInPlace = phase == StopPhase.Facing || phase == StopPhase.Returning;
@@ -237,8 +258,10 @@ public class CorridorChoicesGameBridge : MonoBehaviour
             else if (waiting && action == CupRefillDispenser.HomeAutoRefill.Step.Waiting) return;
             else if (waiting && action == CupRefillDispenser.HomeAutoRefill.Step.Release) resumeAt = Time.time;
             UpdateRefillStop(full || !automatic.IsAvailable);
+            UpdateReservedTurn();
             return;
         }
+        ClearReservedTurn();
         SetPrompt(inRange, full);
 
         UpdateRefillStop(full);
@@ -287,6 +310,8 @@ public class CorridorChoicesGameBridge : MonoBehaviour
     void BeginStop()
     {
         stopUsedThisVisit = true;
+        stopBeganFrame = Time.frameCount;
+        if (turnReserved) reservedStopSeen = true;
         returnRotation = player.rotation;
         runner.SetHeld(true);
 
@@ -322,6 +347,120 @@ public class CorridorChoicesGameBridge : MonoBehaviour
         player.rotation = target;
         facing = null;
         onDone?.Invoke();
+    }
+
+    void HookTurns()
+    {
+        var assist = runner != null ? runner.routeAssist : null;
+        if (assist == gatedAssist && runner == hookedRunner) return;
+        UnhookTurns();
+        gatedAssist = assist;
+        hookedRunner = runner;
+        if (gatedAssist != null) gatedAssist.turnGate = GateTurn;
+        if (hookedRunner != null) hookedRunner.heldTurnInput = HeldTurnInput;
+    }
+
+    void UnhookTurns()
+    {
+        if (gatedAssist != null && gatedAssist.turnGate == (System.Func<ChoiceRouteAssist.TurnCandidate, bool>)GateTurn)
+            gatedAssist.turnGate = null;
+        if (hookedRunner != null && hookedRunner.heldTurnInput == (System.Action<float>)HeldTurnInput)
+            hookedRunner.heldTurnInput = null;
+        gatedAssist = null;
+        hookedRunner = null;
+    }
+
+    // 旋回を始める直前に呼ばれる。給水器が出口より手前にあれば、その場では曲がらずに予約する。
+    bool GateTurn(ChoiceRouteAssist.TurnCandidate candidate)
+    {
+        if (runningReservedTurn) return false;
+        if (turnReserved)
+        {
+            // 予約中の交点への入力は連打も含めて捨てる。別の交点なら予約を外して通常どおり曲がる。
+            if (candidate.node == reservedNode) return true;
+            ClearReservedTurn();
+            return false;
+        }
+        if (!CanReserve(candidate, stopStarted: false)) return false;
+        Reserve(candidate, stopStarted: false);
+        return true;
+    }
+
+    // 給水停止を始めたフレームの入力は、停止前の向きで判定して予約する。それ以外の停止中の入力は従来どおり捨てる。
+    void HeldTurnInput(float angle)
+    {
+        if (turnReserved || Time.frameCount != stopBeganFrame || runner == null || runner.routeAssist == null) return;
+        if (runner.TurnCooldownRemaining > 0f) return;
+        if (!runner.routeAssist.TryFindTurn(angle, returnRotation * Vector3.forward, out var candidate)) return;
+        if (CanReserve(candidate, stopStarted: true)) Reserve(candidate, stopStarted: true);
+    }
+
+    void Reserve(ChoiceRouteAssist.TurnCandidate candidate, bool stopStarted)
+    {
+        turnReserved = true;
+        reservedNode = candidate.node;
+        reservedAngle = candidate.angle;
+        reservedStopSeen = stopStarted;
+    }
+
+    void ClearReservedTurn()
+    {
+        turnReserved = false;
+        reservedNode = -1;
+        reservedStopSeen = false;
+    }
+
+    // キーボード操作で、自動給水の止まる地点が現在の通路の出口より手前にあるときだけ予約する。
+    bool CanReserve(ChoiceRouteAssist.TurnCandidate candidate, bool stopStarted)
+    {
+        if (!reserveExitTurnAtRefill || !CupInputMode.Keyboard || !IsPlaying || Time.timeScale <= 0f) return false;
+        if (!stopAtRefill || runner == null || runner.routeAssist == null || refill == null || player == null || waterSystem == null) return false;
+        var automatic = CupRefillDispenser.HomeAutoRefill.For(this);
+        if (automatic == null || !refill.isActiveAndEnabled) return false;
+        if (!stopStarted)
+        {
+            // 給水停止の開始条件（UpdateRefillStop）と同じ条件がそろっているか。
+            if (phase != StopPhase.None || stopUsedThisVisit || !automatic.IsAvailable) return false;
+            if (!RefillAvailable || !refill.HasUses || waterSystem.CurrentWater >= waterSystem.MaxWater) return false;
+        }
+        if (!runner.routeAssist.AlongTurnLane(candidate, refill.transform.position, out float along)) return false;
+        // 給水地点をわずかに過ぎても、範囲内なら同じフレームのうちに停止が始まる。
+        return along < candidate.along && (along >= 0f || refill.InRange(player));
+    }
+
+    void UpdateReservedTurn()
+    {
+        if (!turnReserved) return;
+        if (gameStateManager != null && gameStateManager.State == GamePlayState.Paused) return;
+        if (!IsPlaying || !CupInputMode.Keyboard || runner == null || runner.routeAssist == null)
+        {
+            ClearReservedTurn();
+            return;
+        }
+        // 給水器へ向く・給水・向き直りの間は待つ。
+        if (phase != StopPhase.None || runner.IsHeld) return;
+
+        var assist = runner.routeAssist;
+        if (!reservedStopSeen)
+        {
+            if (!assist.TryGetLaneTurn(reservedNode, reservedAngle, out var lane))
+            {
+                ClearReservedTurn();
+                return;
+            }
+            // まだ給水地点の手前で停止条件が残っていれば、そのまま前進する。
+            if (CanReserve(lane, stopStarted: false)) return;
+        }
+        if (runner.TurnCooldownRemaining > 0f || runner.IsTurning) return;
+
+        int node = reservedNode;
+        float angle = reservedAngle;
+        ClearReservedTurn();
+        // 同じ出口がまだ受付範囲にあるときだけ、通常の旋回として一度だけ曲がる。
+        if (!assist.TryFindTurn(angle, out var candidate) || candidate.node != node) return;
+        runningReservedTurn = true;
+        try { runner.RequestTurn(angle); }
+        finally { runningReservedTurn = false; }
     }
 
     void SetPrompt(bool visible, bool full)

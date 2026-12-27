@@ -33,6 +33,8 @@ public class AutoRunner90TurnController : MonoBehaviour
     // 給水時の一時停止。解除しても終了済みのゲームは再開しない。
     private bool isHeld = false;
     public bool IsHeld => isHeld;
+    // 給水で止まっている間の A/D を受け取る。未設定なら従来どおり捨てる。
+    [System.NonSerialized] public System.Action<float> heldTurnInput;
 
     // 人やカートに押し当たって横滑りするのを防ぐ。停止中も旋回はできる。
     public System.Func<bool> forwardBlocker;
@@ -64,7 +66,12 @@ public class AutoRunner90TurnController : MonoBehaviour
             isTurning = false;
             turnRoutine = null;
         }
-        if (!isActive || isHeld || Time.timeScale <= 0f || controller == null) return;
+        if (!isActive || Time.timeScale <= 0f || controller == null) return;
+        if (isHeld)
+        {
+            if (heldTurnInput != null) CheckTurnInput();
+            return;
+        }
 
         if (!ForwardBlocked && (routeAssist == null || routeAssist.CanAdvance(isTurning))) MoveForward();
 
@@ -80,10 +87,13 @@ public class AutoRunner90TurnController : MonoBehaviour
 
     void MoveForward()
     {
+        // 1フレームの時間が長くても、必ず止まる交点を通り越さない。
+        float distance = forwardSpeed * Time.deltaTime;
+        if (routeAssist != null) distance = routeAssist.LimitAdvance(distance);
+
         // 床との接触を保つため、前進に下向きの速度を加える。
         Vector3 before = transform.position;
-        Vector3 motion = transform.forward * forwardSpeed + Vector3.down * 2f;
-        controller.Move(motion * Time.deltaTime);
+        controller.Move(transform.forward * distance + Vector3.down * (2f * Time.deltaTime));
 
         Vector3 displacement = transform.position - before;
         displacement.y = 0f;
@@ -104,7 +114,12 @@ public class AutoRunner90TurnController : MonoBehaviour
 
     public void RequestTurn(float angle)
     {
-        if (!isActive || isHeld) return;
+        if (!isActive) return;
+        if (isHeld)
+        {
+            heldTurnInput?.Invoke(angle);
+            return;
+        }
         if (TurnCooldownRemaining > 0f) return;
         if (routeAssist != null) routeAssist.RequestTurn(angle);
         else StartTurn(angle);

@@ -90,6 +90,8 @@ const repo = "https://github.com/jy-1105/game-portfolio/blob/main/";
 const codeCache = new Map();
 $$("[data-line]").forEach(async link => {
   const url = link.getAttribute("href");
+  const isCup = url.startsWith("source/cup/");
+  const sourceUrl = url + (isCup ? "?v=927c0e1c" : "?v=20261215e");
   const line = Number(link.dataset.line);
   const reference = repo + url + "#L" + line;
   link.href = reference;
@@ -101,7 +103,7 @@ $$("[data-line]").forEach(async link => {
     const name = url.split("/").pop();
     const description = $$('.source-list a').find(a => a.href === reference)?.querySelector("span");
     $("#code-blurb").textContent = description?.textContent || "コードの該当行を表示しています。";
-    $("#raw").href = url;
+    $("#raw").href = isCup ? sourceUrl : url;
     $("#github-line").href = reference;
     sourceArea.textContent = "読み込み中…";
     openViewer("code",name);
@@ -110,7 +112,7 @@ $$("[data-line]").forEach(async link => {
     try {
       let source = codeCache.get(url) || window.fileSources?.[url];
       if (!source) {
-        const response = await fetch(url+"?v=20261215e",{signal:request.signal});
+        const response = await fetch(sourceUrl,{signal:request.signal});
         if(!response.ok) throw new Error("HTTP " + response.status);
         source = await response.text();
         codeCache.set(url,source);

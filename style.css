@@ -156,6 +156,7 @@ details>div{padding:0 0 22px;max-width:44em}
 .metrics strong{display:block;font-variant-numeric:tabular-nums}
 .sources{padding:33px 0 0}
 .source-title{justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:15px}
+.source-actions{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px}
 .source-title small,.profile small{font-weight:500;color:var(--muted);margin-left:8px}
 .source-list{margin:16px 0 12px;border-top:1px solid var(--line)}
 .source-list a{display:grid;grid-template-columns:minmax(19em,35%) minmax(0,1fr);gap:24px;align-items:center;padding:13px 0;line-height:1.75;color:var(--text);border-bottom:1px solid var(--line)}
@@ -229,6 +230,7 @@ pre .comment{color:#94e1cb}
  .source-list a{grid-template-columns:minmax(0,1fr);gap:3px;padding:14px 0}
  .source-list span{padding-left:calc(1.12rem + 10px)}
  .source-list b{align-items:start}.source-list b svg{margin-top:.2em}
+ .source-actions{font-size:var(--small);column-gap:14px}
  .source-title{align-items:baseline;gap:3px 10px;margin-bottom:8px}
  .tools,#skills dd{column-gap:.4em}
  .tools span:not(:last-child)::after,#skills dd span:not(:last-child)::after{padding-left:.4em}

@@ -74,6 +74,10 @@ public class BackgroundMusicController : MonoBehaviour
         source.clip = music;
         source.volume = 0f;
         if (source.isPlaying) source.Stop();
+
+        // 初めて鳴らす瞬間に曲を展開すると画面が一瞬止まるため、ステージの読み込み中に準備しておく。
+        if (music != null) music.LoadAudioData();
+        if (clearMusic != null) clearMusic.LoadAudioData();
     }
 
     void Update()
