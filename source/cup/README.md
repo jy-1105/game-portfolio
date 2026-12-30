@@ -1,6 +1,6 @@
 # こぼさない一歩 ｜ 主要ソースコード
 
-[作品紹介](https://jy-1105.github.io/game-portfolio/#cup-tech)　／　[作品説明書（全7ページ）](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=d809ebde)　／　[主要ソースをダウンロード（C# 12ファイル・ZIP）](https://jy-1105.github.io/game-portfolio/docs/Kobosanai-Ippo-SelectedSource.zip)
+[作品紹介](https://jy-1105.github.io/game-portfolio/#cup-tech)　／　[作品説明書（v9.1・全7ページ）](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=03c7c297)　／　[主要ソースをダウンロード（C# 12ファイル・ZIP）](https://jy-1105.github.io/game-portfolio/docs/Kobosanai-Ippo-SelectedSource.zip)
 
 振動するカップ型デバイスを傾け、画面のカップを立て直しながら水を運ぶゲームです。キーボードだけでもプレイできます。
 
@@ -10,10 +10,10 @@
 
 | 作品説明書 | 実装 | コード |
 | --- | --- | --- |
-| [4ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=d809ebde#page=4) | 持ち方に合わせて前後・左右の軸を求める | [CupGripCalibration.cs](Assets/Scripts/Device/CupGripCalibration.cs#L46-L49) |
-| [5ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=d809ebde#page=5) | 手の震えと水の流れを表す振動を合成する | [CupDeviceController.ino](Firmware/CupDeviceController/CupDeviceController.ino#L328-L342)（参考・ZIP対象外） |
-| [6ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=d809ebde#page=6) | 方向キーを押す時間に応じてカップを傾ける | [SteerBalance.cs](Assets/Scripts/Gameplay/Cup/Keyboard/SteerBalance.cs#L102) |
-| [7ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=d809ebde#page=7) | プレイ用とクリア用のBGMを事前に読み込む | [BackgroundMusicController.cs](Assets/Scripts/Audio/BackgroundMusicController.cs#L79-L80) |
+| [4ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=03c7c297#page=4) | 持ち方に合わせて前後・左右の軸を求める | [CupGripCalibration.cs](Assets/Scripts/Device/CupGripCalibration.cs#L46-L49) |
+| [5ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=03c7c297#page=5) | 手の震えと水の流れを表す振動を合成する | [CupDeviceController.ino](Firmware/CupDeviceController/CupDeviceController.ino#L328-L342)（参考・ZIP対象外） |
+| [6ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=03c7c297#page=6) | 反対のキーで傾きを抑え、水平を保った時間を判定する | [SteerBalance.cs](Assets/Scripts/Gameplay/Cup/Keyboard/SteerBalance.cs#L102-L151) |
+| [7ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=03c7c297#page=7) | プレイ用とクリア用のBGMを事前に読み込む | [BackgroundMusicController.cs](Assets/Scripts/Audio/BackgroundMusicController.cs#L79-L80) |
 
 ## 提出版の抜粋
 
@@ -37,7 +37,7 @@
 
 ## 3. 方向キーで水平を保つ操作
 
-キーボードでも、傾きすぎたカップを手首で受け止める感覚に近づけるため、行き過ぎた傾きを反対のキーで受け止める操作にしました。
+方向キーを押して傾きを戻し、勢いがついたら反対のキーに切り替えます。左右の傾きには←・→、前後の傾きには↑・↓を使います。
 
 - [SteerBalance.cs](Assets/Scripts/Gameplay/Cup/Keyboard/SteerBalance.cs) — `Move` は、押した向きへカップを動かし続けます。キーを離しても、直前の向きへゆっくり傾き続けます。`Judge` は、水平に近い範囲でキーを操作している時間を合計します。範囲を外れても、短い猶予の間はたまった時間を減らしません。
 - [SteerBalanceSettings.cs](Assets/Scripts/Gameplay/Cup/Keyboard/SteerBalanceSettings.cs) — 範囲、必要な時間、猶予、動く速さの項目です。実際の値は、チュートリアル・家・病院で共有する設定アセットにあり、コード内の初期値とは異なるものがあります。

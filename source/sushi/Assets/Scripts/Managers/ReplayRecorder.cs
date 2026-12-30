@@ -36,12 +36,15 @@ public class ReplayRecorder : MonoBehaviour
         {
             yield return interval;
             yield return endOfFrame;
-            CaptureFrame();
+            // 撮影の待機中に一時停止した場合、メニューを録画に残さない。
+            if (Time.timeScale > 0f) CaptureFrame();
         }
     }
 
     private void CaptureFrame()
     {
+        if (Screen.width <= 0 || Screen.height <= 0) return;
+
         EnsureCaptureBufferMatchesScreen();
         ScreenCapture.CaptureScreenshotIntoRenderTexture(captureBuffer);
 
@@ -66,15 +69,22 @@ public class ReplayRecorder : MonoBehaviour
 
     private RenderTexture GetFrameToWrite()
     {
-        if (frames.Count < maxFrames)
+        int height = Mathf.Max(1, Mathf.RoundToInt(frameWidth * (float)captureBuffer.height / captureBuffer.width));
+        if (frames.Count < Mathf.Max(1, maxFrames))
         {
-            int height = Mathf.RoundToInt(frameWidth * (float)Screen.height / Screen.width);
             var frame = new RenderTexture(frameWidth, height, 0);
             frames.Add(frame);
             return frame;
         }
 
         RenderTexture oldest = frames[oldestIndex];
+        // 画面比率が変わった場合も、まだ再生に必要な画像は残し、上書きする枠だけを作り直す。
+        if (oldest.width != frameWidth || oldest.height != height)
+        {
+            Destroy(oldest);
+            oldest = new RenderTexture(frameWidth, height, 0);
+            frames[oldestIndex] = oldest;
+        }
         oldestIndex = (oldestIndex + 1) % frames.Count;
         return oldest;
     }
@@ -84,7 +94,11 @@ public class ReplayRecorder : MonoBehaviour
     /// </summary>
     public List<RenderTexture> StopAndTakeFrames()
     {
-        StopCoroutine(recordRoutine);
+        if (recordRoutine != null)
+        {
+            StopCoroutine(recordRoutine);
+            recordRoutine = null;
+        }
 
         var ordered = new List<RenderTexture>(frames.Count);
         for (int i = 0; i < frames.Count; i++)
@@ -94,6 +108,7 @@ public class ReplayRecorder : MonoBehaviour
 
         // シーン切り替えで録画元が破棄されても、リザルトに渡した画像は残す。
         frames.Clear();
+        oldestIndex = 0;
         ReleaseCaptureBuffer();
         return ordered;
     }

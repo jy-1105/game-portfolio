@@ -65,10 +65,22 @@ public class ResultManager : MonoBehaviour, IPageNavigator
     private AudioSource audioSource;
     private PlayResult result;
     private int pageIndex;
+    private TitleManager quitOwner;
+    private bool isReturning;
 
     private void Awake()
     {
         audioSource = GetComponent<AudioSource>();
+
+        // 既存シーンでは「終了」だけが TitleManager 宛て。同じ画像を使う相手を一度だけ探す。
+        if (resultDisplayImage == null) return;
+        foreach (TitleManager title in FindObjectsOfType<TitleManager>())
+        {
+            if (title.displayImage != resultDisplayImage) continue;
+            quitOwner = title;
+            quitOwner.UseResultDisplay();
+            break;
+        }
     }
 
     private void Start()
@@ -92,17 +104,20 @@ public class ResultManager : MonoBehaviour, IPageNavigator
 
     public void NextPage()
     {
-        if (pageIndex + 1 < resultImages.Count) ShowPage(pageIndex + 1);
+        if (isReturning || (quitOwner != null && !quitOwner.TryBeginPageAction())) return;
+        if (resultImages != null && pageIndex + 1 < resultImages.Count) ShowPage(pageIndex + 1);
         else GoToTitle();
     }
 
     public void PreviousPage()
     {
+        if (isReturning || (quitOwner != null && !quitOwner.TryBeginPageAction())) return;
         ShowPage(Mathf.Max(pageIndex - 1, 0));
     }
 
     private void ShowPage(int index)
     {
+        if (resultDisplayImage == null || resultImages == null || index >= resultImages.Count) return;
         pageIndex = index;
         resultDisplayImage.sprite = resultImages[index];
         resultDisplayImage.gameObject.SetActive(true);
@@ -110,9 +125,21 @@ public class ResultManager : MonoBehaviour, IPageNavigator
 
     private void GoToTitle()
     {
+        isReturning = true;
         StopAllCoroutines();
-        PlayResult.Clear();
+        ClearResult();
         SceneManager.LoadScene(titleSceneName);
+    }
+
+    private void OnDestroy() => ClearResult();
+
+    private void ClearResult()
+    {
+        if (result == null) return;
+        if (replayImage != null) replayImage.texture = null;
+        // 別経路でシーンを離れた場合にも、自分の結果だけを解放する。
+        if (PlayResult.Latest == result) PlayResult.Clear();
+        result = null;
     }
 
     private IEnumerator PlayResultSequence()
@@ -120,10 +147,17 @@ public class ResultManager : MonoBehaviour, IPageNavigator
         PlayStats stats = result.Stats;
         RankData rank = RankData.Evaluate(ranks, stats.score);
 
-        rankBackgroundImage.sprite = rank.backgroundSprite;
-        rankBackgroundImage.gameObject.SetActive(true);
-        rankImage.sprite = rank.textSprite;
-        rankImage.gameObject.SetActive(false);
+        // ランク素材が未登録でも得点と統計の表示は最後まで進める。
+        if (rankBackgroundImage != null)
+        {
+            if (rank != null) rankBackgroundImage.sprite = rank.backgroundSprite;
+            rankBackgroundImage.gameObject.SetActive(rank != null);
+        }
+        if (rankImage != null)
+        {
+            if (rank != null) rankImage.sprite = rank.textSprite;
+            rankImage.gameObject.SetActive(false);
+        }
 
         audioSource.clip = drumRollSound;
         audioSource.loop = true;
@@ -151,7 +185,8 @@ public class ResultManager : MonoBehaviour, IPageNavigator
         StopSpin(scoreText, stats.score.ToString());
         audioSource.Stop();
 
-        ShowRank(rank);
+        PlayOneShot(scoreFinishSound);
+        if (rank != null) ShowRank(rank);
 
         yield return new WaitForSeconds(completeDelay);
         PlayOneShot(resultCompleteSound);
@@ -159,19 +194,20 @@ public class ResultManager : MonoBehaviour, IPageNavigator
 
     private void ShowRank(RankData rank)
     {
-        rankBackgroundImage.gameObject.SetActive(false);
+        if (rankBackgroundImage != null) rankBackgroundImage.gameObject.SetActive(false);
 
-        if (rank.video != null)
+        if (rank.video != null && rankVideoPlayer != null)
         {
             rankVideoPlayer.clip = rank.video;
             rankVideoPlayer.isLooping = true;
             rankVideoPlayer.Play();
         }
 
-        rankImage.gameObject.SetActive(true);
-        StartCoroutine(PopIn(rankImage.transform));
-
-        PlayOneShot(scoreFinishSound);
+        if (rankImage != null)
+        {
+            rankImage.gameObject.SetActive(true);
+            StartCoroutine(PopIn(rankImage.transform));
+        }
         PlayOneShot(rank.sound != null ? rank.sound : rankAppearSound);
     }
 
@@ -184,7 +220,7 @@ public class ResultManager : MonoBehaviour, IPageNavigator
         {
             float t = elapsed / duration;
             float scale = t < 0.7f
-                ? Mathf.Lerp(3f, 1f, t)
+                ? Mathf.Lerp(3f, 1f, t / 0.7f)
                 : 1f + Mathf.Sin((t - 0.7f) * 20f) * 0.1f * (1f - t);
 
             target.localScale = new Vector3(scale, scale, 1f);
@@ -215,12 +251,25 @@ public class ResultManager : MonoBehaviour, IPageNavigator
     private IEnumerator PlayReplay()
     {
         IReadOnlyList<RenderTexture> frames = result.ReplayFrames;
-        if (frames.Count == 0) yield break;
+        if (frames.Count == 0 || replayImage == null) yield break;
 
+        RectTransform panel = replayImage.rectTransform;
+        Vector3 originalScale = panel.localScale;
         var wait = new WaitForSeconds(replayFrameDuration);
         for (int i = 0; ; i = (i + 1) % frames.Count)
         {
-            replayImage.texture = frames[i];
+            RenderTexture frame = frames[i];
+            // 録画中に画面比率が変わっても、元の表示枠に各画像を縦横比を保って収める。
+            Rect bounds = panel.rect;
+            if (bounds.width > 0f && bounds.height > 0f)
+            {
+                float ratio = (float)frame.width / frame.height * bounds.height / bounds.width;
+                panel.localScale = new Vector3(
+                    originalScale.x * Mathf.Min(1f, ratio),
+                    originalScale.y * Mathf.Min(1f, 1f / ratio),
+                    originalScale.z);
+            }
+            replayImage.texture = frame;
             yield return wait;
         }
     }

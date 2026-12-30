@@ -32,11 +32,28 @@ public class CustomerOrderView : MonoBehaviour
     {
         orderCanvas.SetActive(true);
 
-        bool hasIcon = order.icon != null;
-        orderImage.sprite = order.icon;
-        orderImage.enabled = hasIcon;
-        orderText.text = order.kind.ToString();
-        orderText.enabled = !hasIcon;
+        bool hasIcon = orderImage != null && order.icon != null;
+        if (orderImage != null)
+        {
+            orderImage.sprite = order.icon;
+            orderImage.enabled = hasIcon;
+        }
+        if (orderText != null)
+        {
+            orderText.enabled = !hasIcon;
+            if (!hasIcon) orderText.text = GetOrderName(order.kind);
+        }
+    }
+
+    private static string GetOrderName(SushiKind kind)
+    {
+        switch (kind)
+        {
+            case SushiKind.Maguro: return "マグロ";
+            case SushiKind.Tamago: return "たまご";
+            case SushiKind.Salmon: return "サーモン";
+            default: return kind.ToString();
+        }
     }
 
     public void Hide()
@@ -46,7 +63,7 @@ public class CustomerOrderView : MonoBehaviour
 
     public void SetRemainingTime(float remaining, float limit)
     {
-        float ratio = Mathf.Clamp01(remaining / limit);
+        float ratio = limit > 0f ? Mathf.Clamp01(remaining / limit) : 0f;
         timeSlider.value = ratio;
         timeSliderFill.color = GetGaugeColor(ratio);
     }

@@ -91,7 +91,7 @@ const codeCache = new Map();
 $$("[data-line]").forEach(async link => {
   const url = link.getAttribute("href");
   const isCup = url.startsWith("source/cup/");
-  const sourceUrl = url + (isCup ? "?v=927c0e1c" : "?v=20261215e");
+  const sourceUrl = url + (isCup ? "?v=927c0e1c" : "?v=0f7de6c1");
   const line = Number(link.dataset.line);
   const reference = repo + url + "#L" + line;
   link.href = reference;
@@ -103,7 +103,7 @@ $$("[data-line]").forEach(async link => {
     const name = url.split("/").pop();
     const description = $$('.source-list a').find(a => a.href === reference)?.querySelector("span");
     $("#code-blurb").textContent = description?.textContent || "コードの該当行を表示しています。";
-    $("#raw").href = isCup ? sourceUrl : url;
+    $("#raw").href = sourceUrl;
     $("#github-line").href = reference;
     sourceArea.textContent = "読み込み中…";
     openViewer("code",name);

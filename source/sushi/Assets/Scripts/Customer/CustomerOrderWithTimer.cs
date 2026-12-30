@@ -60,10 +60,13 @@ public class CustomerOrderWithTimer : MonoBehaviour
     private int wrongTriggerHash;
     private State state = State.Idle;
     private SushiOrderData currentOrder;
-    private float remainingTime;
-    private float waitTime;
+    private GameTimer timer;
+    private double orderDeadline;
+    private double nextOrderTime;
 
-    public bool IsOrdering => state == State.Ordering;
+    // 期限ちょうどに届いた寿司は受け付けない。期限切れの処理は AdvanceOrder で行う。
+    public bool IsOrdering => state == State.Ordering && timer != null && timer.CanPlay
+        && timer.CurrentTime < orderDeadline;
 
     /// <summary>注文中の寿司の種類。着席前は注文が未設定なので、IsOrdering を確認してから読む。</summary>
     public SushiKind OrderedKind => currentOrder.kind;
@@ -78,38 +81,41 @@ public class CustomerOrderWithTimer : MonoBehaviour
 
     private void OnEnable()
     {
-        if (possibleOrders == null || possibleOrders.Length == 0)
+        if (possibleOrders == null || possibleOrders.Length == 0
+            || System.Array.Exists(possibleOrders, order => order == null))
         {
-            Debug.LogError($"[{nameof(CustomerOrderWithTimer)}] 注文候補が登録されていません。", this);
+            Debug.LogError($"[{nameof(CustomerOrderWithTimer)}] 注文候補に未設定の項目があります。", this);
             enabled = false;
             return;
         }
 
         sitting.Seated += StartNewOrder;
+        if (timer != null) timer.TimeAdvanced += AdvanceOrder;
     }
 
-    private void OnDisable() => sitting.Seated -= StartNewOrder;
-
-    private void Update()
+    private void OnDisable()
     {
-        // プレイ終了後は時間を止め、注文の表示はそのまま残す
-        if (!GameTimer.Instance.IsPlaying) return;
+        sitting.Seated -= StartNewOrder;
+        if (timer != null) timer.TimeAdvanced -= AdvanceOrder;
+    }
 
-        switch (state)
+    private void AdvanceOrder(double now)
+    {
+        if (state == State.Ordering)
         {
-            case State.Ordering:
-                remainingTime -= Time.deltaTime;
-                orderView.SetRemainingTime(Mathf.Max(remainingTime, 0f), timeLimit);
-                if (remainingTime <= 0f) Timeout();
-                break;
+            float remaining = (float)System.Math.Max(0d, orderDeadline - now);
+            orderView.SetRemainingTime(remaining, timeLimit);
 
-            case State.Waiting:
-                waitTime -= Time.deltaTime;
-                if (waitTime <= 0f) StartNewOrder();
-                break;
+            // 同時ならゲーム終了を優先する。1フレーム内でも期限が早い注文だけを減点する。
+            if (orderDeadline < timer.EndTime && now >= orderDeadline) Timeout();
+        }
+        else if (state == State.Waiting && now >= nextOrderTime && timer.CanPlay)
+        {
+            StartNewOrder();
         }
     }
 
+    // 当たり判定を Trigger にした客でも受け取れるようにする。二重判定は TryDeliverTo が防ぐ。
     private void OnTriggerEnter(Collider other)
     {
         var sushi = other.GetComponentInParent<SushiThrowable>();
@@ -121,13 +127,14 @@ public class CustomerOrderWithTimer : MonoBehaviour
     /// </summary>
     public DeliveryResult ReceiveSushi(SushiKind kind)
     {
-        if (state != State.Ordering || !GameTimer.Instance.IsPlaying) return DeliveryResult.Rejected;
+        if (!isActiveAndEnabled || !IsOrdering) return DeliveryResult.Rejected;
 
         if (kind == currentOrder.kind)
         {
-            ScoreManager.Instance.RegisterCorrect(correctScore, timeLimit - remainingTime);
-            PlayReaction(correctEffect, correctSounds, correctTriggerHash);
+            float elapsed = Mathf.Clamp((float)(timer.CurrentTime - (orderDeadline - timeLimit)), 0f, timeLimit);
             FinishOrder();
+            ScoreManager.Instance.RegisterCorrect(correctScore, elapsed);
+            PlayReaction(correctEffect, correctSounds, correctTriggerHash);
             return DeliveryResult.Correct;
         }
 
@@ -138,28 +145,34 @@ public class CustomerOrderWithTimer : MonoBehaviour
 
     private void StartNewOrder()
     {
-        if (!GameTimer.Instance.IsPlaying) return;
+        if (timer == null)
+        {
+            timer = GameTimer.Instance;
+            if (timer == null) return;
+            timer.TimeAdvanced += AdvanceOrder;
+        }
+        if (!timer.CanPlay) return;
 
         currentOrder = possibleOrders[Random.Range(0, possibleOrders.Length)];
-        remainingTime = timeLimit;
+        orderDeadline = timer.CurrentTime + timeLimit;
         state = State.Ordering;
 
         orderView.Show(currentOrder);
-        orderView.SetRemainingTime(remainingTime, timeLimit);
+        orderView.SetRemainingTime(timeLimit, timeLimit);
         PlayClip(currentOrder.voiceClip);
     }
 
     private void Timeout()
     {
+        FinishOrder();
         ScoreManager.Instance.RegisterTimeout(timeoutPenalty);
         PlayReaction(wrongEffect, timeoutSounds, wrongTriggerHash);
-        FinishOrder();
     }
 
     private void FinishOrder()
     {
         state = State.Waiting;
-        waitTime = nextOrderDelay;
+        nextOrderTime = timer.CurrentTime + nextOrderDelay;
         orderView.Hide();
     }
 
@@ -167,7 +180,7 @@ public class CustomerOrderWithTimer : MonoBehaviour
     {
         GameFx.SpawnEffect(effect, transform.position + effectSpawnOffset, effectLifetime);
 
-        if (sounds.Length > 0) PlayClip(sounds[Random.Range(0, sounds.Length)]);
+        if (sounds != null && sounds.Length > 0) PlayClip(sounds[Random.Range(0, sounds.Length)]);
         if (animator != null) animator.SetTrigger(animatorTrigger);
     }
 

@@ -24,7 +24,8 @@ public class ScoreManager : MonoBehaviour
 
     private readonly PlayStats stats = new PlayStats();
     private int angryCustomerCount;
-    private float pendingPenalty;
+    private double pendingPenalty;
+    private double settledUntil;
     private bool isFinished;
 
     private void Awake()
@@ -45,36 +46,52 @@ public class ScoreManager : MonoBehaviour
         if (Instance == this) Instance = null;
     }
 
-    private void Update()
+    /// <summary>クレーマーの人数が変わる直前、正解の加点前、各フレームの終了判定前に呼ぶ。</summary>
+    internal void SettleUntil(double now)
     {
-        if (isFinished || angryCustomerCount == 0) return;
+        if (isFinished || now <= settledUntil) return;
 
-        stats.totalAngryTime += Time.deltaTime;
-        pendingPenalty += penaltyPerCustomerPerSecond * angryCustomerCount * Time.deltaTime;
+        double elapsed = now - settledUntil;
+        settledUntil = now;
+        if (angryCustomerCount == 0) return;
 
-        // 毎フレーム減点演出が走らないよう、端数を残して一定点数ごとに通知する。
-        int steps = Mathf.FloorToInt(pendingPenalty / penaltyStep);
-        if (steps > 0)
-        {
-            pendingPenalty -= steps * penaltyStep;
-            AddScore(-steps * penaltyStep);
-        }
+        stats.totalAngryTime += (float)elapsed;
+        pendingPenalty += penaltyPerCustomerPerSecond * angryCustomerCount * elapsed;
+        int step = Math.Max(1, penaltyStep);
+        // 1e-9 は、double の誤差でちょうど区切りに達した減点を取りこぼさないための余裕。
+        int steps = (int)Math.Floor((pendingPenalty + 1e-9) / step);
+        if (steps <= 0) return;
+
+        // 表示は一定点数ごとにまとめ、端数は次回に持ち越す。
+        int penalty = steps * step;
+        pendingPenalty = Math.Max(0d, pendingPenalty - penalty);
+        AddScore(-penalty);
     }
 
     public void RegisterAngryCustomer()
     {
+        GameTimer timer = GameTimer.Instance;
+        if (isFinished || timer == null || !timer.CanPlay) return;
+
+        SettleUntil(timer.CurrentTime);
         angryCustomerCount++;
     }
 
     public void UnregisterAngryCustomer()
     {
-        angryCustomerCount = Mathf.Max(angryCustomerCount - 1, 0);
+        if (angryCustomerCount == 0) return;
+
+        GameTimer timer = GameTimer.Instance;
+        if (timer != null) SettleUntil(timer.CurrentTime);
+        angryCustomerCount--;
     }
 
     public void RegisterCorrect(int points, float serviceTime)
     {
         if (isFinished) return;
 
+        // 同じフレームの物理判定はUpdateより先に届くため、配膳時刻までの減点を先に反映する。
+        if (GameTimer.Instance != null) SettleUntil(GameTimer.Instance.CurrentTime);
         stats.servedCount++;
         stats.totalServiceTime += serviceTime;
         AddScore(points);
@@ -101,6 +118,7 @@ public class ScoreManager : MonoBehaviour
     /// </summary>
     public PlayStats FinishPlay()
     {
+        if (isFinished) return stats;
         isFinished = true;
 
         if (stats.isNewHighScore)

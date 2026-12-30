@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using Valve.VR.InteractionSystem;
 
@@ -7,15 +8,17 @@ using Valve.VR.InteractionSystem;
 [RequireComponent(typeof(Interactable))]
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(VelocityEstimator))]
+[RequireComponent(typeof(Throwable))]
 [RequireComponent(typeof(SushiType))]
 public class SushiThrowable : MonoBehaviour
 {
     private const string FloorTag = "flooring";
     private const float HitEffectLifetime = 3f;
     private const float DestroyDelayAfterDelivery = 0.1f;
+    private const float HandOffDelay = 0.05f;
 
     [Header("投げ")]
-    [Tooltip("手の速度にかける倍率")]
+    [Tooltip("SteamVRの速度推定値にかける倍率。実機での投擲時だけ適用する")]
     [SerializeField] private float throwMultiplier = 1.5f;
     [Tooltip("投げてから自動で消えるまでの秒数")]
     [SerializeField] private float autoDestroyTime = 10f;
@@ -30,13 +33,12 @@ public class SushiThrowable : MonoBehaviour
 
     private Interactable interactable;
     private Rigidbody rb;
-    private VelocityEstimator velocityEstimator;
     private SushiType sushiType;
 
     private bool hasBeenThrown;
     private bool isDelivered;
     private bool hasSplatted;
-    private float thrownTime;
+    private float destroyAt = float.PositiveInfinity;
 
     public SushiKind Kind => sushiType.GetSushiType();
     public bool HasBeenThrown => hasBeenThrown;
@@ -45,56 +47,108 @@ public class SushiThrowable : MonoBehaviour
     {
         interactable = GetComponent<Interactable>();
         rb = GetComponent<Rigidbody>();
-        velocityEstimator = GetComponent<VelocityEstimator>();
         sushiType = GetComponent<SushiType>();
 
         rb.maxAngularVelocity = 50f;
+
+        // 手を離した際の速度はSteamVRのThrowableだけが設定する。
+        // 既存のVelocityEstimatorと倍率を使い、低速時の追加補正は行わない。
+        var throwable = GetComponent<Throwable>();
+        throwable.releaseVelocityStyle = ReleaseStyle.ShortEstimation;
+        throwable.scaleReleaseVelocity = throwMultiplier;
+        throwable.scaleReleaseVelocityThreshold = 0f;
     }
 
     private void OnEnable()
     {
-        interactable.onAttachedToHand += OnAttachedToHand;
-        interactable.onDetachedFromHand += OnDetachedFromHand;
+        // SteamVRがSendMessageで呼ぶメソッド名と分け、イベント経由で一度だけ受け取る。
+        interactable.onAttachedToHand += HandleAttached;
+        interactable.onDetachedFromHand += HandleDetached;
     }
 
     private void OnDisable()
     {
-        interactable.onAttachedToHand -= OnAttachedToHand;
-        interactable.onDetachedFromHand -= OnDetachedFromHand;
+        interactable.onAttachedToHand -= HandleAttached;
+        interactable.onDetachedFromHand -= HandleDetached;
     }
 
     private void Update()
     {
-        if (hasBeenThrown && Time.time - thrownTime >= autoDestroyTime)
+        if (Time.time >= destroyAt)
         {
             Destroy(gameObject);
         }
     }
 
-    private void OnAttachedToHand(Hand hand)
+    private void HandleAttached(Hand hand)
     {
         hasBeenThrown = false;
         hasSplatted = false;
-        velocityEstimator.BeginEstimatingVelocity();
+        destroyAt = float.PositiveInfinity;
     }
 
-    private void OnDetachedFromHand(Hand hand)
+    private void HandleDetached(Hand hand)
     {
-        velocityEstimator.FinishEstimatingVelocity();
-        Launch(velocityEstimator.GetVelocityEstimate() * throwMultiplier, velocityEstimator.GetAngularVelocityEstimate());
+        BeginFlight();
     }
 
     /// <summary>
-    /// 初速と角速度を設定し、着弾時の配膳判定を有効にする。
+    /// 自動進行など、手を使わずに投げるときは計算済みの速度をそのまま使う。
     /// </summary>
     public void Launch(Vector3 velocity, Vector3 angularVelocity)
     {
+        if (isDelivered || hasBeenThrown || interactable.attachedToHand != null) return;
+
         rb.velocity = velocity;
         rb.angularVelocity = angularVelocity;
+        BeginFlight();
+    }
 
+    private void BeginFlight()
+    {
+        if (hasBeenThrown || isDelivered) return;
         hasBeenThrown = true;
-        thrownTime = Time.time;
+        destroyAt = Time.time + autoDestroyTime;
         GameFx.PlaySound(throwSound, transform.position);
+    }
+
+    /// <summary>材料を外した手が同じボタンを押し続けている場合だけ、寿司に持ち替える。</summary>
+    internal void PassToHand(Hand hand, GrabTypes grabType)
+    {
+        StartCoroutine(AttachWhenReady(hand, grabType));
+    }
+
+    private IEnumerator AttachWhenReady(Hand hand, GrabTypes grabType)
+    {
+        float readyAt = Time.time + HandOffDelay;
+        int startFrame = Time.frameCount;
+        while (interactable.attachedToHand == null && !hasBeenThrown && !isDelivered)
+        {
+            // 一時停止中は手も止まるため、持ち替えの判定を再開後まで延ばす。
+            if (Time.timeScale == 0f)
+            {
+                yield return null;
+                continue;
+            }
+
+            if (hand == null || !hand.isActiveAndEnabled || hand.currentAttachedObject != null ||
+                grabType == GrabTypes.None || !hand.IsGrabbingWithType(grabType) ||
+                (Time.frameCount != startFrame && hand.GetGrabStarting(grabType) == grabType))
+            {
+                // 持ち替えを中断した寿司は配膳扱いにせず、拾い直せるようにする。
+                rb.isKinematic = false;
+                rb.useGravity = true;
+                destroyAt = Time.time + autoDestroyTime;
+                yield break;
+            }
+
+            if (Time.time >= readyAt)
+            {
+                hand.AttachObject(gameObject, grabType);
+                yield break;
+            }
+            yield return null;
+        }
     }
 
     private void OnCollisionEnter(Collision collision)

@@ -29,6 +29,12 @@ public class GameTimer : MonoBehaviour
     /// <summary>結果演出への待機に入る前に、プレイ終了を通知する。</summary>
     public event Action PlayEnded;
 
+    // 全員が同じ時計を使う。終了フレームでも、終了時刻より先へは進めない。
+    internal double EndTime { get; private set; } = double.PositiveInfinity;
+    internal double CurrentTime => Math.Min(Time.timeAsDouble, EndTime);
+    internal bool CanPlay => IsPlaying && CurrentTime < EndTime;
+    internal event Action<double> TimeAdvanced;
+
     private int shownSeconds = -1;
 
     private void Awake()
@@ -45,6 +51,12 @@ public class GameTimer : MonoBehaviour
         IsPlaying = true;
     }
 
+    private void Start()
+    {
+        EndTime = Time.timeAsDouble + Math.Max(0f, timeLimit);
+        UpdateTimerText();
+    }
+
     private void OnDestroy()
     {
         if (Instance == this) Instance = null;
@@ -54,10 +66,14 @@ public class GameTimer : MonoBehaviour
     {
         if (!IsPlaying) return;
 
-        RemainingTime = Mathf.Max(RemainingTime - Time.deltaTime, 0f);
+        double now = CurrentTime;
+        RemainingTime = (float)(EndTime - now);
         UpdateTimerText();
 
-        if (RemainingTime <= 0f) StartCoroutine(EndPlay());
+        // 終了時刻までの減点と注文の期限を確定してから、結果を一度だけ渡す。
+        scoreManager.SettleUntil(now);
+        TimeAdvanced?.Invoke(now);
+        if (now >= EndTime) StartCoroutine(EndPlay());
     }
 
     private IEnumerator EndPlay()
