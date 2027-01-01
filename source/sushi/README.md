@@ -1,6 +1,6 @@
 # VR寿司弾丸 ｜ 主要ソースコード
 
-[作品紹介](https://jy-1105.github.io/game-portfolio/#sushi-tech)　／　[プレイ動画（57秒）](https://jy-1105.github.io/game-portfolio/media/sushi.mp4)　／　[作品説明書（v2.1・全7ページ）](https://jy-1105.github.io/game-portfolio/docs/sushi.pdf?v=43e98383)　／　[C# 9件のZIP](https://jy-1105.github.io/game-portfolio/docs/VR-Sushi-Dangan-SelectedSource.zip)　／　[Windows x64版](https://github.com/jy-1105/game-portfolio/releases/download/sushi-windows-2026-12-30/VR-Sushi-Dangan-Windows-x64.zip)
+[作品紹介](https://jy-1105.github.io/game-portfolio/#sushi-tech)　／　[プレイ動画（57秒）](https://jy-1105.github.io/game-portfolio/media/sushi.mp4)　／　[作品説明書（v3.2・全7ページ）](https://jy-1105.github.io/game-portfolio/docs/sushi.pdf?v=decf5b8a)　／　[C# 9件のZIP](https://jy-1105.github.io/game-portfolio/docs/VR-Sushi-Dangan-SelectedSource.zip)　／　[Windows x64版](https://github.com/jy-1105/game-portfolio/releases/download/sushi-windows-2026-12-30/VR-Sushi-Dangan-Windows-x64.zip)
 
 客の頭上に表示された注文を見て、握った寿司をカウンター越しに投げて届けるVRゲームです。制限時間は90秒です。
 
@@ -14,9 +14,11 @@
 
 ## 作品説明書とコードの対応
 
+作品説明書 v3.2 の6・7ページでは、ハイライト機能を追加した後の仕組みを紹介しています。公開中のコードとWindows版、以下の測定結果は追加前のものです。
+
 下記の9件が公開用ZIPのC#ファイルと一致します。ほかのファイルは以前の公開版の参考資料です。
 
-| 作品説明書 | 実装 | コード |
+| 作品説明書（旧版 v2.1） | 実装 | コード |
 | --- | --- | --- |
 | 3ページ | ゲーム終了時に得点を確定 | [GameTimer.cs](Assets/Scripts/Managers/GameTimer.cs#L65-L87) |
 | 3ページ | 結果画面への引き継ぎと画像の解放 | [PlayResult.cs](Assets/Scripts/Managers/PlayResult.cs#L39-L53) |

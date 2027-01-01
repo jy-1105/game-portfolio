@@ -1,6 +1,6 @@
 # こぼさない一歩 ｜ 主要ソースコード
 
-[作品紹介](https://jy-1105.github.io/game-portfolio/#cup-tech)　／　[作品説明書（v9.1・全7ページ）](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=03c7c297)　／　[主要ソースをダウンロード（C# 12ファイル・ZIP）](https://jy-1105.github.io/game-portfolio/docs/Kobosanai-Ippo-SelectedSource.zip)
+[作品紹介](https://jy-1105.github.io/game-portfolio/#cup-tech)　／　[作品説明書（全7ページ）](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=9d61eb36)　／　[主要ソースをダウンロード（C# 12ファイル・ZIP）](https://jy-1105.github.io/game-portfolio/docs/Kobosanai-Ippo-SelectedSource.zip)
 
 振動するカップ型デバイスを傾け、画面のカップを立て直しながら水を運ぶゲームです。キーボードだけでもプレイできます。
 
@@ -10,10 +10,10 @@
 
 | 作品説明書 | 実装 | コード |
 | --- | --- | --- |
-| [4ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=03c7c297#page=4) | 持ち方に合わせて前後・左右の軸を求める | [CupGripCalibration.cs](Assets/Scripts/Device/CupGripCalibration.cs#L46-L49) |
-| [5ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=03c7c297#page=5) | 手の震えと水の流れを表す振動を合成する | [CupDeviceController.ino](Firmware/CupDeviceController/CupDeviceController.ino#L328-L342)（参考・ZIP対象外） |
-| [6ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=03c7c297#page=6) | 反対のキーで傾きを抑え、水平を保った時間を判定する | [SteerBalance.cs](Assets/Scripts/Gameplay/Cup/Keyboard/SteerBalance.cs#L102-L151) |
-| [7ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=03c7c297#page=7) | プレイ用とクリア用のBGMを事前に読み込む | [BackgroundMusicController.cs](Assets/Scripts/Audio/BackgroundMusicController.cs#L79-L80) |
+| [4ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=9d61eb36#page=4) | 持ち方に合わせて前後・左右の軸を求める | [CupGripCalibration.cs](Assets/Scripts/Device/CupGripCalibration.cs#L46-L49) |
+| [5ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=9d61eb36#page=5) | 手の震えと水の流れを表す振動を合成する | [CupDeviceController.ino](Firmware/CupDeviceController/CupDeviceController.ino#L328-L342)（参考・ZIP対象外） |
+| [6ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=9d61eb36#page=6) | 反対のキーで傾きを抑え、水平を保った時間を判定する | [SteerBalance.cs](Assets/Scripts/Gameplay/Cup/Keyboard/SteerBalance.cs#L102-L151) |
+| [7ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=9d61eb36#page=7) | プレイ用とクリア用のBGMを事前に読み込む | [BackgroundMusicController.cs](Assets/Scripts/Audio/BackgroundMusicController.cs#L79-L80) |
 
 ## 提出版の抜粋
 

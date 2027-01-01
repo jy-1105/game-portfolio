@@ -63,7 +63,7 @@
           <ul class="tags"><li>Unity</li><li>C#</li><li>Arduino</li><li>卒業研究</li></ul>
           <div class="links">
             <a href="#cup-tech" aria-label="こぼさない一歩の実装の工夫">実装の工夫</a>
-            <a href="docs/cup.pdf?v=03c7c297" target="_blank" rel="noopener" aria-label="こぼさない一歩の作品説明書 v9.1、PDF、7ページ"><svg><use href="#doc"/></svg>作品説明書</a>
+            <a href="docs/cup.pdf?v=9d61eb36" target="_blank" rel="noopener" aria-label="こぼさない一歩の作品説明書、PDF、7ページ"><svg><use href="#doc"/></svg>作品説明書</a>
             <a href="#cup-source" aria-label="こぼさない一歩のソースコード"><svg><use href="#code"/></svg>コード</a>
           </div>
           <a id="cup-download" class="download" href="https://github.com/jy-1105/game-portfolio/releases/download/cup-windows-2026-12-27/Kobosanai-Ippo-Windows-x64.zip" aria-label="こぼさない一歩のWindows x64版をダウンロード（ZIP、約256 MB）">
@@ -87,7 +87,7 @@
           <ul class="tags"><li>Unity</li><li>C#</li><li>SteamVR</li><li>PC VR</li></ul>
           <div class="links">
             <a href="#sushi-tech" aria-label="VR寿司弾丸の実装の工夫">実装の工夫</a>
-            <a href="docs/sushi.pdf?v=43e98383" target="_blank" rel="noopener" aria-label="VR寿司弾丸の作品説明書 v2.1、PDF、7ページ"><svg><use href="#doc"/></svg>作品説明書</a>
+            <a href="docs/sushi.pdf?v=decf5b8a" target="_blank" rel="noopener" aria-label="VR寿司弾丸の作品説明書 v3.2、PDF、7ページ"><svg><use href="#doc"/></svg>作品説明書</a>
             <a href="#sushi-source" aria-label="VR寿司弾丸のソースコード"><svg><use href="#code"/></svg>コード</a>
           </div>
           <a id="sushi-download" class="download" href="https://github.com/jy-1105/game-portfolio/releases/download/sushi-windows-2026-12-30/VR-Sushi-Dangan-Windows-x64.zip" aria-label="VR寿司弾丸のWindows x64版をダウンロード（ZIP、約145 MB）">
@@ -134,25 +134,25 @@
         <details open><summary>持ち方に合わせてセンサーの基準軸を補正<svg><use href="#plus"/></svg></summary>
           <div><p>水平時の加速度から上方向を決め、内積を使って前傾時の加速度から鉛直成分を取り除きます。残った成分と上方向の外積を使い、左右と前後の軸を求めます。</p>
           <p>センサーを水平に90°回して画面側に20°傾けた模擬入力では、固定軸で左と判定された傾きを、補正後は前と判定できました。</p>
-          <p class="note">センサーの向き5通りと入力5方向を組み合わせた模擬入力で、補正後の方向のずれは<strong class="value">全25通りで0.01°未満</strong>でした。<a href="docs/cup.pdf?v=03c7c297#page=4" target="_blank" rel="noopener">補正前後の比較（PDF 4ページ）</a></p>
+          <p class="note">センサーの向き5通りと入力5方向を組み合わせた模擬入力で、補正後の方向のずれは<strong class="value">全25通りで0.01°未満</strong>でした。<a href="docs/cup.pdf?v=9d61eb36#page=4" target="_blank" rel="noopener">補正前後の比較（PDF 4ページ）</a></p>
           <a class="inline-code" href="source/cup/Assets/Scripts/Device/CupGripCalibration.cs" data-line="46"><svg><use href="#code"/></svg>CupGripCalibration.cs</a></div>
         </details>
         <details><summary>手の震えと水の流れを振動で伝える<svg><use href="#plus"/></svg></summary>
           <div><p>カップから約20ミリ秒ごとに加速度と角速度を送り、Unityからはゲーム内の揺れと水がこぼれる速さに応じて振動を指示します。</p>
           <p>水の流れは手の震えより高い周波数で表します。マイコンで二つの振動を合成し、強さが上限を超えるときは両方を同じ割合で弱めます。</p>
-          <p class="note"><a href="docs/cup.pdf?v=03c7c297#page=3" target="_blank" rel="noopener">システム構成（PDF 3ページ）</a>　<a href="docs/cup.pdf?v=03c7c297#page=5" target="_blank" rel="noopener">振動制御（PDF 5ページ）</a></p>
+          <p class="note"><a href="docs/cup.pdf?v=9d61eb36#page=3" target="_blank" rel="noopener">システム構成（PDF 3ページ）</a>　<a href="docs/cup.pdf?v=9d61eb36#page=5" target="_blank" rel="noopener">振動制御（PDF 5ページ）</a></p>
           <a class="inline-code" href="source/cup/Firmware/CupDeviceController/CupDeviceController.ino" data-line="330"><svg><use href="#code"/></svg>CupDeviceController.ino</a></div>
         </details>
         <details><summary>方向キーを押す長さでバランスを取る<svg><use href="#plus"/></svg></summary>
           <div><p>「チュートリアル」の「持ち方の調整」で「キーボード操作」を選ぶと、専用カップなしで遊べます。キーを離しても慣性ですぐには止まらないため、水平に近づいたら反対のキーに切り替えて勢いを抑えます。</p>
           <p>左右の傾きには←・→、前後の傾きには↑・↓を使います。キーを切り替えながら、水平から11°以内で計1秒間操作すると成功です。</p>
-          <p class="note"><a href="docs/cup.pdf?v=03c7c297#page=6" target="_blank" rel="noopener">キーボード操作の手順（PDF 6ページ）</a></p>
+          <p class="note"><a href="docs/cup.pdf?v=9d61eb36#page=6" target="_blank" rel="noopener">キーボード操作の手順（PDF 6ページ）</a></p>
           <a class="inline-code" href="source/cup/Assets/Scripts/Gameplay/Cup/Keyboard/SteerBalance.cs" data-line="102"><svg><use href="#code"/></svg>SteerBalance.cs</a></div>
         </details>
         <details><summary>BGMを事前に読み込み、操作開始時の負荷を軽減<svg><use href="#plus"/></svg></summary>
           <div><p>Unity Profilerで、BGMの初回再生時にデコード処理がメインスレッドを占有していることを確認しました。ステージの読み込み中に、プレイ用とクリア用のBGMをバックグラウンドでデコードするように変更しました。</p>
           <div class="metrics"><div><span>自宅の最大フレーム時間</span><strong>92.4 ms から 8.2 ms</strong></div><div><span>病院の最大フレーム時間</span><strong>110.1 ms から 9.4 ms</strong></div></div>
-          <p class="note">Windows開発ビルドに模擬入力を与え、操作開始の0.1秒前から0.5秒後までの最大フレーム時間を測定し、変更前後各3回の中央値を比較しました。<a href="docs/cup.pdf?v=03c7c297#page=7" target="_blank" rel="noopener">測定結果（PDF 7ページ）</a></p>
+          <p class="note">Windows開発ビルドに模擬入力を与え、操作開始の0.1秒前から0.5秒後までの最大フレーム時間を測定し、変更前後各3回の中央値を比較しました。<a href="docs/cup.pdf?v=9d61eb36#page=7" target="_blank" rel="noopener">測定結果（PDF 7ページ）</a></p>
           <a class="inline-code" href="source/cup/Assets/Scripts/Audio/BackgroundMusicController.cs" data-line="79"><svg><use href="#code"/></svg>BackgroundMusicController.cs</a></div>
         </details>
       </div>
@@ -192,17 +192,17 @@
         <details open><summary><span>リプレイ画像をGPU上で縮小し、録画の負荷を軽減</span><svg><use href="#plus"/></svg></summary>
           <div><p>Unity Profilerで調べると、画像をCPUに読み戻す待ち時間が記録処理の約84％を占めていました。そこで、画像をGPU上で1920×1080から480×270に縮小し、そのまま保存しました。</p>
           <div class="metrics"><div><span>録画1回の呼び出し時間（メインスレッド）</span><strong>6.15 ms から 0.04 ms</strong></div><div><span>保存画像50枚のメモリ使用量（Unity計測）</span><strong>791.0 MB から 24.7 MB</strong></div></div>
-          <p class="note">非VRのWindows開発ビルドで、カメラを固定し、入力なし・FPS上限なしで各方式を90秒ずつ3回測定。初回と待ち時間を含む各回の平均値から中央値を求めました。GPUの処理時間は未測定です。<a href="docs/sushi.pdf?v=43e98383#page=7" target="_blank" rel="noopener">測定結果（PDF 7ページ）</a></p>
+          <p class="note">非VRのWindows開発ビルドで、カメラを固定し、入力なし・FPS上限なしで各方式を90秒ずつ3回測定。初回と待ち時間を含む各回の平均値から中央値を求めました。GPUの処理時間は未測定です。<a href="docs/sushi.pdf?v=decf5b8a#page=7" target="_blank" rel="noopener">ハイライト追加後の検証結果（PDF 7ページ）</a></p>
           <a class="inline-code" href="source/sushi/Assets/Scripts/Managers/ReplayRecorder.cs" data-line="44"><svg><use href="#code"/></svg>ReplayRecorder.cs</a></div>
         </details>
         <details><summary>50枚の画像で直近約25秒を振り返る<svg><use href="#plus"/></svg></summary>
           <div><p>0.5秒ごとに画面を記録し、51枚目からは最も古い画像を上書きします。ゲーム終了時に古い順に並べ直し、得点と一緒に結果画面に渡します。結果画面を離れると画像を解放します。</p>
-          <p class="note"><a href="docs/sushi.pdf?v=43e98383#page=6" target="_blank" rel="noopener">保存枠と再生順（PDF 6ページ）</a></p>
+          <p class="note"><a href="docs/sushi.pdf?v=decf5b8a#page=6" target="_blank" rel="noopener">改修後のハイライト選出（PDF 6ページ）</a></p>
           <a class="inline-code" href="source/sushi/Assets/Scripts/Managers/PlayResult.cs" data-line="39"><svg><use href="#code"/></svg>PlayResult.cs</a></div>
         </details>
         <details><summary>誤配しても、時間内なら届け直せる<svg><use href="#plus"/></svg></summary>
           <div><p>着席から15秒が経つ前に正しい寿司を届けると100点加算します。誤配は10点減点し、元の注文と期限を維持します。客が受け取った寿司にフラグを立て、同じ寿司がもう一度当たっても得点が変わらないようにしました。</p>
-          <p class="note"><a href="docs/sushi.pdf?v=43e98383#page=5" target="_blank" rel="noopener">配膳判定の検証（PDF 5ページ）</a></p>
+          <p class="note"><a href="docs/sushi.pdf?v=decf5b8a#page=5" target="_blank" rel="noopener">提供判定の検証（PDF 5ページ）</a></p>
           <a class="inline-code" href="source/sushi/Assets/Scripts/Gameplay/SushiThrowable.cs" data-line="175"><svg><use href="#code"/></svg>SushiThrowable.cs</a></div>
         </details>
         <details><summary>加点と減点が重なったときのハイスコアを正しく記録<svg><use href="#plus"/></svg></summary>
