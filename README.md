@@ -1,7 +1,7 @@
 # 沈 周用　ゲーム制作ポートフォリオ
 
 東海大学 情報理工学部 情報メディア学科　2027年卒業予定  
-ゲームプログラマーを志望しています。プレイヤーの操作、UI、ゲーム進行に関わる実装に取り組んでいます。
+ゲームプログラマーを志望しています。プレイヤーの手の動きや視線に着目し、操作とUIを設計しています。
 
 **[ポートフォリオを開く](https://jy-1105.github.io/game-portfolio/)**
 
@@ -17,7 +17,7 @@
 ZIPファイルをすべて展開し、フォルダー内の実行ファイルを開いてください。実行ファイルと同梱のデータは同じフォルダー構成のままお使いください。
 
 - **こぼさない一歩**　`Kobosanai-Ippo.exe` を起動します。専用デバイスがない場合は「スタート」→「チュートリアル」→「持ち方の調整」→「キーボード操作」を選んでください。方向キーでカップの傾きを調整し、A・Dキーで左右に曲がります。専用カップを使ったプレイの様子は、[プレイ動画（1分43秒）](https://jy-1105.github.io/game-portfolio/media/cup.mp4?v=20261215d)でご覧いただけます。
-- **VR寿司弾丸**　対応HMDとコントローラー2台を接続してSteamVRを起動し、`New Sushi Master.exe` を起動します。この版のHMDでの動作は未確認です。機器がない場合は、上の表からプレイ動画をご覧いただけます。
+- **VR寿司弾丸**　対応HMDとコントローラー2台を接続してSteamVRを起動し、`New Sushi Master.exe` を起動します。機器がない場合は、上の表からプレイ動画をご覧いただけます。
 
 ### こぼさない一歩
 
@@ -34,9 +34,9 @@ ZIPファイルをすべて展開し、フォルダー内の実行ファイル�
 
 客の頭上に注文を表示するUIを提案・実装し、客の着席、提供判定、ゲーム全体と注文ごとのタイマーを担当しました。完成後、ほかのメンバーが実装した録画機能に、成功場面を最大3つ選んで発生順に再生する仕組みを加えました。
 
-- [起動方法・担当範囲・動作確認](source/sushi/README.md)　／　[選抜ソース18件の読みどころ](source/sushi/SelectedSource.md)
+- [起動方法・担当範囲・動作確認](source/sushi/README.md)　／　[主要コード18ファイルの読みどころ](source/sushi/SelectedSource.md)
 - [成功前3秒分を保持するリングバッファ](source/sushi/Assets/_Project/Scripts/Managers/ReplayRingBuffer.cs#L41)　／　[優先度と時間の重なりによる場面の選定](source/sushi/Assets/_Project/Scripts/Managers/HighlightSelector.cs#L128)
-- [画像の追加に失敗したときの参照数の復元](source/sushi/Assets/_Project/Scripts/Managers/HighlightClip.cs#L56)　／　[参照数が0になった画像の再利用](source/sushi/Assets/_Project/Scripts/Managers/ReplayFramePool.cs#L29)
+- [記録に失敗しても元の場面を残す処理](source/sushi/Assets/_Project/Scripts/Managers/HighlightSelector.cs#L61-L76)　／　[画像の追加に失敗したときの参照数の復元](source/sushi/Assets/_Project/Scripts/Managers/HighlightClip.cs#L56)　／　[参照数が0になった画像の再利用](source/sushi/Assets/_Project/Scripts/Managers/ReplayFramePool.cs#L29)
 - [頭上の注文パネルの追従](source/sushi/Assets/_Project/Scripts/Customer/HeadUIFollower.cs#L37)　／　[寿司1貫につき一度だけの提供判定](source/sushi/Assets/_Project/Scripts/Gameplay/SushiThrowable.cs#L177)
 - [非VR環境での測定結果・自動検証](source/sushi/Performance/Replay_Results_JP.md)
 

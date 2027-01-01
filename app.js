@@ -80,7 +80,7 @@ $$("[data-video]").forEach(link => link.addEventListener("click", e => {
     button.addEventListener("click",()=>seek(sec));
     chapters.append(button);
   });
-  video.poster = "media/" + key + ".jpg";
+  video.poster = $("#" + key + "-video img").src;
   video.src = link.href.split("#")[0];
   seek(Number(link.dataset.start || 0));
 }));
@@ -102,7 +102,7 @@ $$("[data-line]").forEach(async link => {
     e.preventDefault();
     const name = url.split("/").pop();
     const description = $$('.source-list a').find(a => a.href === reference)?.querySelector("span");
-    $("#code-blurb").textContent = description?.textContent || "コードの該当行を表示しています。";
+    $("#code-blurb").textContent = link.dataset.blurb || description?.textContent || "コードの該当行を表示しています。";
     $("#raw").href = sourceUrl;
     $("#github-line").href = reference;
     sourceArea.textContent = "読み込み中…";

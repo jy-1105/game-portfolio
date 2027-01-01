@@ -32,6 +32,7 @@ header{background:rgba(255,255,255,.98);border-bottom:1px solid #e5ebf6;position
 .brand{margin-right:auto;min-height:44px;font:800 var(--subhead)/1 Arial,sans-serif;letter-spacing:.045em;gap:12px}
 .brand img{width:37px}
 nav{height:100%;gap:36px}
+nav a svg{display:none}
 nav a{height:100%;position:relative;color:#36425b}
 nav a:hover,nav a.current,.brand:hover,.git:hover,footer a:hover{color:var(--blue)}
 nav a.current:after{content:"";height:3px;position:absolute;bottom:0;inset-inline:0;background:var(--blue)}
@@ -62,6 +63,7 @@ h2 small{margin-top:5px}
 .poster:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(8,16,29,.55))}
 .poster img{width:100%;height:100%;object-fit:cover;transition:transform .28s ease}
 .cup .poster img{object-position:center 45%}
+.sushi .poster img{object-position:center 14%}
 .poster:hover img{transform:scale(1.035)}
 .poster:focus-visible{outline-offset:-5px}
 .watch,.poster time{display:flex;align-items:center;position:absolute;z-index:2;left:20px;bottom:17px;gap:10px;font-weight:700;text-shadow:0 1px 4px #0009}
@@ -135,8 +137,8 @@ figure img{width:100%;border-radius:12px}
 .device-photos{display:grid;grid-template-columns:1.084fr 1fr;gap:10px;width:min(100%,394px);justify-self:center;align-self:center}
 .device-photos figure{min-width:0;align-self:start}
 .device-photos figcaption{text-align:center}
-#sushi-tech figure{width:min(100%,394px);justify-self:center}
-#sushi-tech figure img{aspect-ratio:5/4;object-fit:cover;object-position:57% center}
+#sushi-tech .lead figure{width:min(100%,394px);justify-self:center}
+#sushi-tech .lead figure img{aspect-ratio:5/4;object-fit:cover;object-position:57% center}
 figcaption{text-align:start;color:var(--muted);margin-top:9px}
 .roles,.profile dl{display:grid;grid-template-columns:7.25em minmax(0,1fr);gap:12px 22px}
 .roles{margin:32px 0 19px;padding:23px 28px;background:var(--pale);border-radius:10px}
@@ -154,6 +156,45 @@ details>div{padding:0 0 22px;max-width:44em}
 .metrics{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:14px}
 .metrics div{display:flex;flex-direction:column;justify-content:space-between;gap:5px;padding:13px 17px;background:var(--pale);border-radius:9px}
 .metrics strong{display:block;font-variant-numeric:tabular-nums}
+/* 本文と図を並べ、90秒の同じ時間軸で再生範囲を比較する。 */
+.replay-row{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(345px,1fr);gap:5%;max-width:none;align-items:center}
+.replay-row figure{width:100%;padding:18px 22px;border-radius:10px;background:var(--pale);font-size:var(--small);font-variant-numeric:tabular-nums}
+.replay-row figcaption{margin:0 0 14px;color:var(--ink);font-weight:700;line-height:1.5}
+.track-label,.recovery dl>div,.ticks{display:flex;justify-content:space-between;align-items:center;gap:6px;color:var(--text)}
+.track-label{flex-wrap:wrap;line-height:1.6}
+.track{height:12px;background:#dde6f5;margin-top:6px;border-radius:3px;position:relative}
+.track+.track-label{margin-top:17px}
+.track i{position:absolute;top:0;bottom:0;left:calc(var(--start) * 100% / 90);width:calc(var(--length,5) * 100% / 90);background:#7889a5;border-radius:3px}
+.clips i{background:var(--blue)}
+.ticks{color:var(--muted);font-size:var(--caption);margin-top:4px;position:relative}
+.ticks :nth-child(2),.ticks :nth-child(3){position:absolute;left:33.333%;transform:translateX(-50%)}
+.ticks :nth-child(3){left:66.667%}
+.recovery dl>div{line-height:1.65}
+.recovery dl>div+div{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.recovery dt{font-weight:400}
+.recovery dd{white-space:nowrap;font-weight:600;font-size:var(--body)}
+.recovery strong{font-size:var(--subhead)}
+.replay-links{display:flex;flex-wrap:wrap;gap:0 20px}
+.more-code{border:0}
+.more-code summary{font-size:var(--small);color:#164bcf;justify-content:center;padding:12px;gap:6px}
+.more-code summary:hover{background:var(--pale)}
+.more-code summary svg{width:16px;height:16px}
+.more-code[open] summary{border-bottom:1px solid var(--line)}
+.more-code .fold,.more-code[open] .expand{display:none}
+.more-code[open] .fold{display:inline}
+@media(max-width:1000px){
+ .replay-row{gap:3%;grid-template-columns:minmax(0,1fr) minmax(324px,.9fr)}
+ .replay-row figure{padding:16px}
+ .recovery dd{font-size:var(--small)}
+ .recovery strong{font-size:var(--body)}
+}
+@media(max-width:760px){
+ .replay-row{grid-template-columns:minmax(0,1fr);gap:10px}
+}
+@media (max-width:359px){
+ .recovery dl>div{flex-direction:column;align-items:flex-start;gap:2px}
+ .replay-row figure{padding:14px}
+}
 .sources{padding:33px 0 0}
 .source-title{justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:15px}
 .source-actions{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px}
@@ -264,14 +305,26 @@ pre .comment{color:#94e1cb}
 @media(max-width:399px),(min-width:761px) and (max-width:820px){
  .download small span{display:none}.download{gap:5px;padding-inline:8px}
 }
+@media(max-width:440px){
+ nav a[href="#about"]{width:44px;justify-content:center}
+ nav a[href="#about"] span{display:none}
+ nav a[href="#about"] svg{display:block;width:21px;height:21px}
+ .brand{flex:none}
+ nav{gap:6px}
+ .nav-bar{gap:8px}
+}
 @media(max-width:385px){
- .brand img{display:none}.art{width:39%;top:52px}
- .nav-bar,nav{gap:8px}.brand{letter-spacing:0}
+ .art{width:39%;top:52px}
+ .nav-bar,nav{gap:5px}.brand{letter-spacing:0}
  .work-title{gap:4px}
 }
 @media(max-width:359px){
+ .brand img{width:21px}
+ .tags{gap:4px;font-size:.8125rem}.tags li{padding-inline:5px}
+ .nav-bar,nav{gap:3px}
+
  .links svg,.work-title span svg{display:none}
- .brand,.education{font-size:var(--caption)}.nav-bar,nav{gap:6px}
+ .brand,.education{font-size:var(--caption)}
  .profile dl{grid-template-columns:1fr;row-gap:2px}.profile dd+dt{margin-top:9px}
  .download{display:grid;grid-template-columns:auto 1fr;gap:2px 8px}
  .download svg{grid-row:span 2}.download small{margin:0}.download small span{display:inline}
