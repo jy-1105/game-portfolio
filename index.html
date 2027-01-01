@@ -10,7 +10,7 @@
   <meta property="og:description" content="実物のカップで水を運ぶ卒業研究と、寿司を握って投げるVRゲーム。">
   <meta property="og:image" content="https://jy-1105.github.io/game-portfolio/media/cup.jpg">
   <link rel="icon" href="pad.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=e424f417ea">
+  <link rel="stylesheet" href="style.css?v=4580c2e3e2">
   <script defer src="app.js?v=a2a7c8ec18"></script>
 </head>
 <body id="top">
@@ -42,7 +42,7 @@
       <div class="intro-copy">
         <div class="eyebrow">GAME PROGRAMMER PORTFOLIO</div>
         <h1>沈 周用<span>ゲームプログラマー志望</span></h1>
-        <p class="focus">プレイヤーの手の動きや視線に着目し、操作とUIを設計しています。</p>
+        <p class="focus"><span>プレイヤーの手の動きや視線に着目し、</span><span>操作とUIを設計しています。</span></p>
         <p class="education"><svg><use href="#hat"/></svg><span class="school">東海大学 情報理工学部 情報メディア学科</span><span class="grad">2027年卒業予定</span></p>
       </div>
       <img class="art" src="character.svg" alt="" width="450" height="198">
@@ -95,7 +95,7 @@
           </a>
           <dl class="launch">
             <dt>起動</dt><dd>展開後に <span><code>New Sushi Master.exe</code> を実行</span></dd>
-            <dt>機器</dt><dd>SteamVR・対応HMD・コントローラー2台</dd>
+            <dt>機器</dt><dd><span>SteamVR対応HMD・</span><span>コントローラー2台</span></dd>
           </dl>
         </div>
       </article>
@@ -166,7 +166,7 @@
         </div>
         <div class="source-list">
           <a href="source/cup/Assets/Scripts/Device/ImuCalibration.cs" data-line="268"><b><svg><use href="#code"/></svg>ImuCalibration.cs</b><span>持ち方に合わせた基準軸でプレイ中の傾きを計算</span></a>
-          <a href="source/cup/Assets/Scripts/Gameplay/Cup/CupCorrectionJudge.cs" data-line="307"><b><svg><use href="#code"/></svg>CupCorrectionJudge.cs</b><span>カップを立て直したか、時間切れになったかを判定</span></a>
+          <a href="source/cup/Assets/Scripts/Gameplay/Cup/CupCorrectionJudge.cs" data-line="307"><b><svg><use href="#code"/></svg>CupCorrectionJudge.cs</b><span>カップの立て直しと時間切れを判定</span></a>
           <a href="source/cup/Assets/Scripts/Gameplay/Cup/Keyboard/SteerBalance.cs" data-line="102"><b><svg><use href="#code"/></svg>SteerBalance.cs</b><span>方向キーを離しても慣性が残るように傾きを制御</span></a>
           <details class="more-code">
             <summary><span>ほかの3ファイルを<span class="expand">表示</span><span class="fold">閉じる</span></span><svg><use href="#plus"/></svg></summary>
@@ -216,7 +216,7 @@
           <div class="replay-row">
             <div>
               <p>成功直後の1枚を保存できるまで、元の場面は入れ替えません。0.2秒ごとにGPU上で縮小した画像を共有し、参照数が0になった画像だけを再利用します。</p>
-              <p class="note">非VR・音声無効で3回測定し、毎回434枚すべてを記録。1枚あたりのメインスレッド処理時間は0.020 ms（各回の平均値の中央値）でした。<a href="https://github.com/jy-1105/game-portfolio/blob/main/source/sushi/Performance/Replay_Results_JP.md" target="_blank" rel="noopener">測定条件と自動検証</a>　<a href="docs/sushi.pdf?v=decf5b8a#page=7" target="_blank" rel="noopener">画像管理（PDF 7ページ）</a></p>
+              <p class="note">非VR・音声無効で3回とも434枚すべてを記録。メインスレッドの処理時間は1枚あたり<span class="value">0.020 ms</span>（各回の平均値の中央値）でした。<a href="https://github.com/jy-1105/game-portfolio/blob/main/source/sushi/Performance/Replay_Results_JP.md" target="_blank" rel="noopener">測定条件と自動検証</a>　<a href="docs/sushi.pdf?v=decf5b8a#page=7" target="_blank" rel="noopener">画像管理（PDF 7ページ）</a></p>
               <div class="replay-links">
                 <a class="inline-code" href="source/sushi/Assets/_Project/Scripts/Managers/HighlightSelector.cs" data-line="61"><svg><use href="#code"/></svg>HighlightSelector.cs</a>
                 <a class="inline-code" href="source/sushi/Assets/_Project/Scripts/Managers/HighlightClip.cs" data-line="56"><svg><use href="#code"/></svg>HighlightClip.cs</a>
@@ -225,8 +225,8 @@
             <figure class="recovery">
               <figcaption>自動検証の結果（対策前 → 対策後・非VR）</figcaption>
               <dl>
-                <div><dt>成功直後の1枚を記録できず終了<br>元の3場面のうち残った数</dt><dd>2場面 → <strong>3場面</strong></dd></div>
-                <div><dt>画像の追加に20回連続で失敗<br>結果画面に移る際の未使用画像</dt><dd>20枚 → <strong>0枚</strong></dd></div>
+                <div><dt>1枚目の記録に失敗して終了<br>元の3場面のうち残った数</dt><dd>2場面 → <strong>3場面</strong></dd></div>
+                <div><dt>画像の追加に20回連続で失敗<br>結果画面移行時の未使用画像</dt><dd>20枚 → <strong>0枚</strong></dd></div>
               </dl>
             </figure>
           </div>

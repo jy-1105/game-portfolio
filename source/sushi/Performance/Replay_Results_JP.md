@@ -38,7 +38,7 @@
 ## データ
 
 - [Replay_Captures.csv](Replay_Captures.csv)　試行ごとの測定条件と結果
-- [Replay_Tests.csv](Replay_Tests.csv)　主な検査の期待値と観測値
+- [Replay_Tests.csv](Replay_Tests.csv)　実施した主な検査の期待値と観測値
 
 他のメンバーが実装した録画機能を私が改良し、ハイライト選出時の画像コピーを省きました。
 生成AIの利用　改修コード・検証・資料作成
