@@ -11,7 +11,7 @@
   <meta property="og:image" content="https://jy-1105.github.io/game-portfolio/media/cup.jpg">
   <link rel="icon" href="pad.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=20261227a">
-  <script defer src="app.js?v=1e671464"></script>
+  <script defer src="app.js?v=3bfd3b09"></script>
 </head>
 <body id="top">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -83,19 +83,19 @@
         <div class="work-body">
           <div class="work-title"><h3>VR寿司弾丸</h3><span><svg><use href="#people"/></svg>チーム制作（3名）</span></div>
           <p class="overview"><span>握った寿司を投げて届ける、</span><span>90秒間のVR接客アクションです。</span></p>
-          <div class="credit"><b>担当</b><span><span>注文UI、客の着席、</span><span>配膳判定、録画の改修</span></span></div>
+          <div class="credit"><b>担当</b><span><span>注文UI、客の着席、</span><span>提供判定、ハイライト</span></span></div>
           <ul class="tags"><li>Unity</li><li>C#</li><li>SteamVR</li><li>PC VR</li></ul>
           <div class="links">
             <a href="#sushi-tech" aria-label="VR寿司弾丸の実装の工夫">実装の工夫</a>
             <a href="docs/sushi.pdf?v=decf5b8a" target="_blank" rel="noopener" aria-label="VR寿司弾丸の作品説明書 v3.2、PDF、7ページ"><svg><use href="#doc"/></svg>作品説明書</a>
             <a href="#sushi-source" aria-label="VR寿司弾丸のソースコード"><svg><use href="#code"/></svg>コード</a>
           </div>
-          <a id="sushi-download" class="download" href="https://github.com/jy-1105/game-portfolio/releases/download/sushi-windows-2026-12-30/VR-Sushi-Dangan-Windows-x64.zip" aria-label="VR寿司弾丸のWindows x64版をダウンロード（ZIP、約145 MB）">
-            <svg aria-hidden="true"><use href="#download"/></svg><strong>Windows版をダウンロード</strong><small><span>ZIP · </span>145 MB</small>
+          <a id="sushi-download" class="download" href="https://github.com/jy-1105/game-portfolio/releases/download/sushi-windows-2027-01-02/VR-Sushi-Dangan-Windows-x64.zip" aria-label="VR寿司弾丸のWindows x64版をダウンロード（ZIP、約146 MB）">
+            <svg aria-hidden="true"><use href="#download"/></svg><strong>Windows版をダウンロード</strong><small><span>ZIP · </span>146 MB</small>
           </a>
           <dl class="launch">
             <dt>起動</dt><dd>展開後に <span><code>New Sushi Master.exe</code> を実行</span></dd>
-            <dt>機器</dt><dd>SteamVR・対応HMD・コントローラー2台</dd>
+            <dt>機器</dt><dd>SteamVR・対応HMD・コントローラー2台<br>改修版はVR実機で未検証です。</dd>
           </dl>
         </div>
       </article>
@@ -181,53 +181,65 @@
           <h3><span>投げる相手を見たまま、</span><span>注文を確認できるように</span></h3>
           <p>開発当初は、注文を画面上部に表示する案がありました。VRでは、注文を確認するたびに投げる相手から視線が外れます。そこで、お客さんの頭上に注文のアイコンを表示する方法を提案し、実装しました。</p>
           <p>お客さんが席に着くと、注文の品と残り時間が表示されます。間違った寿司を届けても注文は残り、時間内ならもう一度挑戦できます。</p>
-          <a class="clip" href="media/sushi.mp4#t=15" data-video="sushi" data-start="15"><svg><use href="#play"/></svg>注文から配膳までを見る <time>0:15</time></a>
+          <a class="clip" href="media/sushi.mp4#t=15" data-video="sushi" data-start="15"><svg><use href="#play"/></svg>注文から提供までを見る <time>0:15</time></a>
         </div>
         <figure><img loading="lazy" src="media/order.jpg?v=20261215g" width="575" height="374" alt="客の頭上に浮かぶサーモンの注文アイコンと、その上にある緑色の残り時間ゲージ"><figcaption>注文の品をアイコンで、残り時間をゲージで表示</figcaption></figure>
       </div>
-      <dl class="roles"><dt>制作時の担当</dt><dd>頭上の注文UIを提案・実装し、客の着席、配膳判定、クレーマー対応、ゲーム全体と注文ごとのタイマーを担当しました。ほかのメンバーは、寿司を握って投げる操作、録画機能の初期実装、注文とクレーマーの一部機能を担当しました。</dd>
-      <dt>個人改修</dt><dd>完成後、リプレイの記録と再生、結果画面へのデータの引き継ぎ、注文の管理、ハイスコア判定を見直しました。</dd>
+      <dl class="roles"><dt>制作時の担当</dt><dd>客の頭上に注文を表示する方法を提案・実装し、客の着席、提供判定、ゲーム全体と注文ごとのタイマーを担当しました。寿司を握って投げる操作と録画機能の原型は、ほかのメンバーが実装しました。</dd>
+      <dt>個人改修</dt><dd>完成後、成功場面を選んで再生する仕組みを追加しました。録画画像の管理とハイスコアの判定も見直しました。</dd>
       <dt>開発環境</dt><dd class="tools"><span>Unity 2022.3.30f1</span><span>C#</span><span>SteamVR Plugin（OpenVR）</span></dd></dl>
       <div class="topics">
-        <details open><summary><span>リプレイ画像をGPU上で縮小し、録画の負荷を軽減</span><svg><use href="#plus"/></svg></summary>
-          <div><p>Unity Profilerで調べると、画像をCPUに読み戻す待ち時間が記録処理の約84％を占めていました。そこで、画像をGPU上で1920×1080から480×270に縮小し、そのまま保存しました。</p>
-          <div class="metrics"><div><span>録画1回の呼び出し時間（メインスレッド）</span><strong>6.15 ms から 0.04 ms</strong></div><div><span>保存画像50枚のメモリ使用量（Unity計測）</span><strong>791.0 MB から 24.7 MB</strong></div></div>
-          <p class="note">非VRのWindows開発ビルドで、カメラを固定し、入力なし・FPS上限なしで各方式を90秒ずつ3回測定。初回と待ち時間を含む各回の平均値から中央値を求めました。GPUの処理時間は未測定です。<a href="docs/sushi.pdf?v=decf5b8a#page=7" target="_blank" rel="noopener">ハイライト追加後の検証結果（PDF 7ページ）</a></p>
-          <a class="inline-code" href="source/sushi/Assets/Scripts/Managers/ReplayRecorder.cs" data-line="44"><svg><use href="#code"/></svg>ReplayRecorder.cs</a></div>
+        <details open><summary><span>序盤の好プレイも見返せるハイライト</span><svg><use href="#plus"/></svg></summary>
+          <div><p>以前は最後の25秒しか見返せませんでした。そこで、寿司の提供やクレーマーの撃退に成功した場面を最大3つ選び、起きた順に再生するようにしました。</p>
+          <p>投げる前の動きも残すため、直近3秒分の画像をリングバッファに保ち、成功後の2秒分を加えます。場面が重なるときは優先度の高い方を、同じ優先度なら新しい方を残します。</p>
+          <p class="note"><a href="docs/sushi.pdf?v=decf5b8a#page=6" target="_blank" rel="noopener">場面の選び方と再生例（PDF 6ページ）</a></p>
+          <a class="inline-code" href="source/sushi/Assets/_Project/Scripts/Managers/HighlightSelector.cs" data-line="128"><svg><use href="#code"/></svg>HighlightSelector.cs</a></div>
         </details>
-        <details><summary>50枚の画像で直近約25秒を振り返る<svg><use href="#plus"/></svg></summary>
-          <div><p>0.5秒ごとに画面を記録し、51枚目からは最も古い画像を上書きします。ゲーム終了時に古い順に並べ直し、得点と一緒に結果画面に渡します。結果画面を離れると画像を解放します。</p>
-          <p class="note"><a href="docs/sushi.pdf?v=decf5b8a#page=6" target="_blank" rel="noopener">改修後のハイライト選出（PDF 6ページ）</a></p>
-          <a class="inline-code" href="source/sushi/Assets/Scripts/Managers/PlayResult.cs" data-line="39"><svg><use href="#code"/></svg>PlayResult.cs</a></div>
+        <details open><summary><span>画像をコピーせずに共有し、上書きを防ぐ</span><svg><use href="#plus"/></svg></summary>
+          <div><p>0.2秒ごとにGPU上で縮小した画像を、リングバッファとハイライトで共有します。参照数が0になった画像だけを再利用し、画像の追加に失敗したときは増やした参照数を元に戻します。</p>
+          <div class="metrics"><div><span>各試行の記録枚数 ／ 予定枚数</span><strong>434 / 434 枚</strong></div><div><span>1枚の記録にかかった時間（メインスレッド）</span><strong>0.020 ms</strong></div></div>
+          <p class="note">公開版と同じソースで再測定。Windows開発ビルド・非VR・1920×1080・音声無効。開始後3.0秒以上89.8秒未満を対象に、3回の試行ごとの平均値から中央値を求めました。GPUの処理時間は含みません。作品説明書の0.019 msは音声有効時の値で、直接比較はできません。</p>
+          <p class="note"><a href="https://github.com/jy-1105/game-portfolio/blob/main/source/sushi/Performance/Replay_Results_JP.md" target="_blank" rel="noopener">測定結果と自動検証</a>　／　<a href="docs/sushi.pdf?v=decf5b8a#page=7" target="_blank" rel="noopener">画像管理と検証（PDF 7ページ）</a></p>
+          <a class="inline-code" href="source/sushi/Assets/_Project/Scripts/Managers/HighlightClip.cs" data-line="56"><svg><use href="#code"/></svg>HighlightClip.cs</a></div>
         </details>
         <details><summary>誤配しても、時間内なら届け直せる<svg><use href="#plus"/></svg></summary>
-          <div><p>着席から15秒が経つ前に正しい寿司を届けると100点加算します。誤配は10点減点し、元の注文と期限を維持します。客が受け取った寿司にフラグを立て、同じ寿司がもう一度当たっても得点が変わらないようにしました。</p>
+          <div><p>注文の制限時間は15秒です。正しい寿司を届けると100点加算し、誤配では10点減点します。誤配後も元の注文と期限を維持し、同じ寿司が再び当たっても得点が変わらないようにしました。</p>
           <p class="note"><a href="docs/sushi.pdf?v=decf5b8a#page=5" target="_blank" rel="noopener">提供判定の検証（PDF 5ページ）</a></p>
-          <a class="inline-code" href="source/sushi/Assets/Scripts/Gameplay/SushiThrowable.cs" data-line="175"><svg><use href="#code"/></svg>SushiThrowable.cs</a></div>
+          <a class="inline-code" href="source/sushi/Assets/_Project/Scripts/Gameplay/SushiThrowable.cs" data-line="177"><svg><use href="#code"/></svg>SushiThrowable.cs</a></div>
         </details>
         <details><summary>加点と減点が重なったときのハイスコアを正しく記録<svg><use href="#plus"/></svg></summary>
-          <div><p>配膳の判定が同じフレームの減点処理より先に走ると、減点前の得点がハイスコアとして残ることがありました。そこで、配膳時刻までに確定した減点を反映してから、正解分を加算するようにしました。</p>
-          <a class="inline-code" href="source/sushi/Assets/Scripts/Managers/ScoreManager.cs" data-line="89"><svg><use href="#code"/></svg>ScoreManager.cs</a></div>
+          <div><p>同じフレームで減点より先に加点すると、減点前の得点がハイスコアとして残ることがありました。そこで、提供時刻までに確定した減点を反映してから、正解分を加算するようにしました。</p>
+          <a class="inline-code" href="source/sushi/Assets/_Project/Scripts/Managers/ScoreManager.cs" data-line="103"><svg><use href="#code"/></svg>ScoreManager.cs</a></div>
         </details>
       </div>
       <section class="sources" id="sushi-source">
         <div class="source-title">
-          <h3>ソースコード <small>主な9件</small></h3>
+          <h3>ソースコード <small>選抜18件</small></h3>
           <div class="source-actions">
-            <a href="docs/VR-Sushi-Dangan-SelectedSource.zip" download><svg><use href="#download"/></svg>主要コード（C# 9件・ZIP）</a>
-            <a href="https://github.com/jy-1105/game-portfolio/tree/main/source/sushi" target="_blank" rel="noopener"><svg><use href="#github"/></svg>GitHubで見る</a>
+            <a href="docs/VR-Sushi-Dangan-SelectedSource.zip?v=5570cce0" download><svg><use href="#download"/></svg>主要コード（C# 18件・ZIP）</a>
+            <a href="https://github.com/jy-1105/game-portfolio/tree/main/source/sushi" target="_blank" rel="noopener"><svg><use href="#github"/></svg>README・担当範囲</a>
+            <a href="https://github.com/jy-1105/game-portfolio/blob/main/source/sushi/Performance/Replay_Results_JP.md" target="_blank" rel="noopener">測定結果</a>
           </div>
         </div>
         <div class="source-list">
-        <a href="source/sushi/Assets/Scripts/Customer/HeadUIFollower.cs" data-line="37"><b><svg><use href="#code"/></svg>HeadUIFollower.cs</b><span>客の頭に追従し、注文パネルをカメラに向ける</span></a>
-        <a href="source/sushi/Assets/Scripts/Customer/CustomerOrderView.cs" data-line="31"><b><svg><use href="#code"/></svg>CustomerOrderView.cs</b><span>注文アイコンと残り時間のゲージを表示</span></a>
-        <a href="source/sushi/Assets/Scripts/Gameplay/SushiThrowable.cs" data-line="175"><b><svg><use href="#code"/></svg>SushiThrowable.cs</b><span>同じ寿司が再び当たっても、加点・減点は一度だけ</span></a>
-        <a href="source/sushi/Assets/Scripts/Customer/CustomerOrderWithTimer.cs" data-line="128"><b><svg><use href="#code"/></svg>CustomerOrderWithTimer.cs</b><span>誤配後も注文を残し、元の期限まで再挑戦できるようにする</span></a>
-        <a href="source/sushi/Assets/Scripts/Managers/ScoreManager.cs" data-line="89"><b><svg><use href="#code"/></svg>ScoreManager.cs</b><span>配膳時刻までの減点を先に反映し、ハイスコアの誤記録を防ぐ</span></a>
-        <a href="source/sushi/Assets/Scripts/Managers/GameTimer.cs" data-line="65"><b><svg><use href="#code"/></svg>GameTimer.cs</b><span>全員の注文期限を同じ時計で管理し、90秒で結果を確定</span></a>
-        <a href="source/sushi/Assets/Scripts/Managers/ReplayRecorder.cs" data-line="44"><b><svg><use href="#code"/></svg>ReplayRecorder.cs</b><span>GPU上で画像を縮小し、直近50枚分の保存枠を再利用</span></a>
-        <a href="source/sushi/Assets/Scripts/Managers/PlayResult.cs" data-line="39"><b><svg><use href="#code"/></svg>PlayResult.cs</b><span>得点とリプレイ画像を結果画面に引き継ぐ</span></a>
-        <a href="source/sushi/Assets/Scripts/Managers/ResultManager.cs" data-line="251"><b><svg><use href="#code"/></svg>ResultManager.cs</b><span>記録した画像を撮影順に繰り返し再生</span></a>
+        <a href="source/sushi/Assets/_Project/Scripts/Managers/HighlightSelector.cs" data-line="128"><b><svg><use href="#code"/></svg>HighlightSelector.cs</b><span>重なる場面を優先度で選び、直後の1枚を記録してから入れ替える</span></a>
+        <a href="source/sushi/Assets/_Project/Scripts/Managers/HighlightClip.cs" data-line="56"><b><svg><use href="#code"/></svg>HighlightClip.cs</b><span>画像の追加に失敗したら、増やした参照数を元に戻す</span></a>
+        <a href="source/sushi/Assets/_Project/Scripts/Gameplay/SushiThrowable.cs" data-line="177"><b><svg><use href="#code"/></svg>SushiThrowable.cs</b><span>投げた寿司1貫につき、提供判定を一度だけ確定する</span></a>
+        <a href="source/sushi/Assets/_Project/Scripts/Managers/ReplayRingBuffer.cs" data-line="41"><b><svg><use href="#code"/></svg>ReplayRingBuffer.cs</b><span>成功する前の3秒間を残すため、直近15枚を順に更新する</span></a>
+        <a href="source/sushi/Assets/_Project/Scripts/Managers/ReplayFramePool.cs" data-line="29"><b><svg><use href="#code"/></svg>ReplayFramePool.cs</b><span>参照数が0になった画像だけを再利用する</span></a>
+        <a href="source/sushi/Assets/_Project/Scripts/Managers/ReplayRecorder.cs" data-line="98"><b><svg><use href="#code"/></svg>ReplayRecorder.cs</b><span>画面を0.2秒ごとにGPU上で縮小し、リングバッファに記録する</span></a>
+        <a href="source/sushi/Assets/_Project/Scripts/Managers/HighlightDetector.cs" data-line="60"><b><svg><use href="#code"/></svg>HighlightDetector.cs</b><span>残り時間、投げた距離、連続成功回数から提供の種類を決める</span></a>
+        <a href="source/sushi/Assets/_Project/Scripts/Managers/HighlightEvent.cs" data-line="4"><b><svg><use href="#code"/></svg>HighlightEvent.cs</b><span>成功の種類ごとに優先度を定め、発生時刻と一緒に記録する</span></a>
+        <a href="source/sushi/Assets/_Project/Scripts/Customer/HeadUIFollower.cs" data-line="37"><b><svg><use href="#code"/></svg>HeadUIFollower.cs</b><span>客の頭に追従し、注文パネルをカメラに向ける</span></a>
+        <a href="source/sushi/Assets/_Project/Scripts/Customer/CustomerOrderView.cs" data-line="31"><b><svg><use href="#code"/></svg>CustomerOrderView.cs</b><span>注文アイコンと残り時間のゲージを表示する</span></a>
+        <a href="source/sushi/Assets/_Project/Scripts/Customer/CustomerOrderWithTimer.cs" data-line="127"><b><svg><use href="#code"/></svg>CustomerOrderWithTimer.cs</b><span>誤配後も注文を残し、元の期限まで再挑戦できるようにする</span></a>
+        <a href="source/sushi/Assets/_Project/Scripts/Customer/CustomerSitting.cs" data-line="86"><b><svg><use href="#code"/></svg>CustomerSitting.cs</b><span>客が席に着くと、注文の開始を知らせる</span></a>
+        <a href="source/sushi/Assets/_Project/Scripts/Managers/ScoreManager.cs" data-line="103"><b><svg><use href="#code"/></svg>ScoreManager.cs</b><span>提供時刻までの減点を先に反映し、ハイスコアの誤記録を防ぐ</span></a>
+        <a href="source/sushi/Assets/_Project/Scripts/Managers/GameTimer.cs" data-line="67"><b><svg><use href="#code"/></svg>GameTimer.cs</b><span>ゲームと注文の残り時間を同じ時計で管理する</span></a>
+        <a href="source/sushi/Assets/_Project/Scripts/Managers/PlayResult.cs" data-line="44"><b><svg><use href="#code"/></svg>PlayResult.cs</b><span>得点とハイライトを結果画面に引き継ぐ</span></a>
+        <a href="source/sushi/Assets/_Project/Scripts/Managers/ResultManager.cs" data-line="252"><b><svg><use href="#code"/></svg>ResultManager.cs</b><span>選んだ場面を発生順に再生する</span></a>
+        <a href="source/sushi/Assets/_Project/Scripts/Gameplay/SushiKind.cs" data-line="4"><b><svg><use href="#code"/></svg>SushiKind.cs</b><span>注文できる寿司の種類を定義する</span></a>
+        <a href="source/sushi/Assets/_Project/Scripts/Gameplay/SushiOrderData.cs" data-line="7"><b><svg><use href="#code"/></svg>SushiOrderData.cs</b><span>寿司の種類、アイコン、注文時の音声をまとめる</span></a>
         </div>
       </section>
     </article>

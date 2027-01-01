@@ -26,12 +26,14 @@ public class GameTimer : MonoBehaviour
     public bool IsPlaying { get; private set; }
     public float RemainingTime { get; private set; }
 
-    /// <summary>結果演出への待機に入る前に、プレイ終了を通知する。</summary>
+    /// <summary>プレイの終了を通知する。この時点では、今回の結果はまだ PlayResult.Latest に反映されていない。</summary>
     public event Action PlayEnded;
 
     // 全員が同じ時計を使う。終了フレームでも、終了時刻より先へは進めない。
+    // 値は Time.timeAsDouble と同じ基準の時刻で、プレイ開始からの経過秒ではない。
     internal double EndTime { get; private set; } = double.PositiveInfinity;
     internal double CurrentTime => Math.Min(Time.timeAsDouble, EndTime);
+    // 終了時刻に達したフレームでは IsPlaying がまだ true のため、受付の判定にはこちらを使う。一時停止中かどうかは含まない。
     internal bool CanPlay => IsPlaying && CurrentTime < EndTime;
     internal event Action<double> TimeAdvanced;
 
@@ -81,7 +83,7 @@ public class GameTimer : MonoBehaviour
         IsPlaying = false;
         PlayEnded?.Invoke();
 
-        PlayResult.Publish(scoreManager.FinishPlay(), replayRecorder.StopAndTakeFrames());
+        PlayResult.Publish(scoreManager.FinishPlay(), replayRecorder.StopAndTakeClips(), replayRecorder.RecordInterval);
         GameFx.PlaySound(timeUpSound, transform.position);
 
         yield return new WaitForSeconds(resultTransitionDelay);

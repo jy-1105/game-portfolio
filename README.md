@@ -10,7 +10,7 @@
 | 作品 | プレイ動画 | 作品説明書 | 公開コード | Windows版 |
 | --- | --- | --- | --- | --- |
 | [こぼさない一歩](https://jy-1105.github.io/game-portfolio/#cup-tech)　個人制作・卒業研究 | [1分43秒](https://jy-1105.github.io/game-portfolio/media/cup.mp4?v=20261215d) | [PDF・7ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=9d61eb36) | [主要コード](source/cup/)・[C# 12件のZIP](https://jy-1105.github.io/game-portfolio/docs/Kobosanai-Ippo-SelectedSource.zip) | [x64 ZIP・約256 MB](https://github.com/jy-1105/game-portfolio/releases/download/cup-windows-2026-12-27/Kobosanai-Ippo-Windows-x64.zip) |
-| [VR寿司弾丸](https://jy-1105.github.io/game-portfolio/#sushi-tech)　3名でのチーム制作 | [57秒](https://jy-1105.github.io/game-portfolio/media/sushi.mp4) | [PDF v3.2・7ページ](https://jy-1105.github.io/game-portfolio/docs/sushi.pdf?v=decf5b8a) | [主要コード](source/sushi/)・[C# 9件のZIP](https://jy-1105.github.io/game-portfolio/docs/VR-Sushi-Dangan-SelectedSource.zip) | [x64 ZIP・約145 MB](https://github.com/jy-1105/game-portfolio/releases/download/sushi-windows-2026-12-30/VR-Sushi-Dangan-Windows-x64.zip) |
+| [VR寿司弾丸](https://jy-1105.github.io/game-portfolio/#sushi-tech)　3名でのチーム制作 | [57秒](https://jy-1105.github.io/game-portfolio/media/sushi.mp4) | [PDF v3.2・7ページ](https://jy-1105.github.io/game-portfolio/docs/sushi.pdf?v=decf5b8a) | [主要コード](source/sushi/)・[C# 18件のZIP](https://jy-1105.github.io/game-portfolio/docs/VR-Sushi-Dangan-SelectedSource.zip?v=5570cce0) | [x64 ZIP・約146 MB](https://github.com/jy-1105/game-portfolio/releases/download/sushi-windows-2027-01-02/VR-Sushi-Dangan-Windows-x64.zip) |
 
 ### Windows版の起動方法
 
@@ -32,15 +32,13 @@ ZIPファイルをすべて展開し、フォルダー内の実行ファイル�
 
 ### VR寿司弾丸
 
-寿司を握り、注文したお客さんに投げて届けるVR接客アクションです。注文アイコンを頭上に表示する仕組みを提案・実装し、客の着席や注文の正誤判定を担当しました。ゲーム全体（90秒）と注文ごとのタイマーも私が実装しました。完成後、個人でリプレイの録画処理とハイスコア判定を改修しました。
+客の頭上に注文を表示するUIを提案・実装し、客の着席、提供判定、ゲーム全体と注文ごとのタイマーを担当しました。完成後、ほかのメンバーが実装した録画機能に、成功場面を最大3つ選んで発生順に再生する仕組みを加えました。
 
-- [チーム制作時の担当と個人改修の範囲](source/sushi/README.md)
-- [頭上の注文パネルの追従](source/sushi/Assets/Scripts/Customer/HeadUIFollower.cs#L41)　／　[注文アイコンと残り時間の表示](source/sushi/Assets/Scripts/Customer/CustomerOrderView.cs#L31)
-- [誤配のあとも注文を受け付ける処理](source/sushi/Assets/Scripts/Customer/CustomerOrderWithTimer.cs#L128)
-- [GPU上での画像縮小と保存枠の再利用](source/sushi/Assets/Scripts/Managers/ReplayRecorder.cs#L44-L60)
-- [配膳時刻までの減点を加点前に反映する処理](source/sushi/Assets/Scripts/Managers/ScoreManager.cs#L89-L98)
-
-リプレイ画像1枚の記録にかかるメインスレッドの呼び出し時間は **6.15 ms → 0.04 ms**、保存画像50枚のメモリ使用量は **791.0 MB → 24.7 MB** でした。非VRのWindows開発ビルドで各方式90秒×3回を測定し、各回の平均呼び出し時間の中央値を比較しました。[測定条件・結果](source/sushi/README.md#measurement)
+- [起動方法・担当範囲・動作確認](source/sushi/README.md)　／　[選抜ソース18件の読みどころ](source/sushi/SelectedSource.md)
+- [成功前3秒分を保持するリングバッファ](source/sushi/Assets/_Project/Scripts/Managers/ReplayRingBuffer.cs#L41)　／　[優先度と時間の重なりによる場面の選定](source/sushi/Assets/_Project/Scripts/Managers/HighlightSelector.cs#L128)
+- [画像の追加に失敗したときの参照数の復元](source/sushi/Assets/_Project/Scripts/Managers/HighlightClip.cs#L56)　／　[参照数が0になった画像の再利用](source/sushi/Assets/_Project/Scripts/Managers/ReplayFramePool.cs#L29)
+- [頭上の注文パネルの追従](source/sushi/Assets/_Project/Scripts/Customer/HeadUIFollower.cs#L37)　／　[寿司1貫につき一度だけの提供判定](source/sushi/Assets/_Project/Scripts/Gameplay/SushiThrowable.cs#L177)
+- [非VR環境での測定結果・自動検証](source/sushi/Performance/Replay_Results_JP.md)
 
 ## 収録範囲
 

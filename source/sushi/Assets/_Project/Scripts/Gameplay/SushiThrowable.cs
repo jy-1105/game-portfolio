@@ -39,6 +39,7 @@ public class SushiThrowable : MonoBehaviour
     private bool isDelivered;
     private bool hasSplatted;
     private float destroyAt = float.PositiveInfinity;
+    private Vector3 throwOrigin;
 
     public SushiKind Kind => sushiType.GetSushiType();
     public bool HasBeenThrown => hasBeenThrown;
@@ -108,6 +109,7 @@ public class SushiThrowable : MonoBehaviour
     {
         if (hasBeenThrown || isDelivered) return;
         hasBeenThrown = true;
+        throwOrigin = transform.position;
         destroyAt = Time.time + autoDestroyTime;
         GameFx.PlaySound(throwSound, transform.position);
     }
@@ -177,13 +179,21 @@ public class SushiThrowable : MonoBehaviour
         if (!hasBeenThrown || isDelivered) return;
 
         DeliveryResult result = customer.ReceiveSushi(Kind);
+        // 受け取りを拒否された寿司は、別の客に届く可能性があるため残す。
         if (result == DeliveryResult.Rejected) return;
 
+        // 誤配膳では客の注文が続くが、当てた寿司は正解と同じく消費する。
         isDelivered = true;
 
         bool isCorrect = result == DeliveryResult.Correct;
         GameFx.SpawnEffect(isCorrect ? hitEffect : wrongHitEffect, hitPoint, HitEffectLifetime);
         GameFx.PlaySound(isCorrect ? hitSound : wrongHitSound, hitPoint);
         Destroy(gameObject, DestroyDelayAfterDelivery);
+
+        HighlightDetector highlight = HighlightDetector.Instance;
+        if (highlight == null) return;
+        // 接触点は寿司や客の大きさの分だけずれるため、寿司自身が飛んだ距離で測る。
+        if (isCorrect) highlight.RegisterDelivery(Vector3.Distance(throwOrigin, transform.position));
+        else highlight.RegisterMiss();
     }
 }

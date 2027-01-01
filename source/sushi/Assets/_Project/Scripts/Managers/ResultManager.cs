@@ -9,7 +9,7 @@ using TMPro;
 
 /// <summary>
 /// 配膳成績をスロットのように一項目ずつ止め、最後にスコアとランクを表示する。
-/// 数値はプレイ終了時に確定した PlayResult から取得する。
+/// 数値はプレイ終了時に確定した PlayResult から取得する。ハイライトは成績の表示と並行して繰り返し再生する。
 /// </summary>
 [RequireComponent(typeof(AudioSource))]
 public class ResultManager : MonoBehaviour, IPageNavigator
@@ -34,9 +34,10 @@ public class ResultManager : MonoBehaviour, IPageNavigator
 
     [Header("リプレイ")]
     [SerializeField] private RawImage replayImage;
-    [Tooltip("1枚あたりの表示秒数")]
-    [FormerlySerializedAs("frameRate")]
-    [SerializeField] private float replayFrameDuration = 0.1f;
+    [Tooltip("再生中のハイライトの番号と種類を表示する")]
+    [SerializeField] private TMP_Text replayLabel;
+    [Tooltip("見出しの背景。見出しがないときは隠す")]
+    [SerializeField] private GameObject replayLabelPanel;
 
     [Header("ページ")]
     [Tooltip("0: リザルト　1: タイトルに戻るか確認")]
@@ -49,7 +50,7 @@ public class ResultManager : MonoBehaviour, IPageNavigator
     [SerializeField] private float spinDuration = 2f;
     [Tooltip("統計を1つずつ止めていく間隔")]
     [SerializeField] private float statInterval = 0.4f;
-    [Tooltip("最後の統計からスコア確定までのため")]
+    [Tooltip("最後の集計項目が止まってから、スコアの数字が止まるまでの秒数")]
     [SerializeField] private float scoreRevealDelay = 1f;
     [SerializeField] private float completeDelay = 0.5f;
 
@@ -250,27 +251,77 @@ public class ResultManager : MonoBehaviour, IPageNavigator
 
     private IEnumerator PlayReplay()
     {
-        IReadOnlyList<RenderTexture> frames = result.ReplayFrames;
-        if (frames.Count == 0 || replayImage == null) yield break;
+        IReadOnlyList<HighlightClip> clips = result.ReplayClips;
+        if (replayImage == null) yield break;
 
-        RectTransform panel = replayImage.rectTransform;
-        Vector3 originalScale = panel.localScale;
-        var wait = new WaitForSeconds(replayFrameDuration);
-        for (int i = 0; ; i = (i + 1) % frames.Count)
+        Vector3 originalScale = replayImage.rectTransform.localScale;
+        float nextFrameTime = Time.time;
+        // 画像が解放されると1周しても待機が入らないため、表示できた周だけ繰り返す。
+        bool hasShownFrame;
+        do
         {
-            RenderTexture frame = frames[i];
-            // 録画中に画面比率が変わっても、元の表示枠に各画像を縦横比を保って収める。
-            Rect bounds = panel.rect;
-            if (bounds.width > 0f && bounds.height > 0f)
+            hasShownFrame = false;
+            for (int clipIndex = 0; clipIndex < clips.Count; clipIndex++)
             {
-                float ratio = (float)frame.width / frame.height * bounds.height / bounds.width;
-                panel.localScale = new Vector3(
-                    originalScale.x * Mathf.Min(1f, ratio),
-                    originalScale.y * Mathf.Min(1f, 1f / ratio),
-                    originalScale.z);
+                HighlightClip clip = clips[clipIndex];
+                if (clip.Frames.Count == 0) continue;
+
+                // 代替リプレイは成功場面ではないので、見出しを付けない。
+                ShowReplayLabel(clip.Event.Kind == HighlightKind.None
+                    ? string.Empty
+                    : $"HIGHLIGHT {clipIndex + 1} / {clips.Count}\n{GetHighlightName(clip.Event.Kind)}");
+
+                for (int i = 0; i < clip.Frames.Count; i++)
+                {
+                    ShowReplayFrame(clip.Frames[i].Texture, originalScale);
+                    hasShownFrame = true;
+                    // 録画と同じ間隔の予定時刻で切り替え、描画の端数で再生が遅れていくのを防ぐ。
+                    // 読み込みなどで大きく遅れた場合も、溜まった画像を飛ばさず1枚ずつ見せる。
+                    nextFrameTime = Mathf.Max(nextFrameTime + result.ReplayFrameInterval, Time.time);
+                    do yield return null;
+                    while (Time.time < nextFrameTime);
+                }
             }
-            replayImage.texture = frame;
-            yield return wait;
+        }
+        while (hasShownFrame);
+
+        // 画像のない RawImage は白い板として見えるため、枠ごと隠す。
+        replayImage.texture = null;
+        replayImage.enabled = false;
+        ShowReplayLabel(string.Empty);
+    }
+
+    private void ShowReplayFrame(RenderTexture frame, Vector3 originalScale)
+    {
+        // 録画中に画面比率が変わっても、元の表示枠に各画像を縦横比を保って収める。
+        RectTransform panel = replayImage.rectTransform;
+        Rect bounds = panel.rect;
+        if (bounds.width > 0f && bounds.height > 0f)
+        {
+            float ratio = (float)frame.width / frame.height * bounds.height / bounds.width;
+            panel.localScale = new Vector3(
+                originalScale.x * Mathf.Min(1f, ratio),
+                originalScale.y * Mathf.Min(1f, 1f / ratio),
+                originalScale.z);
+        }
+        replayImage.texture = frame;
+    }
+
+    private void ShowReplayLabel(string label)
+    {
+        if (replayLabel != null) replayLabel.text = label;
+        if (replayLabelPanel != null) replayLabelPanel.SetActive(label.Length > 0);
+    }
+
+    private static string GetHighlightName(HighlightKind kind)
+    {
+        switch (kind)
+        {
+            case HighlightKind.LastSecond: return "終了間際の配膳成功";
+            case HighlightKind.LongThrow: return "ロングスロー成功";
+            case HighlightKind.Streak: return "連続配膳成功";
+            case HighlightKind.WasabiDefeat: return "わさびで撃退";
+            default: return "配膳成功";
         }
     }
 

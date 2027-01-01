@@ -64,7 +64,6 @@ public class CustomerOrderWithTimer : MonoBehaviour
     private double orderDeadline;
     private double nextOrderTime;
 
-    // 期限ちょうどに届いた寿司は受け付けない。期限切れの処理は AdvanceOrder で行う。
     public bool IsOrdering => state == State.Ordering && timer != null && timer.CanPlay
         && timer.CurrentTime < orderDeadline;
 
@@ -115,7 +114,6 @@ public class CustomerOrderWithTimer : MonoBehaviour
         }
     }
 
-    // 当たり判定を Trigger にした客でも受け取れるようにする。二重判定は TryDeliverTo が防ぐ。
     private void OnTriggerEnter(Collider other)
     {
         var sushi = other.GetComponentInParent<SushiThrowable>();
@@ -124,6 +122,7 @@ public class CustomerOrderWithTimer : MonoBehaviour
 
     /// <summary>
     /// 注文の受付状況とネタの種類から、受け取り拒否・正解・誤配膳を呼び出し元に返す。
+    /// 正解と誤配膳では、得点と客のリアクションもここで済ませる。
     /// </summary>
     public DeliveryResult ReceiveSushi(SushiKind kind)
     {
@@ -131,9 +130,11 @@ public class CustomerOrderWithTimer : MonoBehaviour
 
         if (kind == currentOrder.kind)
         {
-            float elapsed = Mathf.Clamp((float)(timer.CurrentTime - (orderDeadline - timeLimit)), 0f, timeLimit);
+            double deliveredAt = timer.CurrentTime;
+            double orderStartedAt = orderDeadline - timeLimit;
+            float serviceSeconds = Mathf.Clamp((float)(deliveredAt - orderStartedAt), 0f, timeLimit);
             FinishOrder();
-            ScoreManager.Instance.RegisterCorrect(correctScore, elapsed);
+            ScoreManager.Instance.RegisterCorrectAt(correctScore, serviceSeconds, deliveredAt);
             PlayReaction(correctEffect, correctSounds, correctTriggerHash);
             return DeliveryResult.Correct;
         }
@@ -167,6 +168,7 @@ public class CustomerOrderWithTimer : MonoBehaviour
         FinishOrder();
         ScoreManager.Instance.RegisterTimeout(timeoutPenalty);
         PlayReaction(wrongEffect, timeoutSounds, wrongTriggerHash);
+        if (HighlightDetector.Instance != null) HighlightDetector.Instance.RegisterMiss();
     }
 
     private void FinishOrder()

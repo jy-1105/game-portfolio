@@ -26,12 +26,13 @@ public class CustomerSitting : MonoBehaviour
     private Animator animator;
     private SeatPoint seat;
     private bool isWalking;
+    private CustomerWalkProgress progress;
 
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
         animator = GetComponentInChildren<Animator>();
-        animator.applyRootMotion = false;
+        if (animator != null) animator.applyRootMotion = false;
     }
 
     /// <summary>
@@ -39,7 +40,11 @@ public class CustomerSitting : MonoBehaviour
     /// </summary>
     public bool GoToSeat(SeatPoint target)
     {
-        if (!NavMesh.SamplePosition(target.transform.position, out NavMeshHit hit, seatNavMeshSearchRadius, agent.areaMask)
+        if (target == null || target.IsOccupied || seat != null
+            || agent == null || !agent.isActiveAndEnabled || !agent.isOnNavMesh) return false;
+
+        var filter = new NavMeshQueryFilter { agentTypeID = agent.agentTypeID, areaMask = agent.areaMask };
+        if (!NavMesh.SamplePosition(target.transform.position, out NavMeshHit hit, seatNavMeshSearchRadius, filter)
             || !agent.SetDestination(hit.position))
         {
             return false;
@@ -48,13 +53,21 @@ public class CustomerSitting : MonoBehaviour
         seat = target;
         seat.Reserve();
         isWalking = true;
-        animator.SetBool(IsWalkingHash, true);
+        progress.Begin();
+        if (animator != null) animator.SetBool(IsWalkingHash, true);
         return true;
     }
 
     private void Update()
     {
-        if (!isWalking || agent.pathPending) return;
+        if (!isWalking) return;
+        if (seat == null || agent == null || !agent.isActiveAndEnabled || !agent.isOnNavMesh || progress.HasStalled(agent))
+        {
+            // 混雑による足止めやエージェントの無効化は、席そのものの問題とは限らない。
+            Leave();
+            return;
+        }
+        if (agent.pathPending) return;
 
         if (agent.pathStatus == NavMeshPathStatus.PathInvalid)
         {
@@ -76,8 +89,11 @@ public class CustomerSitting : MonoBehaviour
         agent.enabled = false;
         transform.SetPositionAndRotation(seat.transform.position, seat.transform.rotation);
 
-        animator.SetBool(IsWalkingHash, false);
-        animator.SetTrigger(SitHash);
+        if (animator != null)
+        {
+            animator.SetBool(IsWalkingHash, false);
+            animator.SetTrigger(SitHash);
+        }
 
         Seated?.Invoke();
     }
@@ -91,11 +107,41 @@ public class CustomerSitting : MonoBehaviour
 
     public void Leave()
     {
+        isWalking = false;
         Destroy(gameObject);
     }
 
     private void OnDestroy()
     {
         if (seat != null) seat.Release();
+    }
+}
+
+/// <summary>
+/// 経路計算中や障害物の前で進めない状態が続いたとき、客を残したままにしない。
+/// 到着後は判定せず、通常の客とクレーマーの移動中だけ使う。
+/// </summary>
+internal struct CustomerWalkProgress
+{
+    private const float StallTimeout = 5f;
+    private const float ProgressDistance = 0.05f;
+    private float lastDistance;
+    private float lastProgressTime;
+
+    public void Begin()
+    {
+        lastDistance = float.PositiveInfinity;
+        lastProgressTime = Time.time;
+    }
+
+    public bool HasStalled(NavMeshAgent agent)
+    {
+        float distance = agent.pathPending ? float.PositiveInfinity : agent.remainingDistance;
+        if (distance < lastDistance - ProgressDistance)
+        {
+            lastDistance = distance;
+            lastProgressTime = Time.time;
+        }
+        return Time.time - lastProgressTime >= StallTimeout;
     }
 }

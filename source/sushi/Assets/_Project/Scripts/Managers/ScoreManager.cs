@@ -16,7 +16,8 @@ public class ScoreManager : MonoBehaviour
     [Tooltip("溜まった減点をこの単位でまとめて反映する（演出もこの単位で1回）")]
     [Min(1)] [SerializeField] private int penaltyStep = 10;
 
-    /// <summary>得点の変化量と、この加点でハイスコアを超えたかどうかを通知する。</summary>
+    /// <summary>得点の変化量と、今回の加点でハイスコアを更新したかどうかを通知する。</summary>
+    /// <remarks>誤配膳やクレーマーによる減点でも通知する。配膳の成功回数はこの通知から数えない。</remarks>
     public event Action<int, bool> ScoreChanged;
 
     public int Score => stats.score;
@@ -46,7 +47,10 @@ public class ScoreManager : MonoBehaviour
         if (Instance == this) Instance = null;
     }
 
-    /// <summary>クレーマーの人数が変わる直前、正解の加点前、各フレームの終了判定前に呼ぶ。</summary>
+    /// <summary>
+    /// 前回からの減点を確定する。クレーマーの人数が変わる直前、正解の加点前、各フレームの終了判定前に呼ぶ。
+    /// 人数を変えた後に呼ぶと、それまでの時間にも新しい人数で減点してしまう。
+    /// </summary>
     internal void SettleUntil(double now)
     {
         if (isFinished || now <= settledUntil) return;
@@ -58,7 +62,7 @@ public class ScoreManager : MonoBehaviour
         stats.totalAngryTime += (float)elapsed;
         pendingPenalty += penaltyPerCustomerPerSecond * angryCustomerCount * elapsed;
         int step = Math.Max(1, penaltyStep);
-        // 1e-9 は、double の誤差でちょうど区切りに達した減点を取りこぼさないための余裕。
+        // 小数の誤差で、ちょうど一単位に達した減点が次回に回るのを防ぐ。
         int steps = (int)Math.Floor((pendingPenalty + 1e-9) / step);
         if (steps <= 0) return;
 
@@ -88,10 +92,22 @@ public class ScoreManager : MonoBehaviour
 
     public void RegisterCorrect(int points, float serviceTime)
     {
+        GameTimer timer = GameTimer.Instance;
+        // タイマーがなければ減点の時計も進まないため、確定済みの時刻のまま加点する。
+        RegisterCorrectAt(points, serviceTime, timer != null ? timer.CurrentTime : settledUntil);
+    }
+
+    /// <summary>配膳が確定した時刻を指定して加点する。</summary>
+    /// <param name="serviceTime">注文の受付から配膳までの秒数</param>
+    /// <param name="deliveredAt">配膳が確定したゲーム内時刻（秒）。GameTimer.CurrentTime と同じ基準</param>
+    internal void RegisterCorrectAt(int points, float serviceTime, double deliveredAt)
+    {
         if (isFinished) return;
 
-        // 同じフレームの物理判定はUpdateより先に届くため、配膳時刻までの減点を先に反映する。
-        if (GameTimer.Instance != null) SettleUntil(GameTimer.Instance.CurrentTime);
+        // 加点を先に処理すると、同じ時刻に確定した減点を反映する前の得点がハイスコアに残ってしまう。
+        // そのため、配膳が確定した時刻までの減点を先に反映する。
+        SettleUntil(deliveredAt);
+
         stats.servedCount++;
         stats.totalServiceTime += serviceTime;
         AddScore(points);
