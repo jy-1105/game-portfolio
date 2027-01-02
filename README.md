@@ -10,7 +10,7 @@
 | 作品 | プレイ動画 | 作品説明書 | 公開コード | Windows版 |
 | --- | --- | --- | --- | --- |
 | [こぼさない一歩](https://jy-1105.github.io/game-portfolio/#cup-tech)　個人制作・卒業研究 | [1分43秒](https://jy-1105.github.io/game-portfolio/media/cup.mp4?v=20261215d) | [PDF・7ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=c82092df) | [主要コードとファームウェア](source/cup/)・[C# 12件のZIP](https://jy-1105.github.io/game-portfolio/docs/Kobosanai-Ippo-SelectedSource.zip?v=b677c11f) | [x64 ZIP・約256 MB](https://github.com/jy-1105/game-portfolio/releases/download/cup-windows-2026-12-27/Kobosanai-Ippo-Windows-x64.zip) |
-| [VR寿司弾丸](https://jy-1105.github.io/game-portfolio/#sushi-tech)　3名でのチーム制作 | [57秒](https://jy-1105.github.io/game-portfolio/media/sushi.mp4) | [PDF v3.2・7ページ](https://jy-1105.github.io/game-portfolio/docs/sushi.pdf?v=42b585a9) | [主要コード](source/sushi/)・[C# 18件のZIP](https://jy-1105.github.io/game-portfolio/docs/VR-Sushi-Dangan-SelectedSource.zip?v=9666c85f) | [x64 ZIP・約146 MB](https://github.com/jy-1105/game-portfolio/releases/download/sushi-windows-2027-01-02/VR-Sushi-Dangan-Windows-x64.zip) |
+| [VR寿司弾丸](https://jy-1105.github.io/game-portfolio/#sushi-tech)　3名でのチーム制作 | [57秒](https://jy-1105.github.io/game-portfolio/media/sushi.mp4) | [PDF v3.2・7ページ](https://jy-1105.github.io/game-portfolio/docs/sushi.pdf?v=0019df6c) | [主要コード](source/sushi/)・[C# 18件のZIP](https://jy-1105.github.io/game-portfolio/docs/VR-Sushi-Dangan-SelectedSource.zip?v=39ba5c18) | [x64 ZIP・約146 MB](https://github.com/jy-1105/game-portfolio/releases/download/sushi-windows-2027-01-02/VR-Sushi-Dangan-Windows-x64.zip) |
 
 ### Windows版の起動方法
 
@@ -32,7 +32,7 @@ ZIPファイルをすべて展開し、フォルダー内の実行ファイル�
 
 ### VR寿司弾丸
 
-客の頭上に注文を表示するUIを提案・実装し、客の着席、提供判定、ゲーム全体と注文ごとのタイマーを担当しました。
+客の頭上に注文を表示するUIを提案・実装し、客の着席、注文と寿司の照合、ゲーム全体と注文ごとのタイマーを担当しました。
 
 完成後の個人改修（2026年9月〜2027年1月）では、他のメンバーが実装した録画機能を見直しました。序盤の成功も投げる動作から見返せるよう、[記録範囲と選定条件を設計](source/sushi/README.md#replay-design)し、実装には生成AIを活用しました。
 

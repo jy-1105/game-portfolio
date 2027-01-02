@@ -18,12 +18,12 @@ sushi:{title:"VR寿司弾丸",label:"チーム制作　3名",date:"2025年12月�
 intro:"握った寿司を投げて届ける90秒間のVRゲームです。",
 roles:[["担当","注文UI・着席処理・提供判定・タイマー"],["完成後の個人改修","2026年9月〜2027年1月"]],
 result:'<span>序盤も見返せるリプレイ</span><span>最後の25秒 → <b>成功場面を最大3つ自動選出</b></span>',
-credits:[["制作時の担当","客の頭上に注文を表示するUIの提案・実装、着席処理、提供判定、ゲーム全体と注文ごとのタイマー。寿司を握って投げる操作は他のメンバーが実装しました。"],["完成後の個人改修","2026年9月〜2027年1月（再検証を含む）。他のメンバーが実装した録画機能に、成功場面を選んで再生する仕組みを加えました。記録範囲と選定条件は自分で決め、実装には生成AIを活用しました。"],["開発環境","Unity 2022.3（C#）、SteamVR Plugin（OpenVR）"]],
+credits:[["制作時の担当","客の頭上に注文を表示するUIの提案・実装、着席処理、注文と寿司の照合、ゲーム全体と注文ごとのタイマー。寿司を握って投げる操作は他のメンバーが実装しました。"],["完成後の個人改修","2026年9月〜2027年1月（再検証を含む）。他のメンバーが実装した録画機能に、成功場面を選んで再生する仕組みを加えました。記録範囲と選定条件は自分で決め、実装には生成AIを活用しました。"],["開発環境","Unity 2022.3（C#）、SteamVR Plugin（OpenVR）"]],
 chapters:[[0,"遊び方"],[15,"注文の表示"],[21,"寿司を届ける"],[27,"クレーマー対応"],[43,"リザルト"]],
 scenes:[
 {tag:"注文の表示",title:"客を見ながら<br>注文を確認できる",pictures:["sushi-throw"],alt:"客の頭上にマグロの注文と残り時間が表示されている場面",text:"誰に何を届けるかがひと目で分かるよう、客の頭上に注文の品を表示する方法を提案し、実装しました。",note:"着席すると注文が始まり、頭上のゲージが残り時間に応じて緑、黄、赤と変わります。",sample:"HeadUIFollower.cs",sec:15,page:4},
 {tag:"リプレイ",timeline:true,title:"序盤の好プレイも<br>リプレイに残す",pictures:["s-012","s-013","s-014"],steps:["提供前","提供成功","提供後"],start:0,alt:"模擬入力を使って記録した成功前後の画像",text:"従来は最後の25秒だけを再生していました。投げる動作から見返せるよう、直近3秒をリングバッファに保持し、成功後の2秒を加えて最大3場面を再生します。",note:"同じ映像を繰り返さないよう、成功時刻の差が5秒未満なら優先度の高い方を、同じ優先度なら後の場面を残します。",sample:"HighlightSelector.cs",line:128,page:6},
-{tag:"提供判定",title:"間違えても、<br>時間内なら届け直せる",pictures:["s-009","s-010","s-011"],steps:["卵を投げる","誤配で減点","注文を維持"],alt:"サーモンの注文に対して卵を渡したときの判定",text:"注文どおりなら100点加算し、間違えると10点減点します。誤配しても注文は残り、最初の注文から15秒以内なら届け直せます。",note:"同じ寿司が再び当たっても、得点が変わるのは1貫につき一度だけです。",sample:"SushiThrowable.cs",page:5,sec:21},
+{tag:"提供判定",title:"間違えても、<br>時間内なら届け直せる",pictures:["s-009","s-010","s-011"],steps:["卵を投げる","誤配で減点","注文を維持"],alt:"サーモンの注文に対して卵を渡したときの判定",text:"注文の制限時間は15秒。正しい寿司なら＋100点、誤配なら−10点です。誤配しても注文と期限は変わりません。",note:"同じ寿司が再び当たっても、得点が変わるのは1貫につき一度だけです。",sample:"SushiThrowable.cs",page:5,sec:21},
 {tag:"得点の確定",title:"減点を先に反映し、<br>誤った記録を防ぐ",pictures:["s-005"],alt:"プレイ結果とハイスコアの表示例",text:"同じフレームで減点より先に加点すると、減点前の得点が最高記録として残ることがありました。提供時刻までに確定した減点を反映してから、正解分を加算します。",note:"得点と選んだリプレイは、PlayResultにまとめて結果画面に渡します。",sample:"ScoreManager.cs",page:3,sec:43}
 ]}};
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
@@ -74,7 +74,7 @@ function records(k){
  <details class="report"><summary>画像の追加に失敗した場合の処理（例外を意図的に発生）</summary>
  <div class="measure"><div><p>新しい候補は、成功直後の1枚を保存できてから元の場面と入れ替えます。</p>
  <p>テストでは画像を追加する処理で意図的に例外を発生させ、元の場面が残るか、画像の参照数が正しく戻るかを確認しました。</p>
- <div class="line-links">${seeCode("HighlightSelector.cs")}${seeCode("HighlightClip.cs")}</div></div>
+ <div class="line-links">${seeCode("HighlightSelector.cs",61)}${seeCode("HighlightClip.cs")}</div></div>
  <div><table><caption>記録失敗時の自動検証（非VR）</caption><thead><tr><th>観測項目</th><th>対策前</th><th>対策後</th></tr></thead><tbody><tr><td>1枚目の失敗後に<br>保持できた場面</td><td>2 / 3</td><td>3 / 3</td></tr><tr><td>20回連続失敗後の<br>未使用画像</td><td>20枚</td><td>0枚</td></tr></tbody></table><p class="fine">元の場面はゲーム終了時、未使用画像は結果画面への移行時に確認しました。</p></div></div></details>`;
 }
 function sources(k){
@@ -207,7 +207,7 @@ function profile(){pop("プロフィール","dtext",`<h3>沈 周用　<span clas
  <div><dt>開発ツール</dt><dd>Git、GitHub、Visual Studio、VS Code</dd></div>
  <div><dt>授業・個人学習</dt><dd>C、C++、Python</dd></div></dl>
  <div class="line-links">${out(repo,"GitHubで作品を見る")}</div>`)}
-function info(){pop("制作環境・クレジット","dtext",`<h3>こぼさない一歩</h3>${people('cup')}<p class="fine">生成AIの利用　改善案の検討、コードの作成・修正・検証の補助、資料作成</p><h3>VR寿司弾丸</h3>${people('sushi')}<p class="fine">寿司の3Dモデルには「${out("https://assetstore.unity.com/packages/3d/props/food/gastro-sushi-food-pack-free-by-yaro-team-266512","GASTRO: Sushi Food Pack FREE")}」を使用し、客などの人物には${out("https://www.mixamo.com/","Mixamo")}のモデルを使用しました。その他の3Dモデルはチームで制作し、効果音・音声はVeoで生成しました。</p><h3>ハイライトの設計と生成AIの利用</h3><p class="fine">序盤の成功も投げる動作から見返せるように、記録範囲を成功前3秒・成功後2秒に決めました。場面が重なるときは、終了間際の提供などを優先します。</p><p class="fine">ChatGPTで要件を整理し、Claude CodeとUnity MCPを使ってコードとテストを生成しました。自動検証と処理時間の計測は非VR環境で行いました。資料作成にも生成AIを利用しました。</p>`)}
+function info(){pop("制作環境・クレジット","dtext",`<h3>こぼさない一歩</h3>${people('cup')}<p class="fine">生成AIの利用　改善案の検討、コードの作成・修正・検証の補助、資料作成</p><h3>VR寿司弾丸</h3>${people('sushi')}<p class="fine">寿司の3Dモデルには「${out("https://assetstore.unity.com/packages/3d/props/food/gastro-sushi-food-pack-free-by-yaro-team-266512","GASTRO: Sushi Food Pack FREE")}」を使用し、客などの人物には${out("https://www.mixamo.com/","Mixamo")}のモデルを使用しました。その他の3Dモデルはチームで制作し、効果音・音声はVeoで生成しました。</p><h3>ハイライトの設計と生成AIの利用</h3><p class="fine">序盤の成功も投げる動作から見返せるように、記録範囲を成功前3秒・成功後2秒に決めました。場面が重なるときは、終了間際の提供などを優先します。</p><p class="fine">ChatGPTで要件を整理し、Claude CodeとUnity MCPを使ってコードとテストを生成しました。完成後の注文・得点処理の改修や資料作成にも生成AIを使いました。自動検証と計測は非VR環境で行いました。</p>`)}
 function route(){
  // 応募書類などで共有した旧ページのリンクにも対応する。
  const hash=location.hash.slice(1);
