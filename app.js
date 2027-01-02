@@ -10,18 +10,18 @@ chapters:[[0,"振動の強さ"],[24,"持ち方の調整"],[31,"水を運ぶ"],[8
 scenes:[
 {tag:"入力補正",title:"持ち方が変わっても、<br>「前」をそろえる",pictures:["grip-1","grip-2","grip-3"],steps:["まっすぐ持つ","前に傾ける","元に戻す"],start:1,grip:true,alt:"ゲーム内の「持ち方の調整」画面",text:"持ち方による方向のずれを防ぐため、最初に画面側へ傾けた方向を「前」として記録します。",note:"内積で前傾時の加速度から鉛直成分を除き、外積で前後・左右の軸を求めます。",sample:"CupGripCalibration.cs",page:4,sec:24},
 {tag:"振動制御",title:"手の震えと水の流れを<br>振動で伝える",pictures:["c-005"],alt:"振動部とセンサーを取り付けたカップ型デバイスの外観と内部",text:"手の震えは低い周波数、水がこぼれる感触は高い周波数で表現しました。二つの振動をマイコンで合成して、手元に伝えます。",note:"強さが上限を超えたときは、二つの振動の比率を保ったまま弱めます。",sample:"CupDeviceController.ino",page:5,sec:0},
-{tag:"キー操作",title:"反対のキーで<br>傾く勢いを抑える",pictures:["c-006","c-007","c-008"],steps:["左キーで戻す","右キーで止める","水平に保つ"],alt:"方向キーを切り替えながらカップを支える様子",text:"キーを離した後も慣性でカップが傾きます。水平に近づいたら反対のキーを押し、行き過ぎないように調整します。",note:"水平から11°以内で操作した時間が、合計1秒に達すると成功です。",sample:"SteerBalance.cs",page:6},
+{tag:"キー操作",title:"反対のキーで<br>傾く勢いを抑える",pictures:["c-006","c-007","c-008"],steps:["左キーで戻す","右キーで止める","水平に保つ"],alt:"方向キーを切り替えながらカップを支える様子",text:"キーを離した後も慣性でカップが傾きます。水平に近づいたら反対のキーを押し、行き過ぎないように調整します。",note:"方向キーを切り替えながら、水平から11°以内で操作した時間を1秒分ためると成功です。",sample:"SteerBalance.cs",page:6},
 {tag:"壁際の表示",title:"壁に近づいても<br>手とカップが見える",pictures:["c-009","c-010"],steps:["修正前","修正後"],start:1,alt:"病院の壁に近づいたときの表示を比較",text:"病院の壁際では、カメラとカップの間に壁が入り込んでいました。シェーダーで手とカップの描画深度を調整し、位置や大きさを変えずに表示します。",note:"水の揺れは実際の位置から計算します。自動検証では、手・水面・カップの縁の計5点すべてが見えました。",page:7}
 ]},
 sushi:{title:"VR寿司弾丸",label:"チーム制作　3名",date:"2025年12月・約1か月",cover:"sushi-throw",tech:"Unity / C# / SteamVR",time:"0:57",size:"146",filename:"New Sushi Master.exe",env:"VR機器必須",
 intro:"握った寿司を投げて届ける90秒間のVRゲームです。",
-roles:[["担当","注文UI・着席処理・提供判定・タイマー"],["個人改修","ハイライトリプレイ・画像管理"]],
+roles:[["担当","注文UI・着席処理・提供判定・タイマー"],["個人改修","ハイライトの自動選出・画像の再利用"]],
 credits:[["制作時の担当","注文UI、着席処理、提供判定、ゲーム全体と注文ごとのタイマー。寿司を握って投げる操作は別のメンバーが実装しました。"],["個人改修","チーム制作後、他のメンバーが実装した録画機能にハイライト再生を追加し、画像管理とハイスコア判定を見直しました。"],["開発環境","Unity 2022.3（C#）、SteamVR Plugin（OpenVR）"]],
 chapters:[[0,"遊び方"],[15,"注文の表示"],[21,"寿司を届ける"],[27,"クレーマー対応"],[43,"リザルト"]],
 scenes:[
+{tag:"リプレイ",timeline:true,title:"投げる前の動作も<br>ハイライトに残す",pictures:["s-012","s-013","s-014"],steps:["提供前","提供成功","提供後"],start:0,alt:"模擬入力を使って記録した成功前後の画像",text:"従来は最後の25秒しか見返せませんでした。成功前の3秒をリングバッファに残し、直後の2秒を加えて最大3場面を発生順に再生します。",note:"成功時刻の差が5秒未満なら、優先度の高い場面を残します。優先度が同じなら、後の場面を選びます。",sample:"HighlightSelector.cs",line:128,page:6},
 {tag:"注文の表示",title:"お客さんを見ながら<br>注文を確認できる",pictures:["sushi-throw"],alt:"お客さんの頭上にマグロの注文と残り時間が表示されている場面",text:"誰に何を届けるかがひと目で分かるよう、お客さんの頭上に注文の品を表示する方法を提案し、実装しました。",note:"着席すると注文が始まり、頭上のゲージが残り時間に応じて緑、黄、赤と変わります。",sample:"HeadUIFollower.cs",sec:15,page:4},
 {tag:"提供判定",title:"間違えても、<br>時間内なら届け直せる",pictures:["s-009","s-010","s-011"],steps:["卵を投げる","誤配で減点","注文を維持"],alt:"サーモンの注文に対して卵を渡したときの判定",text:"注文どおりなら100点加算し、間違えると10点減点します。誤配しても注文は残り、最初の注文から15秒以内なら届け直せます。",note:"同じ寿司が再び当たっても、得点が変わるのは1貫につき一度だけです。",sample:"SushiThrowable.cs",page:5,sec:21},
-{tag:"リプレイ",timeline:true,title:"投げる前の動作も<br>ハイライトに残す",pictures:["s-012","s-013","s-014"],steps:["提供前","提供成功","提供後"],start:1,alt:"模擬入力を使って記録した成功前後の画像",text:"従来は最後の25秒しか見返せませんでした。成功前の3秒をリングバッファに残し、直後の2秒を加えて最大3場面を発生順に再生します。",note:"提供や撃退の成功が5秒未満の間隔で続くと、優先度の高い方を残します。同じなら新しい方を選びます。",sample:"HighlightSelector.cs",line:128,page:6},
 {tag:"得点の確定",title:"減点を先に反映し、<br>誤った記録を防ぐ",pictures:["s-005"],alt:"プレイ結果とハイスコアの表示例",text:"同じフレームで減点より先に加点すると、減点前の得点が最高記録として残ることがありました。提供時刻までに確定した減点を反映してから、正解分を加算します。",note:"得点と選んだリプレイは、PlayResultにまとめて結果画面に渡します。",sample:"ScoreManager.cs",page:3,sec:43}
 ]}};
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
@@ -41,7 +41,7 @@ function overview(k){
  const p=projects[k];
  return `<article class="project" aria-labelledby="${k}-title">
  <div class="still">
- <button class="poster" data-play="${k}" aria-label="${p.title}のプレイ動画 ${p.time}">${photo(p.cover,p.coverAlt||p.scenes[0].alt,k)}<span class="duration">${ic('play')} ${p.time}</span></button>
+ <button class="poster" data-play="${k}" aria-label="${p.title}のプレイ動画 ${p.time}">${photo(p.cover,p.coverAlt||p.scenes.find(scene=>scene.pictures.includes(p.cover))?.alt||p.title,k)}<span class="duration">${ic('play')} ${p.time}</span></button>
  <div class="env"><span>${p.tech}</span><span>${p.env}</span></div>
  </div>
  <div class="summary"><div class="meta">${p.label}</div>
@@ -128,7 +128,9 @@ function choose(i){
  $$("[data-scene]").forEach((e,j)=>e.setAttribute('aria-pressed',String(i===j)));
  $("#media").classList.toggle("grip",!!s.grip);
  $("#story").classList.toggle("replay",!!s.timeline);
- $("#media").innerHTML=`<button data-enlarge class="big still${i}" aria-label="画像を拡大"><img id="large" alt=""><span class="lens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></span></button>${s.steps?`<div class="strip">${s.steps.map((label,j)=>`<button data-still="${j}">${label}</button>`).join('')}</div>`:''}`;
+ // サムネイルの順序にかかわらず、表紙と持ち方の調整には従来の表示枠を使う。
+ const coverLayout=s.grip||s.pictures.includes(p.cover);
+ $("#media").innerHTML=`<button data-enlarge class="big${coverLayout?' still0':''}" aria-label="画像を拡大"><img id="large" alt=""><span class="lens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></span></button>${s.steps?`<div class="strip">${s.steps.map((label,j)=>`<button data-still="${j}">${label}</button>`).join('')}</div>`:''}`;
  $("#story").innerHTML=`<div class="topic">${p.title}　／　${s.tag}</div><h2>${s.title}</h2><p>${s.text}</p><p class="details">${s.note}</p>${s.timeline?replayTimeline():""}<div class="scene-extra">${s.sample?seeCode(s.sample,s.line):''}${s.sec!==undefined?movie(k,s.sec,clip(s.sec)+' から見る'):pdf(k,s.page)}</div>`;
  displayFrame(s.start||0);
 }
@@ -200,8 +202,7 @@ function route(){
  $("#home").hidden=detail;$("#work").hidden=!detail;
  if(modal.open)modal.close();
  if(detail && currentGame!==k)showWork(k);
- if(dest==="cup-device")choose(0);
- if(dest==="cup-tech"||dest==="sushi-tech")choose(0);
+ else if(dest==="cup-device"||dest==="cup-tech"||dest==="sushi-tech"||dest==="sushi")choose(0);
  document.title=detail?projects[k].title+" ｜ 沈 周用":"沈 周用 ｜ ゲーム制作ポートフォリオ";
  const focus=detail?$("#work"):$("#home");
  if(detail&&dest.endsWith('-source')){const area=document.getElementById(k+'-source');area.scrollIntoView();area.tabIndex=-1;area.focus({preventScroll:true})}
