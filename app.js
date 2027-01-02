@@ -66,10 +66,10 @@ function records(k){
  <div><table><caption>模擬入力での方向判定</caption><thead><tr><th>判定方法</th><th>入力方向</th><th>判定結果</th></tr></thead><tbody><tr><td>固定軸</td><td>前</td><td>左</td></tr><tr><td>持ち方に合わせて補正</td><td>前</td><td>前</td></tr></tbody></table><p class="fine">表は模擬入力の一例です。カップを水平に90°回し、画面側に20°傾けた場合を想定しました。実機では方向のみを確認しました。</p></div></div></details>`;
  return `<details open class="report"><summary>録画処理の改善とハイライトの検証</summary>
  <div class="measure"><div><p>録画のたびに画像をGPUからCPUへ読み戻す処理をやめ、GPU上で縮小した画像の保存領域を再利用しました。</p>
- <p class="fine">2026年12月30日測定・ハイライト導入前。非VRのWindows開発ビルドで、入力なし、0.5秒間隔、各90秒×3回。呼び出し時間は待ち時間を含む各回の平均値の中央値です。</p></div>
- <div><table><caption>旧版の録画処理（v2.1）</caption><thead><tr><th>項目</th><th>変更前</th><th>変更後</th></tr></thead><tbody><tr><td>1枚の記録</td><td>6.15 ms</td><td>0.04 ms</td></tr><tr><td>保存画像50枚</td><td>791.0 MB</td><td>24.7 MB</td></tr></tbody></table><p class="fine">保存解像度を1920×1080から480×270に変更。時間はメインスレッドのみ、メモリは作業用バッファを除いた値です。</p></div></div>
+ <p class="fine">非VR環境で0.5秒ごとに記録し、変更前後とも90秒ずつ3回測定しました（2026年12月30日）。</p></div>
+ <div><table><caption>旧版の録画処理（ハイライト導入前）</caption><thead><tr><th>項目</th><th>変更前</th><th>変更後</th></tr></thead><tbody><tr><td>1枚の記録</td><td>6.15 ms</td><td>0.04 ms</td></tr><tr><td>保存画像50枚</td><td>791.0 MB</td><td>24.7 MB</td></tr></tbody></table><p class="fine">保存解像度は1920×1080から480×270に変更。時間はメインスレッドでの呼び出し時間、メモリは保存画像のみの値です。</p></div></div>
  <div class="measure"><div><p>現行版では成功前後を0.2秒間隔で記録します。選ばれた場面が参照している画像は上書きせず、参照数が0になってから再利用します。</p>
- <div class="line-links">${out(repo+'/blob/main/source/sushi/Performance/Replay_Results_JP.md',"検証レポート")}${csvLink("Captures","計測CSV")}${csvLink("Tests","検査CSV")}</div></div>
+ <div class="line-links">${out(repo+'/blob/main/source/sushi/Performance/Replay_Results_JP.md',"測定条件と検証結果")}${csvLink("Captures","計測CSV")}${csvLink("Tests","検査CSV")}</div></div>
  <div><table><caption>現行版の再検証（非VR）</caption><tbody><tr><td>記録枚数（各試行）</td><td>434 / 434枚</td></tr><tr><td>3回プレイ後の残存画像</td><td>0枚</td></tr></tbody></table><p class="fine">Windows開発ビルドで開始後3.0〜89.8秒を3回測定。連続プレイは別の自動検証で確認しました。</p></div></div></details>
  <details class="report"><summary>画像の追加に失敗した場合の処理（例外を意図的に発生）</summary>
  <div class="measure"><div><p>新しい候補は、成功直後の1枚を保存できてから元の場面と入れ替えます。</p>

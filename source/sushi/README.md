@@ -1,6 +1,6 @@
 # VR寿司弾丸
 
-東海大学　沈 周用　／　[作品説明書 v3.2](https://jy-1105.github.io/game-portfolio/docs/sushi.pdf?v=f9b02bfb) の付属資料
+東海大学　沈 周用　／　[作品説明書 v3.2](https://jy-1105.github.io/game-portfolio/docs/sushi.pdf?v=56f16c3d) の付属資料
 
 注文に合わせて寿司を握り、カウンター越しに投げて届ける90秒のVRゲームです。
 
