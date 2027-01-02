@@ -3,15 +3,15 @@
 const {images,links,files,firmware,repo,csv}=JSON.parse(document.getElementById("archive").textContent);
 const projects={
 cup:{title:"こぼさない一歩",label:"卒業研究　個人制作",date:"2026年6月〜12月",cover:"cup",coverAlt:"実物のカップを傾け、病院の廊下で水を運ぶ様子",tech:"Unity / C# / Arduino",time:"1:43",size:"256",filename:"Kobosanai-Ippo.exe",env:"キーボードのみでも操作可能",
-intro:"振動するカップを傾け、<span class=nowrap>水をこぼさずに</span>ゴールを目指します。",
+intro:"振動するカップを傾け、<span class=nowrap>水を残して</span>ゴールを目指します。",
 roles:[["担当","企画・デバイス製作・ゲーム全体の実装"]],
-result:'<span>BGMの事前読み込みで操作開始時の負荷を軽減</span><span>最大フレーム時間 <b>92.4 → 8.2 ms</b></span>',
-credits:[["担当","企画、カップ型デバイスの製作、マイコン制御、ゲーム全体の実装。室内の3Dモデルと水のシェーダーには既存素材を使用しました。"],["開発環境","Unity 2022.3（C#）、Arduino（C/C++）、ATOM Matrix、Wi-Fi・UDP通信"]],
+result:'<span>BGMの事前読み込みで操作開始時の負荷を軽減</span><span>自宅ステージの最大フレーム時間 <b>92.4 → 8.2 ms</b></span>',
+credits:[["担当","企画、カップ型デバイスの製作、マイコン制御、ゲーム全体の実装。室内の3Dモデルと水のシェーダーには既存素材を使用しました。"],["開発環境","Unity 2022.3.30f1（C#）、Arduino（C/C++）、ATOM Matrix、Wi-Fi・UDP通信"]],
 chapters:[[0,"振動の強さ"],[24,"持ち方の調整"],[31,"水を運ぶ"],[80,"水の補給"],[91,"リザルト"]],
 scenes:[
 {tag:"入力補正",title:"持ち方が変わっても、<br>「前」をそろえる",pictures:["grip-1","grip-2","grip-3"],steps:["まっすぐ持つ","前に傾ける","元に戻す"],start:1,grip:true,alt:"ゲーム内の「持ち方の調整」画面",text:"持ち方による方向のずれを防ぐため、最初に画面側へ傾けた方向を「前」として記録します。",note:"内積で前傾時の加速度から鉛直成分を除き、外積で前後・左右の軸を求めます。",sample:"CupGripCalibration.cs",page:4,sec:24},
 {tag:"振動制御",title:"手の震えと水の流れを<br>振動で伝える",pictures:["c-005"],alt:"振動部とセンサーを取り付けたカップ型デバイスの外観と内部",text:"手の震えは低い周波数、水がこぼれる感触は高い周波数で表現しました。二つの振動をマイコンで合成して、手元に伝えます。",note:"強さが上限を超えたときは、二つの振動の比率を保ったまま弱めます。",sample:"CupDeviceController.ino",page:5,sec:0},
-{tag:"キー操作",title:"反対のキーで<br>傾く勢いを抑える",pictures:["c-006","c-007","c-008"],steps:["左キーで戻す","右キーで止める","水平に保つ"],alt:"方向キーを切り替えながらカップを支える様子",text:"キーを離した後も慣性でカップが傾きます。水平に近づいたら反対のキーを押し、行き過ぎないように調整します。",note:"方向キーを切り替えながら、水平から11°以内で操作した時間を1秒分ためると成功です。",sample:"SteerBalance.cs",page:6},
+{tag:"キー操作",title:"反対のキーで<br>傾く勢いを抑える",pictures:["c-006","c-007","c-008"],steps:["左キーで戻す","右キーで止める","水平に保つ"],alt:"方向キーを切り替えながらカップを支える様子",text:"キーを離してもカップは傾き続けます。水平に近づいたら反対のキーで勢いを抑え、行き過ぎないように調整します。",note:"方向キーを切り替え、水平から11°以内で操作した時間が合計0.5秒に達すると成功です。",sample:"SteerBalance.cs",line:130,page:6},
 {tag:"壁際の表示",title:"壁に近づいても<br>手とカップが見える",pictures:["c-009","c-010"],steps:["修正前","修正後"],start:1,alt:"病院の壁に近づいたときの表示を比較",text:"病院の壁際では、カメラとカップの間に壁が入り込んでいました。シェーダーで手とカップの描画深度を調整し、位置や大きさを変えずに表示します。",note:"水の揺れは実際の位置から計算します。自動検証で、手・水面・カップの縁の計5点がすべて表示されることを確認しました。",page:7}
 ]},
 sushi:{title:"VR寿司弾丸",label:"チーム制作　3名",date:"2025年12月・約1か月",cover:"sushi-throw",tech:"Unity / C# / SteamVR",time:"0:57",size:"146",filename:"New Sushi Master.exe",env:"VR機器必須",
@@ -57,7 +57,7 @@ function overview(k){
 }
 $("#projects").innerHTML=Object.keys(projects).map(overview).join('');
 function records(k){
- if(k==="cup")return `<details open class="report"><summary>BGMの事前読み込みで操作開始時の停止を改善</summary>
+ if(k==="cup")return `<details open class="report"><summary>BGMの事前読み込みで操作開始時の負荷を軽減</summary>
  <div class="measure"><div><p>Unity Profilerで、初回再生時のデコードがメインスレッドを占有していることを確認しました。ステージの読み込み中に、プレイ用とクリア用のBGMをバックグラウンドでデコードするように変更しました。</p><div class="line-links">${seeCode("BackgroundMusicController.cs")}${pdf(k,7)}</div></div>
  <div><table><caption>操作開始前後の最大フレーム時間</caption><thead><tr><th>ステージ</th><th>変更前</th><th>変更後</th></tr></thead><tbody><tr><td>自宅ステージ</td><td>92.4 ms</td><td>8.2 ms</td></tr><tr><td>病院ステージ</td><td>110.1 ms</td><td>9.4 ms</td></tr></tbody></table><p class="fine">Windows開発ビルド、模擬入力。操作開始の0.1秒前から0.5秒後までの最長フレームを各3回測定し、中央値を比較しました。</p></div></div></details>
  <details class="report"><summary>持ち方に合わせた入力補正（実機・模擬入力）</summary>
@@ -207,7 +207,7 @@ function profile(){pop("プロフィール","dtext",`<h3>沈 周用　<span clas
  <div><dt>開発ツール</dt><dd>Git、GitHub、Visual Studio、VS Code</dd></div>
  <div><dt>授業・個人学習</dt><dd>C、C++、Python</dd></div></dl>
  <div class="line-links">${out(repo,"GitHubで作品を見る")}</div>`)}
-function info(){pop("制作環境・クレジット","dtext",`<h3>こぼさない一歩</h3>${people('cup')}<p class="fine">生成AIの利用　改善案の検討、コード修正・検証の補助、資料作成</p><h3>VR寿司弾丸</h3>${people('sushi')}<p class="fine">寿司の3Dモデルには「${out("https://assetstore.unity.com/packages/3d/props/food/gastro-sushi-food-pack-free-by-yaro-team-266512","GASTRO: Sushi Food Pack FREE")}」を使用し、客などの人物には${out("https://www.mixamo.com/","Mixamo")}のモデルを使用しました。その他の3Dモデルはチームで制作し、効果音・音声はVeoで生成しました。</p><h3>ハイライトの設計と生成AIの利用</h3><p class="fine">序盤の成功も投げる動作から見返せるように、記録範囲を成功前3秒・成功後2秒に決めました。場面が重なるときは、終了間際の提供などを優先します。</p><p class="fine">ChatGPTで要件を整理し、Claude CodeとUnity MCPを使ってコードとテストを生成しました。自動検証と処理時間の計測は非VR環境で行いました。資料作成にも生成AIを利用しました。</p>`)}
+function info(){pop("制作環境・クレジット","dtext",`<h3>こぼさない一歩</h3>${people('cup')}<p class="fine">生成AIの利用　改善案の検討、コードの作成・修正・検証の補助、資料作成</p><h3>VR寿司弾丸</h3>${people('sushi')}<p class="fine">寿司の3Dモデルには「${out("https://assetstore.unity.com/packages/3d/props/food/gastro-sushi-food-pack-free-by-yaro-team-266512","GASTRO: Sushi Food Pack FREE")}」を使用し、客などの人物には${out("https://www.mixamo.com/","Mixamo")}のモデルを使用しました。その他の3Dモデルはチームで制作し、効果音・音声はVeoで生成しました。</p><h3>ハイライトの設計と生成AIの利用</h3><p class="fine">序盤の成功も投げる動作から見返せるように、記録範囲を成功前3秒・成功後2秒に決めました。場面が重なるときは、終了間際の提供などを優先します。</p><p class="fine">ChatGPTで要件を整理し、Claude CodeとUnity MCPを使ってコードとテストを生成しました。自動検証と処理時間の計測は非VR環境で行いました。資料作成にも生成AIを利用しました。</p>`)}
 function route(){
  // 応募書類などで共有した旧ページのリンクにも対応する。
  const hash=location.hash.slice(1);
