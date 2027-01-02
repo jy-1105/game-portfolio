@@ -9,8 +9,8 @@
 
 1. [HighlightSelector.cs](Assets/_Project/Scripts/Managers/HighlightSelector.cs)　`CanAdd` / `ConfirmPending`
    残す場面を優先度と時刻の重なりで決め、直後の画像を1枚保存できてから元の場面と入れ替えます。
-2. [HighlightClip.cs](Assets/_Project/Scripts/Managers/HighlightClip.cs)　`AddFrame`
-   画像の参照数を増やしてから一覧に加え、追加に失敗したら増やした分だけ戻します。
+2. [ReplayRingBuffer.cs](Assets/_Project/Scripts/Managers/ReplayRingBuffer.cs)
+   直近3秒分の画像を循環させ、成功時に古い順に読み出します。
 3. [SushiThrowable.cs](Assets/_Project/Scripts/Gameplay/SushiThrowable.cs)　`TryDeliverTo`
    寿司1貫につき提供判定を一度だけ確定し、受付外なら確定せずに残します。
 
@@ -19,10 +19,10 @@
 3名（プログラマー2名）のチーム制作です。**録画機能の原型と、寿司を握って投げる操作は、他のメンバーが実装しました。**
 
 - 制作時の担当：注文UI・着席処理・提供判定・タイマー
-- 完成後の個人改修：ハイライトの仕様設計（記録範囲と選定条件）、画像管理の改善、ハイスコア判定の修正
+- 完成後の個人改修（2026年9月〜2027年1月、再検証を含む）：ハイライトの仕様設計（記録範囲と選定条件）、画像管理の改善、ハイスコア判定の修正
 
 他のメンバーが実装した録画機能に、成功場面を最大3つ選び、発生順に再生する仕組みを加えました。
-また、他のメンバーが実装した録画機能を私が改良し、ハイライト選出時の画像コピーを省きました。
+選出時は録画済みの画像を共有し、画像のコピーを省きました。
 
 共同で作ったファイルも含まれます。次の表の「担当区間」以外は、他のメンバーの実装を含みます。
 
@@ -65,4 +65,6 @@
 寿司を握る処理、クレーマー、メニュー、シーン、素材、SteamVR Plugin、検証ツールは収録していません。
 そのため、`GameFx`・`RankData`・`SeatPoint`・`SushiType`・`TitleManager`・`IPageNavigator` などの参照先は、本資料だけでは確認できません。
 
-生成AIの利用　改修コード・検証・資料作成
+生成AIの利用　改修コード・検証・資料作成。ゲーム内の効果音・音声にはVeoを使用しました。
+
+ゲーム内の3Dモデル　寿司は [GASTRO: Sushi Food Pack FREE](https://assetstore.unity.com/packages/3d/props/food/gastro-sushi-food-pack-free-by-yaro-team-266512) を使用し、その他はチームメンバーが制作しました。素材はこのZIPに含まれていません。

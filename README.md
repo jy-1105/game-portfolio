@@ -1,7 +1,7 @@
 # 沈 周用　ゲーム制作ポートフォリオ
 
 東海大学 情報理工学部 情報メディア学科　2027年卒業予定  
-ゲームプログラマーを志望しています。プレイヤーの手の動きや視線に着目し、操作とUIを設計しています。
+ゲームプログラマーを志望しています。プレイヤーの手の動きや視線に着目し、操作とUIを設計・実装しています。
 
 **[ポートフォリオを開く](https://jy-1105.github.io/game-portfolio/)**
 
@@ -9,15 +9,14 @@
 
 | 作品 | プレイ動画 | 作品説明書 | 公開コード | Windows版 |
 | --- | --- | --- | --- | --- |
-| [こぼさない一歩](https://jy-1105.github.io/game-portfolio/#cup-tech)　個人制作・卒業研究 | [1分43秒](https://jy-1105.github.io/game-portfolio/media/cup.mp4?v=20261215d) | [PDF・7ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=9d61eb36) | [主要コード](source/cup/)・[C# 12件のZIP](https://jy-1105.github.io/game-portfolio/docs/Kobosanai-Ippo-SelectedSource.zip) | [x64 ZIP・約256 MB](https://github.com/jy-1105/game-portfolio/releases/download/cup-windows-2026-12-27/Kobosanai-Ippo-Windows-x64.zip) |
-| [VR寿司弾丸](https://jy-1105.github.io/game-portfolio/#sushi-tech)　3名でのチーム制作 | [57秒](https://jy-1105.github.io/game-portfolio/media/sushi.mp4) | [PDF v3.2・7ページ](https://jy-1105.github.io/game-portfolio/docs/sushi.pdf?v=decf5b8a) | [主要コード](source/sushi/)・[C# 18件のZIP](https://jy-1105.github.io/game-portfolio/docs/VR-Sushi-Dangan-SelectedSource.zip?v=5570cce0) | [x64 ZIP・約146 MB](https://github.com/jy-1105/game-portfolio/releases/download/sushi-windows-2027-01-02/VR-Sushi-Dangan-Windows-x64.zip) |
+| [こぼさない一歩](https://jy-1105.github.io/game-portfolio/#cup-tech)　個人制作・卒業研究 | [1分43秒](https://jy-1105.github.io/game-portfolio/media/cup.mp4?v=20261215d) | [PDF・7ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=2721b34d) | [主要コードとファームウェア](source/cup/)・[C# 12件のZIP](https://jy-1105.github.io/game-portfolio/docs/Kobosanai-Ippo-SelectedSource.zip) | [x64 ZIP・約256 MB](https://github.com/jy-1105/game-portfolio/releases/download/cup-windows-2026-12-27/Kobosanai-Ippo-Windows-x64.zip) |
+| [VR寿司弾丸](https://jy-1105.github.io/game-portfolio/#sushi-tech)　3名でのチーム制作 | [57秒](https://jy-1105.github.io/game-portfolio/media/sushi.mp4) | [PDF v3.2・7ページ](https://jy-1105.github.io/game-portfolio/docs/sushi.pdf?v=329e43c7) | [主要コード](source/sushi/)・[C# 18件のZIP](https://jy-1105.github.io/game-portfolio/docs/VR-Sushi-Dangan-SelectedSource.zip?v=704120bf) | 配布休止中 |
 
-### Windows版の起動方法
+### こぼさない一歩の起動方法（Windows）
 
 ZIPファイルをすべて展開し、フォルダー内の実行ファイルを開いてください。実行ファイルと同梱のデータは同じフォルダー構成のままお使いください。
 
 - **こぼさない一歩**　`Kobosanai-Ippo.exe` を起動します。専用デバイスがない場合は「スタート」→「チュートリアル」→「持ち方の調整」→「キーボード操作」を選んでください。方向キーでカップの傾きを調整し、A・Dキーで左右に曲がります。専用カップを使ったプレイの様子は、[プレイ動画（1分43秒）](https://jy-1105.github.io/game-portfolio/media/cup.mp4?v=20261215d)でご覧いただけます。
-- **VR寿司弾丸**　対応HMDとコントローラー2台を接続してSteamVRを起動し、`New Sushi Master.exe` を起動します。機器がない場合は、上の表からプレイ動画をご覧いただけます。
 
 ### こぼさない一歩
 
@@ -25,16 +24,16 @@ ZIPファイルをすべて展開し、フォルダー内の実行ファイル�
 
 振動するカップ型デバイスを傾け、画面のカップを立て直しながら水を運びます。2026年6月から12月にかけて、企画、ゲーム実装、デバイス製作、マイコン制御を一人で担当しました。
 
+- [BGMの事前読み込みで操作開始時の負荷を軽減](source/cup/Assets/Scripts/Audio/BackgroundMusicController.cs#L79-L80)（自宅・操作開始前後の最大フレーム時間 92.4 → 8.2 ms、模擬入力で各3回の中央値）
 - [持ち方に合わせて操作の基準軸を設定](source/cup/Assets/Scripts/Device/CupGripCalibration.cs#L46-L49)
 - [手の震えと水の流れを振動で表現](source/cup/Firmware/CupDeviceController/CupDeviceController.ino#L328-L342)（デバイス側の参考コード）
 - [方向キーを押す時間でカップの傾きを調整](source/cup/Assets/Scripts/Gameplay/Cup/Keyboard/SteerBalance.cs#L102)
-- [BGMの事前読み込みで操作開始時の負荷を軽減](source/cup/Assets/Scripts/Audio/BackgroundMusicController.cs#L79-L80)
 
 ### VR寿司弾丸
 
-客の頭上に注文を表示するUIを提案・実装し、客の着席、提供判定、ゲーム全体と注文ごとのタイマーを担当しました。完成後、ほかのメンバーが実装した録画機能に、成功場面を最大3つ選んで発生順に再生する仕組みを加えました。
+客の頭上に注文を表示するUIを提案・実装し、客の着席、提供判定、ゲーム全体と注文ごとのタイマーを担当しました。完成後の個人改修（2026年9月〜2027年1月、再検証を含む）では、ほかのメンバーが実装した録画機能に、成功場面を最大3つ選んで発生順に再生する仕組みを加えました。
 
-- [起動方法・担当範囲・動作確認](source/sushi/README.md)　／　[主要コード18ファイルの読みどころ](source/sushi/SelectedSource.md)
+- [担当範囲・使用素材・動作確認](source/sushi/README.md)　／　[主要コード18ファイルの読みどころ](source/sushi/SelectedSource.md)
 - [成功前3秒分を保持するリングバッファ](source/sushi/Assets/_Project/Scripts/Managers/ReplayRingBuffer.cs#L41)　／　[優先度と時間の重なりによる場面の選定](source/sushi/Assets/_Project/Scripts/Managers/HighlightSelector.cs#L128)
 - [記録に失敗しても元の場面を残す処理](source/sushi/Assets/_Project/Scripts/Managers/HighlightSelector.cs#L61-L76)　／　[画像の追加に失敗したときの参照数の復元](source/sushi/Assets/_Project/Scripts/Managers/HighlightClip.cs#L56)　／　[参照数が0になった画像の再利用](source/sushi/Assets/_Project/Scripts/Managers/ReplayFramePool.cs#L29)
 - [頭上の注文パネルの追従](source/sushi/Assets/_Project/Scripts/Customer/HeadUIFollower.cs#L37)　／　[寿司1貫につき一度だけの提供判定](source/sushi/Assets/_Project/Scripts/Gameplay/SushiThrowable.cs#L177)
@@ -42,6 +41,6 @@ ZIPファイルをすべて展開し、フォルダー内の実行ファイル�
 
 ## 収録範囲
 
-ゲームの開発コードを閲覧用に公開しています。チーム作品にはメンバーが実装したファイルも含みます。Unityのシーンやモデル、外部パッケージ、プロジェクト設定などは含まれていないため、このリポジトリ単体ではゲームをビルドできません。
+「こぼさない一歩」は提出版のC# 12ファイルとデバイス用ファームウェアを、「VR寿司弾丸」はC# 18ファイルを公開しています。チーム作品にはメンバーが実装したファイルも含みます。Unityのシーンやモデル、外部パッケージ、プロジェクト設定などは含まれていないため、このリポジトリ単体ではゲームをビルドできません。
 
 WebページはGitHub Pagesで公開しています。Webページのデザインと実装に生成AIを利用しています。

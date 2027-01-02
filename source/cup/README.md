@@ -1,19 +1,21 @@
 # こぼさない一歩 ｜ 主要ソースコード
 
-[作品紹介](https://jy-1105.github.io/game-portfolio/#cup-tech)　／　[作品説明書（全7ページ）](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=9d61eb36)　／　[主要ソースをダウンロード（C# 12ファイル・ZIP）](https://jy-1105.github.io/game-portfolio/docs/Kobosanai-Ippo-SelectedSource.zip)
+[作品紹介](https://jy-1105.github.io/game-portfolio/#cup-tech)　／　[作品説明書（全7ページ）](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=2721b34d)　／　[主要ソースをダウンロード（C# 12ファイル・ZIP）](https://jy-1105.github.io/game-portfolio/docs/Kobosanai-Ippo-SelectedSource.zip)
 
-振動するカップ型デバイスを傾け、画面のカップを立て直しながら水を運ぶゲームです。キーボードだけでもプレイできます。
+振動するカップ型デバイスを傾け、画面のカップを立て直しながら水を運ぶゲームです。キーボードのみでも操作可能です。
 
 2026年6月～12月に卒業研究として個人で制作しました。企画、ゲーム実装、デバイス製作、マイコン制御を担当しました。室内の3Dモデルと水のシェーダーには既存素材を使用しています。
+
+BGMの事前読み込みで、自宅ステージの操作開始前後の最大フレーム時間を **92.4 ms から 8.2 ms** に短縮しました。Windows開発ビルドの模擬入力で、操作開始の0.1秒前から0.5秒後までを各3回測定し、中央値を比較しました。
 
 ## 作品説明書とコードの対応
 
 | 作品説明書 | 実装 | コード |
 | --- | --- | --- |
-| [4ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=9d61eb36#page=4) | 持ち方に合わせて前後・左右の軸を求める | [CupGripCalibration.cs](Assets/Scripts/Device/CupGripCalibration.cs#L46-L49) |
-| [5ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=9d61eb36#page=5) | 手の震えと水の流れを表す振動を合成する | [CupDeviceController.ino](Firmware/CupDeviceController/CupDeviceController.ino#L328-L342)（参考・ZIP対象外） |
-| [6ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=9d61eb36#page=6) | 反対のキーで傾きを抑え、水平を保った時間を判定する | [SteerBalance.cs](Assets/Scripts/Gameplay/Cup/Keyboard/SteerBalance.cs#L102-L151) |
-| [7ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=9d61eb36#page=7) | プレイ用とクリア用のBGMを事前に読み込む | [BackgroundMusicController.cs](Assets/Scripts/Audio/BackgroundMusicController.cs#L79-L80) |
+| [4ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=2721b34d#page=4) | 持ち方に合わせて前後・左右の軸を求める | [CupGripCalibration.cs](Assets/Scripts/Device/CupGripCalibration.cs#L46-L49) |
+| [5ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=2721b34d#page=5) | 手の震えと水の流れを表す振動を合成する | [CupDeviceController.ino](Firmware/CupDeviceController/CupDeviceController.ino#L328-L342)（参考・ZIP対象外） |
+| [6ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=2721b34d#page=6) | 反対のキーで傾きを抑え、水平を保った時間を判定する | [SteerBalance.cs](Assets/Scripts/Gameplay/Cup/Keyboard/SteerBalance.cs#L102-L151) |
+| [7ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=2721b34d#page=7) | プレイ用とクリア用のBGMを事前に読み込む | [BackgroundMusicController.cs](Assets/Scripts/Audio/BackgroundMusicController.cs#L79-L80) |
 
 ## 提出版の抜粋
 
@@ -58,10 +60,6 @@
 
 シーン、プレハブ、設定アセット、音声、画面表示、センサー通信、チュートリアルの進行、給水処理の本体は含めていません。主な依存先は `AtomUdpBridge`（センサー通信）、`CupDisturbanceSystem`（傾きの発生）、`GameStateManager`（進行の管理）、`GameBalance`（調整値）、`WaterSystem`（水量）、`HomeAutoRefill`（給水）です。
 
-## その他の公開コード
-
-上記12件以外は、以前に公開した参考実装です。提出版の内容と異なる場合があります。
+## デバイス側のコード（ZIP収録対象外）
 
 - [デバイス側のプログラム](Firmware/CupDeviceController/CupDeviceController.ino)　ATOM Matrix、hapStak、M5Unified、Adafruit NeoPixel を使用。Wi-Fiの設定と送信先IPアドレスは例示用の値です。
-- [ステージ・メニュー・演出](Assets/Game)　／　[練習ステージ](Assets/CupPracticeStage)　／　[ゴール演出](Assets/CupGoalDelivery)
-- [シーンの構築](Assets/Scripts/Editor/Scenes)　／　[UI・音声の設定](Assets/Scripts/Editor/Setup)　／　[動作確認用のコード](Assets/Scripts/Diagnostics)

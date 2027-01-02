@@ -1,6 +1,6 @@
 # VR寿司弾丸
 
-東海大学　沈 周用　／　[作品説明書 v3.2](https://jy-1105.github.io/game-portfolio/docs/sushi.pdf?v=decf5b8a) の付属資料
+東海大学　沈 周用　／　[作品説明書 v3.2](https://jy-1105.github.io/game-portfolio/docs/sushi.pdf?v=329e43c7) の付属資料
 
 注文に合わせて寿司を握り、カウンター越しに投げて届ける90秒のVRゲームです。
 
@@ -14,23 +14,20 @@
 
 | ファイル | 内容 |
 |---|---|
-| [VR-Sushi-Dangan-Windows-x64.zip](https://github.com/jy-1105/game-portfolio/releases/download/sushi-windows-2027-01-02/VR-Sushi-Dangan-Windows-x64.zip) | 実行ファイル。操作と起動方法は同梱の「はじめに.txt」 |
-| [VR-Sushi-Dangan-SelectedSource.zip](https://jy-1105.github.io/game-portfolio/docs/VR-Sushi-Dangan-SelectedSource.zip?v=5570cce0) | コード閲覧用の抜粋（C# 18ファイル）。最初に読むコードは[同梱の README.md](SelectedSource.md) |
+| [プレイ動画（57秒）](https://jy-1105.github.io/game-portfolio/media/sushi.mp4) | 寿司を握って客に届けるまでの流れ |
+| [VR-Sushi-Dangan-SelectedSource.zip](https://jy-1105.github.io/game-portfolio/docs/VR-Sushi-Dangan-SelectedSource.zip?v=704120bf) | コード閲覧用の抜粋（C# 18ファイル）。最初に読むコードは[同梱の README.md](SelectedSource.md) |
 | [測定結果と自動検証](Performance/Replay_Results_JP.md) | リプレイの記録性能と自動検証の結果 |
 
 ## 担当範囲
 
 - **制作時の担当**　注文UI・着席処理・提供判定・タイマー
-- **完成後の個人改修**　ハイライトの仕様設計（記録範囲と選定条件）、画像管理の改善、ハイスコア判定の修正
+- **完成後の個人改修**　2026年9月〜2027年1月（再検証を含む）  
+  ハイライトの仕様設計（記録範囲と選定条件）、画像管理の改善、ハイスコア判定の修正
 - **他のメンバーの実装**　寿司を握って投げる操作、録画機能の原型
 
 録画機能を改修し、成功場面を最大3つ選んで発生順に再生できるようにしました。選出時には記録済みの画像を共有し、コピーを省きました。
 
-## 実行方法
-
-1. `VR-Sushi-Dangan-Windows-x64.zip` をすべて展開します。
-2. HMDとコントローラー2台を接続し、SteamVRを起動します。
-3. `New Sushi Master.exe` を起動します（制作時の名称のままです）。
+## 操作方法
 
 つかむ操作はトリガーまたはグリップです。つかんだまま腕を振り、離すと投げます。
 一時停止は、VIVEでは左手のメニューボタン、Meta Quest（Touch）では左手のY、Valve Indexでは左手のBです。
@@ -47,7 +44,7 @@
 | 6 ハイライト | 直前3秒と直後2秒を記録し、最大3場面を選定 | [`ReplayRecorder`](Assets/_Project/Scripts/Managers/ReplayRecorder.cs#L98)、[`HighlightDetector`](Assets/_Project/Scripts/Managers/HighlightDetector.cs#L60)、[`HighlightSelector`](Assets/_Project/Scripts/Managers/HighlightSelector.cs#L128) |
 | 7 画像管理 | 参照数による共有と、追加失敗時の復元 | [`HighlightClip.AddFrame`](Assets/_Project/Scripts/Managers/HighlightClip.cs#L56)、[`ReplayFramePool`](Assets/_Project/Scripts/Managers/ReplayFramePool.cs#L29) |
 
-6ページの「プレイの一例」は、非VR環境での自動プレイによる検証の一例です。すべてのプレイで同じ場面が選ばれるわけではありません。
+6ページの「プレイの一例」は、非VRの自動プレイで選ばれた3場面です。提供に成功した時刻は、開始から26.5秒、40.5秒、86.5秒でした。
 
 <a id="measurement"></a>
 
@@ -61,14 +58,14 @@
 
 ## 生成AIの利用
 
-生成AIの利用　改修コード・検証・資料作成
+改修コード、検証、資料作成に生成AIを利用しました。
 
-## クレジット
+## 使用素材・クレジット
 
+- 寿司の3Dモデル：[GASTRO: Sushi Food Pack FREE by yaro.team](https://assetstore.unity.com/packages/3d/props/food/gastro-sushi-food-pack-free-by-yaro-team-266512)（Unity Asset Store）
+- その他の3Dモデル：チームメンバーが制作
+- 効果音・音声：Veoを使用して生成
 - SteamVR Plugin・OpenVR XR Plugin（Valve Corporation）、Json.NET（James Newton-King）
 - SU3DJPFont／M+ FONTS（M+ FONTS PROJECT）、Liberation Sans、ByteBounce（IgorOvsyannykov）
-- Cartoon FX Remaster Free（JMO Assets）、Kino Bloom、GASTRO Sushi Food Pack FREE
+- Cartoon FX Remaster Free（JMO Assets）、Kino Bloom
 - BGM「大混乱！？」（DOVA-SYNDROME 配布）、「ichi -市-」（SHWフリーBGM）
-
-ライセンス文は実行ファイルのZIPにある `Licenses` フォルダーに収録しています。
-上記以外の一部の効果音・音声・3Dモデルは、プロジェクト内に配布元の記録が残っていません。

@@ -27,7 +27,7 @@ img{display:block;width:100%;object-fit:cover}
 .who{margin-top:2rem}
 .who strong{font-size:1rem}
 .who p{font-size:.925rem;line-height:1.85;color:var(--sub);margin-top:.5rem}
-.bio{text-wrap:balance;max-width:14.3em;font-size:1rem;margin-top:1.72rem;line-height:1.93}
+.bio{text-wrap:balance;word-break:auto-phrase;max-width:14.3em;font-size:1rem;margin-top:1.72rem;line-height:1.93}
 .p-links{display:flex;align-items:center;gap:1.55rem;flex-wrap:wrap;margin-top:1.65rem;font-size:.915rem}
 .gh svg{width:1.23rem;height:1.23rem}
 .works{min-width:0}
@@ -49,7 +49,7 @@ img{display:block;width:100%;object-fit:cover}
 .summary{display:flex;align-items:start;flex-direction:column}
 .meta{font-size:.88rem;line-height:1.52;color:var(--sub);letter-spacing:.04em}
 .summary h3{font-size:clamp(1.7rem,2.45vw,2.15rem);font-weight:700;line-height:1.4;margin:.28rem 0 .68rem}
-.summary p{font-size:1rem;line-height:1.87;letter-spacing:.008em;color:var(--text);text-wrap:pretty;margin-bottom:1.03rem}
+.summary p{font-size:1rem;word-break:auto-phrase;line-height:1.87;letter-spacing:.008em;color:var(--text);text-wrap:pretty;margin-bottom:1.03rem}
 .links{padding-top:.22rem;margin:auto 0 -.5rem;width:100%;display:flex;align-items:center;flex-wrap:wrap;gap:.18rem clamp(.8rem,1.45vw,1.5rem);font-size:.925rem}
 .links a.important{font-weight:700;text-decoration-color:var(--ink)}
 .launch{gap:.29rem}
@@ -96,14 +96,13 @@ img{display:block;width:100%;object-fit:cover}
 .dark-links{border-top:1px solid var(--thin);gap:.15rem 2rem;padding:.94rem 0 1.14rem;font-size:.96rem}
 .dark-links .launch{margin-left:auto}
 .docs{padding-top:1rem}
-.docs h1{font-size:clamp(1.6rem,2.2vw,2rem)}
 .docs h2{font-size:1.44rem}
 .muted,.fine{color:var(--sub)}
 .muted{font-size:.94rem;margin-top:.6rem}
 .fine{font-size:.89rem;line-height:1.75;margin-top:.9rem}
 .section{padding:var(--gap) 0;border-bottom:1px solid var(--rule)}
 .overview{display:grid;grid-template-columns:30% minmax(0,1fr);gap:4%}
-.record>div{display:grid;grid-template-columns:7.7rem minmax(0,1fr);gap:1rem;line-height:1.85}
+.record>div{display:grid;grid-template-columns:8.1rem minmax(0,1fr);gap:1rem;line-height:1.85}
 .record>div+div{margin-top:.7rem}
 .record dt{font-weight:700}
 .record dd,.measure p:not(.fine){color:var(--text)}
@@ -152,7 +151,7 @@ dialog::backdrop{background:rgb(9 10 11 / .67)}
 .dtext p+h3{margin-top:1.8rem}
 .dtext p+p{margin-top:1rem}
 .dtext p+.record,.dtext .line-links{margin-top:1.5rem}
-.dtext .record>div{border-top:1px solid var(--rule);padding-top:.8rem;grid-template-columns:7.5rem 1fr}
+.dtext .record>div{border-top:1px solid var(--rule);padding-top:.8rem;grid-template-columns:8.1rem 1fr}
 .download{display:flex;justify-content:center;align-items:center;gap:.6rem;background:var(--ink);color:white;margin-top:1.6rem;padding:.8rem .5rem;font-weight:600}
 .download:hover{background:#424442}
 .dimage,.dvideo,.dcode{width:min(94%,67rem)}
@@ -194,7 +193,7 @@ pre .comment{color:#b4ceb3}
  .poster{max-height:14rem}
  .scenes button{gap:.72rem}
  .by span{display:none}
- .record>div{grid-template-columns:6.8rem 1fr;gap:.65rem}
+ .record>div{grid-template-columns:8.1rem 1fr;gap:.65rem}
  .overview{grid-template-columns:27% minmax(0,1fr)}
  .scene-extra,.scene-extra .read,.scene-extra .mplay{font-size:.88rem}
  #story p{line-height:1.8}
@@ -223,7 +222,6 @@ pre .comment{color:#b4ceb3}
  .scenes button{font-size:.93rem}
  .file{grid-template-columns:minmax(14rem,35%) 1fr;gap:1rem}
  .measure{gap:4%}
- .docs h1{font-size:1.5rem}
  .overview{grid-template-columns:28% minmax(0,1fr)}
  .strip{bottom:0;left:0;width:100%;justify-content:center}
  .big:not(.still0) .lens{bottom:3.2rem}
@@ -372,11 +370,12 @@ pre .comment{color:#b4ceb3}
 
 /* 一覧では操作と担当を分け、制作後の改修も同じ列にそろえる。 */
 .summary p{line-height:1.74;margin-bottom:.68rem;text-wrap:balance}
-.roles{display:grid;grid-template-columns:minmax(4em,max-content) minmax(0,1fr);align-items:baseline;gap:.23rem 1rem;line-height:1.65;color:var(--text);font-size:.93rem;margin:0 0 .68rem}
+.roles{display:grid;gap:.15rem;line-height:1.65;color:var(--text);font-size:.93rem;margin:0}
+.roles>div{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline;gap:.16rem 1rem}
 .roles dt{font-weight:650;color:var(--ink);font-size:.91rem}
 .roles dd{line-break:strict;word-break:auto-phrase}
 @media(max-width:77rem){.roles{font-size:.89rem;gap:.16rem .74rem}.roles dt{font-size:.88rem}.summary p{margin-bottom:.52rem}}
-@media(max-width:25rem){.roles{column-gap:.63rem;font-size:.86rem}.roles dt{font-size:.85rem}}
+@media(max-width:25rem){.roles{font-size:.86rem}.roles>div{column-gap:.63rem}.roles dt{font-size:.85rem}}
 @media(max-width:22.5rem){.roles dd{word-break:normal;text-wrap:balance}}
 /* 再生区間の棒と成功時刻を共通の90秒軸に配置する。 */
 #story.replay h2{margin:.55rem 0 .72rem}
@@ -386,28 +385,70 @@ pre .comment{color:#b4ceb3}
 .timeline{font-size:.88rem;line-height:1.45;margin-top:1rem;font-variant-numeric:tabular-nums;container-type:inline-size}
 .timeline figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;margin-bottom:.52rem;font-weight:600}
 .timeline figcaption span{font-size:.82rem;color:#c8c6c0;font-weight:400}
-.timeplot{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:.16rem .28rem;align-items:center;padding-right:.55rem}
+.timeplot{display:grid;grid-template-columns:4.65em minmax(0,1fr);gap:.16rem .28rem;align-items:center;padding-right:.55rem}
 .timeplot .series{font-size:.855rem;line-height:1.78}
 .timeaxis,.times{position:relative;grid-column:2;height:1.41em;font-size:.836rem;color:#d5d4d0;white-space:nowrap}
 .timeaxis span,.times span{position:absolute;transform:translateX(-50%)}
 .timeaxis span:first-child{left:0;transform:none}
 .timeaxis span:last-child{right:0;transform:none}
-.times b{font-weight:400;color:#c8c6c0}
+.timeplot .seconds{font-size:.79rem;color:#c8c6c0;white-space:nowrap}
 .times span{color:var(--warm)}
 .timebar{position:relative;height:.58rem;background:#4a4a47}
 .timebar span{position:absolute;inset-block:0}
 .timebar.old span{right:0;background:#dad9d3}
 .timebar.selected span{background:var(--warm)}
 .timebar.selected i{position:absolute;left:60%;width:2px;top:-2px;bottom:-2px;transform:translateX(-1px);background:white}
-.times b i{display:none;font-style:normal}
-.times span i{font-style:normal}
-@container (max-width:22rem){
- .timeplot{grid-template-columns:3.25em minmax(0,1fr);padding-right:.5rem}
+@container (max-width:24rem){
+ .timeplot{padding-right:.5rem}
  .timeaxis,.times{font-size:.835rem}
- .times b i{display:inline}
- .times span i{display:none}
 }
 @container (max-width:16.3rem){
- .timeplot{grid-template-columns:3.12em minmax(0,1fr)}
  .timeaxis,.times{font-size:.79rem}
+}
+
+/* 一覧では成果を短く、計測条件は各作品の検証記録にまとめる。 */
+.summary p.result{display:flex;max-width:100%;align-items:baseline;flex-wrap:wrap;gap:.15rem .8rem;font-size:.91rem;line-height:1.62;letter-spacing:0;margin:.42rem 0 .62rem}
+.result b{font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.result span{word-break:auto-phrase}
+@media(min-width:62.51rem){
+ .project{padding-block:clamp(1.45rem,2.65vw,2.32rem)}
+ .shell{padding-top:clamp(2.5rem,4.2vw,4rem)}
+}
+@media(max-width:77rem){
+ .summary p.result{font-size:.88rem;gap:.1rem .65rem}
+}
+@media(max-width:45rem){
+ .roles>div{column-gap:.7rem}
+ .summary p.result{margin:.5rem 0 .4rem}
+}
+@media(max-width:23rem){
+ .summary p.result{font-size:.84rem}
+ .roles>div{column-gap:.52rem}
+}
+
+/* 作品ページに直接来た人にも、プレイ映像とゲームの目的を先に示す。 */
+.game-intro{display:flex;align-items:center;gap:1.32rem;padding:.9rem 0;border-bottom:1px solid var(--thin)}
+.game-intro h1{font-size:1.24rem}
+.game-intro p{font-size:.98rem;color:#e1dfdb;line-height:1.62;margin-top:.2rem;word-break:auto-phrase;text-wrap:pretty}
+.preview{position:relative;display:block;width:7.8rem;aspect-ratio:16/9;flex:none}
+.preview img{position:absolute;inset:0;height:100%;object-position:center 18%}
+.preview span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;background:#141414bf;color:white;width:1.98rem;height:1.98rem;border-radius:50%}
+.preview svg{width:.9rem;height:.9rem;margin-left:.12rem}
+.preview:hover span{background:#141414}
+@media(min-width:51.01rem){
+ .workhead{padding:1.02rem 0 .85rem}
+ .theatre{padding:1.3rem 0}
+ .scenes button{padding:1rem 0 1.12rem}
+}
+@media(max-width:51rem){
+ .game-intro{gap:.87rem;padding:.85rem 0}
+ .game-intro h1{font-size:1.08rem}
+ .game-intro p{font-size:.9rem}
+ .preview{width:clamp(5.5rem,28%,7rem)}
+}
+@media(max-width:25rem){
+ .game-intro{gap:.7rem}
+ .game-intro p{font-size:.87rem;line-height:1.52}
+ .preview{width:28%;min-height:3.1rem}
+ .preview span{width:1.66rem;height:1.66rem}
 }

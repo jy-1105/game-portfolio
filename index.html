@@ -10,7 +10,7 @@
   <link rel="icon" href="pad.svg" type="image/svg+xml">
 <meta name="description" content="ゲームプログラマーを志望する東海大学の沈 周用です。カップ型デバイスを使う卒業研究と、チームで制作したVRゲームの操作やUIを紹介します。">
 <title>沈 周用 ｜ ゲーム制作ポートフォリオ</title>
-<link rel="stylesheet" href="style.css?v=7f440d0979">
+<link rel="stylesheet" href="style.css?v=0a3ff73f">
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -36,7 +36,7 @@
       <strong>ゲームプログラマー志望</strong>
       <p>東海大学 情報理工学部<br>情報メディア学科<br><span>2027年卒業予定</span></p>
     </div>
-    <p class="bio">プレイヤーの手の動きや視線に着目し、操作とUIを設計しています。</p>
+    <p class="bio">プレイヤーの手の動きや視線に着目し、<span class="nowrap">操作とUIを</span><span class="nowrap">設計・実装しています。</span></p>
     <div class="p-links">
       <button type="button" class="tlink" data-profile>プロフィール</button>
       <a href="https://github.com/jy-1105/game-portfolio" target="_blank" rel="noopener" class="gh"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
@@ -48,7 +48,7 @@
     <footer class="homefoot"><span lang="en">© Sim Juyong</span><button class="tlink" data-info>制作環境・クレジット</button></footer>
   </div>
 <noscript><p>作品の詳細や動画を見るには、JavaScriptを有効にしてください。</p>
- <p><a href="docs/cup.pdf">こぼさない一歩　作品説明書</a>　<a href="docs/sushi.pdf">VR寿司弾丸　作品説明書</a></p></noscript>
+ <p><a href="docs/cup.pdf?v=2721b34d">こぼさない一歩　作品説明書</a>　<a href="docs/sushi.pdf?v=329e43c7">VR寿司弾丸　作品説明書</a></p></noscript>
 </main>
 <main id="work" hidden></main>
 <dialog id="modal" aria-labelledby="dialog-title">
@@ -79,7 +79,7 @@
   "links": {
     "cup": {
       "zip": "Kobosanai-Ippo-SelectedSource.zip",
-      "pdf": "docs/cup.pdf?v=9d61eb36",
+      "pdf": "docs/cup.pdf?v=2721b34d",
       "mp4": "media/cup.mp4?v=20261215d",
       "exe": "https://github.com/jy-1105/game-portfolio/releases/download/cup-windows-2026-12-27/Kobosanai-Ippo-Windows-x64.zip",
       "git": "https://github.com/jy-1105/game-portfolio/tree/main/source/cup",
@@ -87,11 +87,10 @@
     },
     "sushi": {
       "zip": "VR-Sushi-Dangan-SelectedSource.zip",
-      "pdf": "docs/sushi.pdf?v=decf5b8a",
+      "pdf": "docs/sushi.pdf?v=329e43c7",
       "mp4": "media/sushi.mp4",
-      "exe": "https://github.com/jy-1105/game-portfolio/releases/download/sushi-windows-2027-01-02/VR-Sushi-Dangan-Windows-x64.zip",
       "git": "https://github.com/jy-1105/game-portfolio/tree/main/source/sushi",
-      "sourceZip": "docs/VR-Sushi-Dangan-SelectedSource.zip?v=5570cce0"
+      "sourceZip": "docs/VR-Sushi-Dangan-SelectedSource.zip?v=704120bf"
     }
   },
   "files": {
@@ -104,11 +103,11 @@
         "version": "2bece2688c"
       },
       {
-        "path": "source/cup/Assets/Scripts/Gameplay/Cup/CupCorrectionJudge.cs",
-        "name": "CupCorrectionJudge.cs",
-        "line": 307,
-        "desc": "カップの立て直しと時間切れを判定",
-        "version": "fc9c9523c5"
+        "path": "source/cup/Assets/Scripts/Audio/BackgroundMusicController.cs",
+        "name": "BackgroundMusicController.cs",
+        "line": 79,
+        "desc": "ステージの初期化時にプレイ用とクリア用のBGMを読み込む",
+        "version": "5e6f8a50a7"
       },
       {
         "path": "source/cup/Assets/Scripts/Gameplay/Cup/Keyboard/SteerBalance.cs",
@@ -125,34 +124,34 @@
         "version": "ebb14d842d"
       },
       {
-        "path": "source/cup/Assets/Scripts/Audio/BackgroundMusicController.cs",
-        "name": "BackgroundMusicController.cs",
-        "line": 79,
-        "desc": "ステージの初期化時にプレイ用とクリア用のBGMを読み込む",
-        "version": "5e6f8a50a7"
-      },
-      {
         "path": "source/cup/Assets/Scripts/CorridorChoicesGameBridge.cs",
         "name": "CorridorChoicesGameBridge.cs",
         "line": 431,
         "desc": "給水器の手前で受け付けた旋回入力を給水後に一度だけ実行",
         "version": "cdca9014b1"
+      },
+      {
+        "path": "source/cup/Assets/Scripts/Gameplay/Cup/CupCorrectionJudge.cs",
+        "name": "CupCorrectionJudge.cs",
+        "line": 307,
+        "desc": "カップの立て直しと時間切れを判定",
+        "version": "fc9c9523c5"
       }
     ],
     "sushi": [
       {
         "path": "source/sushi/Assets/_Project/Scripts/Managers/HighlightSelector.cs",
         "name": "HighlightSelector.cs",
-        "line": 61,
-        "desc": "新しい場面の記録に成功してから、元の場面と入れ替える",
+        "line": 128,
+        "desc": "優先度と時間の重なりから、残す場面を最大3つ選ぶ",
         "version": "d73a8f4686"
       },
       {
-        "path": "source/sushi/Assets/_Project/Scripts/Managers/HighlightClip.cs",
-        "name": "HighlightClip.cs",
-        "line": 56,
-        "desc": "画像の追加に失敗したら、増やした参照数を元に戻す",
-        "version": "387abe7175"
+        "path": "source/sushi/Assets/_Project/Scripts/Managers/ReplayRingBuffer.cs",
+        "name": "ReplayRingBuffer.cs",
+        "line": 41,
+        "desc": "成功する前の3秒間を残すため、直近15枚を順に更新する",
+        "version": "8bfb39fe7d"
       },
       {
         "path": "source/sushi/Assets/_Project/Scripts/Gameplay/SushiThrowable.cs",
@@ -162,11 +161,11 @@
         "version": "6a2079be1b"
       },
       {
-        "path": "source/sushi/Assets/_Project/Scripts/Managers/ReplayRingBuffer.cs",
-        "name": "ReplayRingBuffer.cs",
-        "line": 41,
-        "desc": "成功する前の3秒間を残すため、直近15枚を順に更新する",
-        "version": "8bfb39fe7d"
+        "path": "source/sushi/Assets/_Project/Scripts/Managers/HighlightClip.cs",
+        "name": "HighlightClip.cs",
+        "line": 56,
+        "desc": "画像の追加に失敗したら、増やした参照数を元に戻す",
+        "version": "387abe7175"
       },
       {
         "path": "source/sushi/Assets/_Project/Scripts/Managers/ReplayFramePool.cs",
@@ -281,6 +280,6 @@
     "Tests": "source/sushi/Performance/Replay_Tests.csv"
   }
 }</script>
-<script src="app.js?v=b97e66850a" defer></script>
+<script src="app.js?v=b4c4a111" defer></script>
 </body>
 </html>
