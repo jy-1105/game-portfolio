@@ -156,7 +156,7 @@ function setup(k){
  pop(p.title,"dtext",`<h3>Windows x64 版</h3>
  ${k==="sushi"?`<p>SteamVR対応のヘッドセットとコントローラー2台が必要です。</p>
  <p>ZIPファイルをすべて展開し、機器を接続してSteamVRを起動してから <code>${p.filename}</code> を実行してください。</p>
- <p class="fine">2027年1月2日版。ハイライトリプレイに対応しています。</p>`:`<p>ZIPファイルを展開し、フォルダー内の <code>${p.filename}</code> を実行してください。</p>
+ <p class="fine">2027年1月2日版。ハイライトリプレイに対応しています。<br>非VR環境で自動検証を行いました。VR実機での動作は未確認です。</p>`:`<p>ZIPファイルを展開し、フォルダー内の <code>${p.filename}</code> を実行してください。</p>
  <p>専用カップがない場合は「スタート」で「チュートリアル」を開き、「持ち方の調整」で「キーボード操作」を選びます。</p>
  <dl class="record"><div><dt>方向キー</dt><dd>カップを傾けてバランスを取る</dd></div><div><dt>A / D</dt><dd>左折 / 右折</dd></div><div><dt>Esc</dt><dd>一時停止</dd></div></dl>`}
  <a class="download" href="${links[k].exe}">${ic('download')}ダウンロード（ZIP・${p.size} MB）</a>`);
