@@ -1,6 +1,6 @@
 # こぼさない一歩 ｜ 主要ソースコード
 
-[作品紹介](https://jy-1105.github.io/game-portfolio/#cup-tech)　／　[作品説明書（全7ページ）](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=2721b34d)　／　[主要ソースをダウンロード（C# 12ファイル・ZIP）](https://jy-1105.github.io/game-portfolio/docs/Kobosanai-Ippo-SelectedSource.zip)
+[作品紹介](https://jy-1105.github.io/game-portfolio/#cup-tech)　／　[作品説明書（全7ページ）](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=461fd46c)　／　[主要ソースをダウンロード（C# 12ファイル・ZIP）](https://jy-1105.github.io/game-portfolio/docs/Kobosanai-Ippo-SelectedSource.zip)
 
 振動するカップ型デバイスを傾け、画面のカップを立て直しながら水を運ぶゲームです。キーボードのみでも操作可能です。
 
@@ -12,10 +12,10 @@ BGMの事前読み込みで、自宅ステージの操作開始前後の最大�
 
 | 作品説明書 | 実装 | コード |
 | --- | --- | --- |
-| [4ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=2721b34d#page=4) | 持ち方に合わせて前後・左右の軸を求める | [CupGripCalibration.cs](Assets/Scripts/Device/CupGripCalibration.cs#L46-L49) |
-| [5ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=2721b34d#page=5) | 手の震えと水の流れを表す振動を合成する | [CupDeviceController.ino](Firmware/CupDeviceController/CupDeviceController.ino#L328-L342)（参考・ZIP対象外） |
-| [6ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=2721b34d#page=6) | 反対のキーで傾きを抑え、水平を保った時間を判定する | [SteerBalance.cs](Assets/Scripts/Gameplay/Cup/Keyboard/SteerBalance.cs#L102-L151) |
-| [7ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=2721b34d#page=7) | プレイ用とクリア用のBGMを事前に読み込む | [BackgroundMusicController.cs](Assets/Scripts/Audio/BackgroundMusicController.cs#L79-L80) |
+| [4ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=461fd46c#page=4) | 持ち方に合わせて前後・左右の軸を求める | [CupGripCalibration.cs](Assets/Scripts/Device/CupGripCalibration.cs#L46-L49) |
+| [5ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=461fd46c#page=5) | 手の震えと水の流れを表す振動を合成する | [CupDeviceController.ino](Firmware/CupDeviceController/CupDeviceController.ino#L328-L342)（参考・ZIP対象外） |
+| [6ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=461fd46c#page=6) | 反対のキーで傾きを抑え、水平を保った時間を判定する | [SteerBalance.cs](Assets/Scripts/Gameplay/Cup/Keyboard/SteerBalance.cs#L102-L151) |
+| [7ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=461fd46c#page=7) | プレイ用とクリア用のBGMを事前に読み込む | [BackgroundMusicController.cs](Assets/Scripts/Audio/BackgroundMusicController.cs#L79-L80) |
 
 ## 提出版の抜粋
 
@@ -24,6 +24,8 @@ BGMの事前読み込みで、自宅ステージの操作開始前後の最大�
 ## 1. 持ち方に合わせた入力補正
 
 センサーの向きは、カップの持ち方によって変わります。センサーの軸をそのまま使うと、前に傾けたつもりでも横に傾くことがあります。そこで、プレイの前に「水平に持つ」「前に傾ける」「水平に戻す」の三つの姿勢を測り、プレイヤーから見た右・前・上の軸を求めます。
+
+実物のカップを5通りの持ち方でそれぞれ5方向に傾け、全25通りで画面の判定方向が実際に傾けた方向と一致することを確認しました。実機で確認したのは方向のみです。説明書4ページの20°は模擬入力の設定値です。
 
 - **基準軸の計算** — `TryCreate` は、水平時の重力の向きを「上」とします。前に傾けた姿勢との差から前後の向きを取り出し、外積で「右」と「前」を求めます。傾きが小さすぎて前の向きが決まらない場合や、大きすぎる場合は失敗を返します。
 - **傾きの計算** — `MeasureTilt` は、加速度をこの三つの軸に投影し、前後と左右の傾き（度）を返します。

@@ -1,6 +1,6 @@
 # VR寿司弾丸
 
-東海大学　沈 周用　／　[作品説明書 v3.2](https://jy-1105.github.io/game-portfolio/docs/sushi.pdf?v=329e43c7) の付属資料
+東海大学　沈 周用　／　[作品説明書 v3.2](https://jy-1105.github.io/game-portfolio/docs/sushi.pdf?v=a14c13e4) の付属資料
 
 注文に合わせて寿司を握り、カウンター越しに投げて届ける90秒のVRゲームです。
 
@@ -14,20 +14,25 @@
 
 | ファイル | 内容 |
 |---|---|
-| [プレイ動画（57秒）](https://jy-1105.github.io/game-portfolio/media/sushi.mp4) | 寿司を握って客に届けるまでの流れ |
-| [VR-Sushi-Dangan-SelectedSource.zip](https://jy-1105.github.io/game-portfolio/docs/VR-Sushi-Dangan-SelectedSource.zip?v=704120bf) | コード閲覧用の抜粋（C# 18ファイル）。最初に読むコードは[同梱の README.md](SelectedSource.md) |
+| [Windows x64版（約146 MB）](https://github.com/jy-1105/game-portfolio/releases/download/sushi-windows-2027-01-02/VR-Sushi-Dangan-Windows-x64.zip) | 2027年1月2日版。ハイライトリプレイに対応 |
+| [プレイ動画（57秒）](https://jy-1105.github.io/game-portfolio/media/sushi.mp4) | 2026年12月15日版。ハイライト導入前のプレイ映像 |
+| [VR-Sushi-Dangan-SelectedSource.zip](https://jy-1105.github.io/game-portfolio/docs/VR-Sushi-Dangan-SelectedSource.zip?v=1dbad05f) | コード閲覧用の抜粋（C# 18ファイル）。最初に読むコードは[同梱の README.md](SelectedSource.md) |
 | [測定結果と自動検証](Performance/Replay_Results_JP.md) | リプレイの記録性能と自動検証の結果 |
 
 ## 担当範囲
 
-- **制作時の担当**　注文UI・着席処理・提供判定・タイマー
+- **制作時の担当**　客の頭上に注文を表示するUIの提案・実装、着席処理、提供判定、タイマー
 - **完成後の個人改修**　2026年9月〜2027年1月（再検証を含む）  
   ハイライトの仕様設計（記録範囲と選定条件）、画像管理の改善、ハイスコア判定の修正
 - **他のメンバーの実装**　寿司を握って投げる操作、録画機能の原型
 
 録画機能を改修し、成功場面を最大3つ選んで発生順に再生できるようにしました。選出時には記録済みの画像を共有し、コピーを省きました。
 
-## 操作方法
+## 起動と操作
+
+1. Windows版のZIPをすべて展開します。
+2. 対応するHMDとコントローラー2台を接続し、SteamVRを起動します。
+3. フォルダー構成を変えずに `New Sushi Master.exe` を起動します。
 
 つかむ操作はトリガーまたはグリップです。つかんだまま腕を振り、離すと投げます。
 一時停止は、VIVEでは左手のメニューボタン、Meta Quest（Touch）では左手のY、Valve Indexでは左手のBです。
@@ -50,20 +55,25 @@
 
 ## 動作確認と制約
 
-[ハイライトの記録性能と例外処理の検証](Performance/Replay_Results_JP.md)
+[旧版の録画処理の改善と現行版の自動検証](Performance/Replay_Results_JP.md)
 
 - 性能測定と自動検証は、提出用と同じゲームコードに検証用の処理を加えた、非VRの開発ビルドで行いました。
 - 一時停止ボタンの初期割り当てがあるのは、上の3機種だけです。
 - プレイの開始直後や終了間際の成功では、ハイライトが5秒より短くなることがあります。
 
-## 生成AIの利用
+## ハイライトの仕様と生成AIの利用
 
-改修コード、検証、資料作成に生成AIを利用しました。
+成功した瞬間だけでなく、狙いを定めて投げる動作も見返せるように、私が記録範囲を成功前3秒・成功後2秒に決めました。場面が重なる場合は優先度の高い方を、同じ優先度なら新しい方を残し、最大3場面を再生する仕様にしました。
+
+ChatGPTで要件を整理し、Claude CodeとUnity MCPを使って、実装コードとテストの生成、自動検証、処理時間の計測を行いました。例えば、同じ優先度の成功が4.9秒差なら後の場面だけ、5秒差なら両方が残ることを非VR環境で確認しました。資料作成にも生成AIを利用しました。
+
+[自動検証の記録（SEL-01・SEL-02）](Performance/Replay_Tests.csv)
 
 ## 使用素材・クレジット
 
 - 寿司の3Dモデル：[GASTRO: Sushi Food Pack FREE by yaro.team](https://assetstore.unity.com/packages/3d/props/food/gastro-sushi-food-pack-free-by-yaro-team-266512)（Unity Asset Store）
-- その他の3Dモデル：チームメンバーが制作
+- 客などの人物の3Dモデル：[Mixamo](https://www.mixamo.com/)（Adobe）
+- その他の3Dモデル：チームで制作
 - 効果音・音声：Veoを使用して生成
 - SteamVR Plugin・OpenVR XR Plugin（Valve Corporation）、Json.NET（James Newton-King）
 - SU3DJPFont／M+ FONTS（M+ FONTS PROJECT）、Liberation Sans、ByteBounce（IgorOvsyannykov）

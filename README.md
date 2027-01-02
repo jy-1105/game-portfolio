@@ -9,14 +9,15 @@
 
 | 作品 | プレイ動画 | 作品説明書 | 公開コード | Windows版 |
 | --- | --- | --- | --- | --- |
-| [こぼさない一歩](https://jy-1105.github.io/game-portfolio/#cup-tech)　個人制作・卒業研究 | [1分43秒](https://jy-1105.github.io/game-portfolio/media/cup.mp4?v=20261215d) | [PDF・7ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=2721b34d) | [主要コードとファームウェア](source/cup/)・[C# 12件のZIP](https://jy-1105.github.io/game-portfolio/docs/Kobosanai-Ippo-SelectedSource.zip) | [x64 ZIP・約256 MB](https://github.com/jy-1105/game-portfolio/releases/download/cup-windows-2026-12-27/Kobosanai-Ippo-Windows-x64.zip) |
-| [VR寿司弾丸](https://jy-1105.github.io/game-portfolio/#sushi-tech)　3名でのチーム制作 | [57秒](https://jy-1105.github.io/game-portfolio/media/sushi.mp4) | [PDF v3.2・7ページ](https://jy-1105.github.io/game-portfolio/docs/sushi.pdf?v=329e43c7) | [主要コード](source/sushi/)・[C# 18件のZIP](https://jy-1105.github.io/game-portfolio/docs/VR-Sushi-Dangan-SelectedSource.zip?v=704120bf) | 配布休止中 |
+| [こぼさない一歩](https://jy-1105.github.io/game-portfolio/#cup-tech)　個人制作・卒業研究 | [1分43秒](https://jy-1105.github.io/game-portfolio/media/cup.mp4?v=20261215d) | [PDF・7ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=461fd46c) | [主要コードとファームウェア](source/cup/)・[C# 12件のZIP](https://jy-1105.github.io/game-portfolio/docs/Kobosanai-Ippo-SelectedSource.zip) | [x64 ZIP・約256 MB](https://github.com/jy-1105/game-portfolio/releases/download/cup-windows-2026-12-27/Kobosanai-Ippo-Windows-x64.zip) |
+| [VR寿司弾丸](https://jy-1105.github.io/game-portfolio/#sushi-tech)　3名でのチーム制作 | [57秒](https://jy-1105.github.io/game-portfolio/media/sushi.mp4) | [PDF v3.2・7ページ](https://jy-1105.github.io/game-portfolio/docs/sushi.pdf?v=a14c13e4) | [主要コード](source/sushi/)・[C# 18件のZIP](https://jy-1105.github.io/game-portfolio/docs/VR-Sushi-Dangan-SelectedSource.zip?v=1dbad05f) | [x64 ZIP・約146 MB](https://github.com/jy-1105/game-portfolio/releases/download/sushi-windows-2027-01-02/VR-Sushi-Dangan-Windows-x64.zip) |
 
-### こぼさない一歩の起動方法（Windows）
+### Windows版の起動方法
 
 ZIPファイルをすべて展開し、フォルダー内の実行ファイルを開いてください。実行ファイルと同梱のデータは同じフォルダー構成のままお使いください。
 
 - **こぼさない一歩**　`Kobosanai-Ippo.exe` を起動します。専用デバイスがない場合は「スタート」→「チュートリアル」→「持ち方の調整」→「キーボード操作」を選んでください。方向キーでカップの傾きを調整し、A・Dキーで左右に曲がります。専用カップを使ったプレイの様子は、[プレイ動画（1分43秒）](https://jy-1105.github.io/game-portfolio/media/cup.mp4?v=20261215d)でご覧いただけます。
+- **VR寿司弾丸**　対応HMDとコントローラー2台を接続し、SteamVRを起動してから `New Sushi Master.exe` を開きます。1月2日版はハイライトに対応しています。動画は導入前のものです。
 
 ### こぼさない一歩
 
@@ -31,9 +32,9 @@ ZIPファイルをすべて展開し、フォルダー内の実行ファイル�
 
 ### VR寿司弾丸
 
-客の頭上に注文を表示するUIを提案・実装し、客の着席、提供判定、ゲーム全体と注文ごとのタイマーを担当しました。完成後の個人改修（2026年9月〜2027年1月、再検証を含む）では、ほかのメンバーが実装した録画機能に、成功場面を最大3つ選んで発生順に再生する仕組みを加えました。
+客の頭上に注文を表示するUIを提案・実装し、客の着席、提供判定、ゲーム全体と注文ごとのタイマーを担当しました。完成後の個人改修（2026年9月〜2027年1月、再検証を含む）では、他のメンバーが実装した録画機能に、成功場面を最大3つ選んで発生順に再生する仕組みを加えました。
 
-- [担当範囲・使用素材・動作確認](source/sushi/README.md)　／　[主要コード18ファイルの読みどころ](source/sushi/SelectedSource.md)
+- [担当範囲・生成AIの利用・使用素材](source/sushi/README.md)　／　[主要コード18ファイルの読みどころ](source/sushi/SelectedSource.md)
 - [成功前3秒分を保持するリングバッファ](source/sushi/Assets/_Project/Scripts/Managers/ReplayRingBuffer.cs#L41)　／　[優先度と時間の重なりによる場面の選定](source/sushi/Assets/_Project/Scripts/Managers/HighlightSelector.cs#L128)
 - [記録に失敗しても元の場面を残す処理](source/sushi/Assets/_Project/Scripts/Managers/HighlightSelector.cs#L61-L76)　／　[画像の追加に失敗したときの参照数の復元](source/sushi/Assets/_Project/Scripts/Managers/HighlightClip.cs#L56)　／　[参照数が0になった画像の再利用](source/sushi/Assets/_Project/Scripts/Managers/ReplayFramePool.cs#L29)
 - [頭上の注文パネルの追従](source/sushi/Assets/_Project/Scripts/Customer/HeadUIFollower.cs#L37)　／　[寿司1貫につき一度だけの提供判定](source/sushi/Assets/_Project/Scripts/Gameplay/SushiThrowable.cs#L177)

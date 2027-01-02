@@ -5,7 +5,7 @@ const projects={
 cup:{title:"こぼさない一歩",label:"卒業研究　個人制作",date:"2026年6月〜12月",cover:"cup",coverAlt:"実物のカップを傾け、病院の廊下で水を運ぶ様子",tech:"Unity / C# / Arduino",time:"1:43",size:"256",filename:"Kobosanai-Ippo.exe",env:"キーボードのみでも操作可能",
 intro:"振動するカップを傾け、<span class=nowrap>水をこぼさずに</span>ゴールを目指します。",
 roles:[["担当","企画・デバイス製作・ゲーム全体の実装"]],
-result:'<span>BGMの先読み（自宅・操作開始時）</span><span>最大フレーム時間 <b>92.4 → 8.2 ms</b></span>',
+result:'<span>BGMの事前読み込み（自宅）</span><span>最大フレーム時間 <b>92.4 → 8.2 ms</b></span>',
 credits:[["担当","企画、カップ型デバイスの製作、マイコン制御、ゲーム全体の実装。室内の3Dモデルと水のシェーダーには既存素材を使用しました。"],["開発環境","Unity 2022.3（C#）、Arduino（C/C++）、ATOM Matrix、Wi-Fi・UDP通信"]],
 chapters:[[0,"振動の強さ"],[24,"持ち方の調整"],[31,"水を運ぶ"],[80,"水の補給"],[91,"リザルト"]],
 scenes:[
@@ -14,15 +14,15 @@ scenes:[
 {tag:"キー操作",title:"反対のキーで<br>傾く勢いを抑える",pictures:["c-006","c-007","c-008"],steps:["左キーで戻す","右キーで止める","水平に保つ"],alt:"方向キーを切り替えながらカップを支える様子",text:"キーを離した後も慣性でカップが傾きます。水平に近づいたら反対のキーを押し、行き過ぎないように調整します。",note:"方向キーを切り替えながら、水平から11°以内で操作した時間を1秒分ためると成功です。",sample:"SteerBalance.cs",page:6},
 {tag:"壁際の表示",title:"壁に近づいても<br>手とカップが見える",pictures:["c-009","c-010"],steps:["修正前","修正後"],start:1,alt:"病院の壁に近づいたときの表示を比較",text:"病院の壁際では、カメラとカップの間に壁が入り込んでいました。シェーダーで手とカップの描画深度を調整し、位置や大きさを変えずに表示します。",note:"水の揺れは実際の位置から計算します。自動検証で、手・水面・カップの縁の計5点がすべて表示されることを確認しました。",page:7}
 ]},
-sushi:{title:"VR寿司弾丸",label:"チーム制作　3名",date:"2025年12月・約1か月",cover:"sushi-throw",tech:"Unity / C# / SteamVR",time:"0:57",env:"VR機器必須",
+sushi:{title:"VR寿司弾丸",label:"チーム制作　3名",date:"2025年12月・約1か月",cover:"sushi-throw",tech:"Unity / C# / SteamVR",time:"0:57",size:"146",filename:"New Sushi Master.exe",env:"VR機器必須",
 intro:"握った寿司を投げて届ける90秒間のVRゲームです。",
 roles:[["担当","注文UI・着席処理・提供判定・タイマー"],["完成後の個人改修","2026年9月〜2027年1月"]],
 result:'<span>リプレイを改良</span><span>最後の25秒 → <b>成功場面を最大3つ自動選出</b></span>',
-credits:[["制作時の担当","注文UI、着席処理、提供判定、ゲーム全体と注文ごとのタイマー。寿司を握って投げる操作は別のメンバーが実装しました。"],["完成後の個人改修","2026年9月〜2027年1月（再検証を含む）。別のメンバーが実装した録画機能にハイライトの自動選出と画像の再利用を加え、ハイスコア判定を修正しました。"],["開発環境","Unity 2022.3（C#）、SteamVR Plugin（OpenVR）"]],
+credits:[["制作時の担当","客の頭上に注文を表示するUIの提案・実装、着席処理、提供判定、ゲーム全体と注文ごとのタイマー。寿司を握って投げる操作は他のメンバーが実装しました。"],["完成後の個人改修","2026年9月〜2027年1月（再検証を含む）。他のメンバーが実装した録画機能をもとに、ハイライトの記録範囲と選定条件を決めました。画像管理とハイスコア判定も見直しました。"],["開発環境","Unity 2022.3（C#）、SteamVR Plugin（OpenVR）"]],
 chapters:[[0,"遊び方"],[15,"注文の表示"],[21,"寿司を届ける"],[27,"クレーマー対応"],[43,"リザルト"]],
 scenes:[
-{tag:"リプレイ",timeline:true,title:"投げる前の動作も<br>ハイライトに残す",pictures:["s-012","s-013","s-014"],steps:["提供前","提供成功","提供後"],start:0,alt:"模擬入力を使って記録した成功前後の画像",text:"従来は最後の25秒しか見返せませんでした。成功前の3秒をリングバッファに残し、直後の2秒を加えて最大3場面を発生順に再生します。",note:"成功時刻の差が5秒未満なら、優先度の高い場面を残します。優先度が同じなら、後の場面を選びます。",sample:"HighlightSelector.cs",line:128,page:6},
 {tag:"注文の表示",title:"客を見ながら<br>注文を確認できる",pictures:["sushi-throw"],alt:"客の頭上にマグロの注文と残り時間が表示されている場面",text:"誰に何を届けるかがひと目で分かるよう、客の頭上に注文の品を表示する方法を提案し、実装しました。",note:"着席すると注文が始まり、頭上のゲージが残り時間に応じて緑、黄、赤と変わります。",sample:"HeadUIFollower.cs",sec:15,page:4},
+{tag:"リプレイ",timeline:true,title:"投げる前の動作も<br>ハイライトに残す",pictures:["s-012","s-013","s-014"],steps:["提供前","提供成功","提供後"],start:0,alt:"模擬入力を使って記録した成功前後の画像",text:"従来は最後の25秒しか見返せませんでした。成功前の3秒をリングバッファに残し、直後の2秒を加えて最大3場面を発生順に再生します。",note:"成功時刻の差が5秒未満なら、優先度の高い場面を残します。優先度が同じなら、後の場面を選びます。",sample:"HighlightSelector.cs",line:128,page:6},
 {tag:"提供判定",title:"間違えても、<br>時間内なら届け直せる",pictures:["s-009","s-010","s-011"],steps:["卵を投げる","誤配で減点","注文を維持"],alt:"サーモンの注文に対して卵を渡したときの判定",text:"注文どおりなら100点加算し、間違えると10点減点します。誤配しても注文は残り、最初の注文から15秒以内なら届け直せます。",note:"同じ寿司が再び当たっても、得点が変わるのは1貫につき一度だけです。",sample:"SushiThrowable.cs",page:5,sec:21},
 {tag:"得点の確定",title:"減点を先に反映し、<br>誤った記録を防ぐ",pictures:["s-005"],alt:"プレイ結果とハイスコアの表示例",text:"同じフレームで減点より先に加点すると、減点前の得点が最高記録として残ることがありました。提供時刻までに確定した減点を反映してから、正解分を加算します。",note:"得点と選んだリプレイは、PlayResultにまとめて結果画面に渡します。",sample:"ScoreManager.cs",page:3,sec:43}
 ]}};
@@ -57,18 +57,20 @@ function overview(k){
 }
 $("#projects").innerHTML=Object.keys(projects).map(overview).join('');
 function records(k){
- if(k==="cup")return `<details open class="report"><summary>BGMの先読みで操作開始時の停止を改善</summary>
+ if(k==="cup")return `<details open class="report"><summary>BGMの事前読み込みで操作開始時の停止を改善</summary>
  <div class="measure"><div><p>Unity Profilerで、初回再生時のデコードがメインスレッドを占有していることを確認しました。ステージの読み込み中に、プレイ用とクリア用のBGMをバックグラウンドでデコードするように変更しました。</p><div class="line-links">${seeCode("BackgroundMusicController.cs")}${pdf(k,7)}</div></div>
  <div><table><caption>操作開始前後の最大フレーム時間</caption><thead><tr><th>ステージ</th><th>変更前</th><th>変更後</th></tr></thead><tbody><tr><td>自宅</td><td>92.4 ms</td><td>8.2 ms</td></tr><tr><td>病院</td><td>110.1 ms</td><td>9.4 ms</td></tr></tbody></table><p class="fine">Windows開発ビルド、模擬入力。操作開始の0.1秒前から0.5秒後までの最長フレームを各3回測定し、中央値を比較しました。</p></div></div></details>
- <details class="report"><summary>持ち方による入力方向のずれ（模擬入力）</summary>
- <div class="measure"><div><p>カップを水平に保ったまま90°回し、画面側に20°傾けた場合を想定し、同じ入力を2通りの方法で判定しました。</p>
+ <details class="report"><summary>持ち方に合わせた入力補正（実機・模擬入力）</summary>
+ <div class="measure"><div><p>実物のカップを5通りの持ち方でそれぞれ5方向に傾けました。全25通りで、画面の判定方向が実際に傾けた方向と一致しました。</p>
  <div class="line-links">${seeCode("CupGripCalibration.cs")}${pdf(k,4)}</div></div>
- <div><table><thead><tr><th>判定方法</th><th>入力方向</th><th>判定結果</th></tr></thead><tbody><tr><td>固定軸</td><td>前</td><td>左</td></tr><tr><td>持ち方に合わせて補正</td><td>前</td><td>前</td></tr></tbody></table><p class="fine">センサーの向きと傾ける方向を各5通り組み合わせ、全25通りで補正後の判定が意図した方向を示すことを確認しました。</p></div></div></details>`;
- return `<details open class="report"><summary>リプレイの記録性能と画像の再利用</summary>
- <div class="measure"><div><p>0.2秒ごとにGPU上で画像を縮小し、参照数が0になった画像を再利用します。1枚あたりのメインスレッド処理時間を測定しました。各試行の平均値を求め、3回の中央値を示しています。GPU処理時間は含みません。</p>
- <p class="fine">Windows x64 開発ビルド、非VR、1920 × 1080。再測定のみ音声を無効にしているため、数値の差を性能の変化とはみなしません。</p>
+ <div><table><caption>模擬入力での方向判定</caption><thead><tr><th>判定方法</th><th>入力方向</th><th>判定結果</th></tr></thead><tbody><tr><td>固定軸</td><td>前</td><td>左</td></tr><tr><td>持ち方に合わせて補正</td><td>前</td><td>前</td></tr></tbody></table><p class="fine">表は模擬入力の一例です。カップを水平に90°回し、画面側に20°傾けた場合を想定しました。実機では方向のみを確認しました。</p></div></div></details>`;
+ return `<details open class="report"><summary>録画処理の改善とハイライトの検証</summary>
+ <div class="measure"><div><p>録画のたびに画像をGPUからCPUへ読み戻す処理をやめ、GPU上で縮小した画像の保存領域を再利用しました。</p>
+ <p class="fine">2026年12月30日測定・ハイライト導入前。非VRのWindows開発ビルドで、入力なし、0.5秒間隔、各90秒×3回。呼び出し時間は待ち時間を含む各回の平均値の中央値です。</p></div>
+ <div><table><caption>旧版の録画処理（v2.1）</caption><thead><tr><th>項目</th><th>変更前</th><th>変更後</th></tr></thead><tbody><tr><td>1枚の記録</td><td>6.15 ms</td><td>0.04 ms</td></tr><tr><td>保存画像50枚</td><td>791.0 MB</td><td>24.7 MB</td></tr></tbody></table><p class="fine">保存解像度を1920×1080から480×270に変更。時間はメインスレッドのみ、メモリは作業用バッファを除いた値です。</p></div></div>
+ <div class="measure"><div><p>現行版では成功前後を0.2秒間隔で記録します。選ばれた場面が参照している画像は上書きせず、参照数が0になってから再利用します。</p>
  <div class="line-links">${out(repo+'/blob/main/source/sushi/Performance/Replay_Results_JP.md',"検証レポート")}${csvLink("Captures","計測CSV")}${csvLink("Tests","検査CSV")}</div></div>
- <div><table><thead><tr><th>項目</th><th>説明書掲載時</th><th>再測定</th></tr></thead><tbody><tr><td>1枚あたり</td><td>0.019 ms</td><td>0.020 ms</td></tr><tr><td>記録枚数</td><td>434 / 434</td><td>434 / 434</td></tr><tr><td>タイトル復帰後の残存</td><td>0枚</td><td>0枚</td></tr></tbody></table><p class="fine">記録枚数とタイトル復帰後の残存枚数は、各3回とも同じ結果でした。</p></div></div></details>
+ <div><table><caption>現行版の再検証（非VR）</caption><tbody><tr><td>記録枚数（各試行）</td><td>434 / 434枚</td></tr><tr><td>3回プレイ後の残存画像</td><td>0枚</td></tr></tbody></table><p class="fine">Windows開発ビルドで開始後3.0〜89.8秒を3回測定。連続プレイは別の自動検証で確認しました。</p></div></div></details>
  <details class="report"><summary>画像の追加に失敗した場合の処理（例外を意図的に発生）</summary>
  <div class="measure"><div><p>新しい候補は、成功直後の1枚を保存できてから元の場面と入れ替えます。</p>
  <p>テストでは画像を追加する処理で意図的に例外を発生させ、元の場面が残るか、画像の参照数が正しく戻るかを確認しました。</p>
@@ -152,15 +154,18 @@ function setup(k){
  if(!links[k]?.exe)return;
  const p=projects[k];
  pop(p.title,"dtext",`<h3>Windows x64 版</h3>
- <p>ZIPファイルを展開し、フォルダー内の <code>${p.filename}</code> を実行してください。</p>
+ ${k==="sushi"?`<p>SteamVR対応のヘッドセットとコントローラー2台が必要です。</p>
+ <p>ZIPファイルをすべて展開し、機器を接続してSteamVRを起動してから <code>${p.filename}</code> を実行してください。</p>
+ <p class="fine">2027年1月2日版。ハイライトリプレイに対応しています。</p>`:`<p>ZIPファイルを展開し、フォルダー内の <code>${p.filename}</code> を実行してください。</p>
  <p>専用カップがない場合は「スタート」で「チュートリアル」を開き、「持ち方の調整」で「キーボード操作」を選びます。</p>
- <dl class="record"><div><dt>方向キー</dt><dd>カップを傾けてバランスを取る</dd></div><div><dt>A / D</dt><dd>左折 / 右折</dd></div><div><dt>Esc</dt><dd>一時停止</dd></div></dl>
+ <dl class="record"><div><dt>方向キー</dt><dd>カップを傾けてバランスを取る</dd></div><div><dt>A / D</dt><dd>左折 / 右折</dd></div><div><dt>Esc</dt><dd>一時停止</dd></div></dl>`}
  <a class="download" href="${links[k].exe}">${ic('download')}ダウンロード（ZIP・${p.size} MB）</a>`);
 }
 function play(k,pos){
  const p=projects[k],url=links[k].mp4;
  pop(p.title+"　プレイ動画","dvideo",`<video controls playsinline preload="metadata" aria-label="${p.title}" poster="${images[p.cover]}"></video>
  <p id="notice" hidden>動画を読み込めませんでした。接続を確認して、下のリンクからご覧ください。</p>
+ ${k==="sushi"?'<p class="remote fine">ハイライト導入前のプレイ映像です。</p>':''}
  <div class="chapters">${p.chapters.map(([t,n])=>`<button data-seek="${t}"><time>${clip(t)}</time>${n}</button>`).join("")}</div>
  <div class="remote">${out(url+'#t='+pos,"動画を別のタブで開く")}</div>`);
  const v=$("video");
@@ -202,7 +207,7 @@ function profile(){pop("プロフィール","dtext",`<h3>沈 周用　<span clas
  <div><dt>開発ツール</dt><dd>Git、GitHub、Visual Studio、VS Code</dd></div>
  <div><dt>授業・個人学習</dt><dd>C、C++、Python</dd></div></dl>
  <div class="line-links">${out(repo,"GitHubで作品を見る")}</div>`)}
-function info(){pop("制作環境・クレジット","dtext",`<h3>こぼさない一歩</h3>${people('cup')}<p class="fine">生成AIの利用　改善案の検討、コード修正・検証の補助、資料作成</p><h3>VR寿司弾丸</h3>${people('sushi')}<p class="fine">寿司の3Dモデルには「${out("https://assetstore.unity.com/packages/3d/props/food/gastro-sushi-food-pack-free-by-yaro-team-266512","GASTRO: Sushi Food Pack FREE")}」を使用し、その他の3Dモデルはチームで制作しました。<br>生成AIの利用　効果音・音声（Veo）、改修コード、検証、資料作成</p>`)}
+function info(){pop("制作環境・クレジット","dtext",`<h3>こぼさない一歩</h3>${people('cup')}<p class="fine">生成AIの利用　改善案の検討、コード修正・検証の補助、資料作成</p><h3>VR寿司弾丸</h3>${people('sushi')}<p class="fine">寿司の3Dモデルには「${out("https://assetstore.unity.com/packages/3d/props/food/gastro-sushi-food-pack-free-by-yaro-team-266512","GASTRO: Sushi Food Pack FREE")}」を使用し、客などの人物には${out("https://www.mixamo.com/","Mixamo")}のモデルを使用しました。その他の3Dモデルはチームで制作し、効果音・音声はVeoで生成しました。</p><h3>ハイライトの仕様と生成AIの利用</h3><p class="fine">成功前3秒・成功後2秒を記録し、優先度と時間の重なりで最大3場面を選ぶ仕様を私が決めました。ChatGPTで要件を整理し、Claude CodeとUnity MCPでコードとテストを生成して、非VR環境で自動検証と計測を行いました。資料作成にも生成AIを利用しました。</p>`)}
 function route(){
  // 応募書類などで共有した旧ページのリンクにも対応する。
  const hash=location.hash.slice(1);
