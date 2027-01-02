@@ -1,153 +1,236 @@
+
 "use strict";
+const {images,links,files,firmware,repo,csv}=JSON.parse(document.getElementById("archive").textContent);
+const projects={
+cup:{title:"こぼさない一歩",label:"卒業研究　個人制作",date:"2026年6月〜12月",cover:"cup",coverAlt:"実物のカップを傾け、病院の廊下で水を運ぶ様子",tech:"Unity / C# / Arduino",time:"1:43",size:"256",filename:"Kobosanai-Ippo.exe",env:"キーボード対応",
+intro:"振動するカップを傾け、水をこぼさずにゴールを目指します。",
+roles:[["担当","企画・デバイス製作・ゲーム全体の実装"]],
+credits:[["担当","企画、カップ型デバイスの製作、マイコン制御、ゲーム全体の実装。室内の3Dモデルと水のシェーダーには既存素材を使用しました。"],["開発環境","Unity 2022.3（C#）、Arduino（C/C++）、ATOM Matrix、Wi-Fi・UDP通信"]],
+chapters:[[0,"振動の強さ"],[24,"持ち方の調整"],[31,"水を運ぶ"],[80,"水の補給"],[91,"リザルト"]],
+scenes:[
+{tag:"入力補正",title:"持ち方が変わっても、<br>「前」をそろえる",pictures:["grip-1","grip-2","grip-3"],steps:["まっすぐ持つ","前に傾ける","元に戻す"],start:1,grip:true,alt:"ゲーム内の「持ち方の調整」画面",text:"持ち方による方向のずれを防ぐため、最初に画面側へ傾けた方向を「前」として記録します。",note:"内積で前傾時の加速度から鉛直成分を除き、外積で前後・左右の軸を求めます。",sample:"CupGripCalibration.cs",page:4,sec:24},
+{tag:"振動制御",title:"手の震えと水の流れを<br>振動で伝える",pictures:["c-005"],alt:"振動部とセンサーを取り付けたカップ型デバイスの外観と内部",text:"手の震えは低い周波数、水がこぼれる感触は高い周波数で表現しました。二つの振動をマイコンで合成して、手元に伝えます。",note:"強さが上限を超えたときは、二つの振動の比率を保ったまま弱めます。",sample:"CupDeviceController.ino",page:5,sec:0},
+{tag:"キー操作",title:"反対のキーで<br>傾く勢いを抑える",pictures:["c-006","c-007","c-008"],steps:["左キーで戻す","右キーで止める","水平に保つ"],alt:"方向キーを切り替えながらカップを支える様子",text:"キーを離した後も慣性でカップが傾きます。水平に近づいたら反対のキーを押し、行き過ぎないように調整します。",note:"水平から11°以内で操作した時間が、合計1秒に達すると成功です。",sample:"SteerBalance.cs",page:6},
+{tag:"壁際の表示",title:"壁に近づいても<br>手とカップが見える",pictures:["c-009","c-010"],steps:["修正前","修正後"],start:1,alt:"病院の壁に近づいたときの表示を比較",text:"病院の壁際では、カメラとカップの間に壁が入り込んでいました。シェーダーで手とカップの描画深度を調整し、位置や大きさを変えずに表示します。",note:"水の揺れは実際の位置から計算します。自動検証では、手・水面・カップの縁の計5点すべてが見えました。",page:7}
+]},
+sushi:{title:"VR寿司弾丸",label:"チーム制作　3名",date:"2025年12月・約1か月",cover:"sushi-throw",tech:"Unity / C# / SteamVR",time:"0:57",size:"146",filename:"New Sushi Master.exe",env:"VR機器必須",
+intro:"握った寿司を投げて届ける90秒間のVRゲームです。",
+roles:[["担当","注文UI・着席処理・提供判定・タイマー"],["個人改修","ハイライトリプレイ・画像管理"]],
+credits:[["制作時の担当","注文UI、着席処理、提供判定、ゲーム全体と注文ごとのタイマー。寿司を握って投げる操作は別のメンバーが実装しました。"],["個人改修","チーム制作後、他のメンバーが実装した録画機能にハイライト再生を追加し、画像管理とハイスコア判定を見直しました。"],["開発環境","Unity 2022.3（C#）、SteamVR Plugin（OpenVR）"]],
+chapters:[[0,"遊び方"],[15,"注文の表示"],[21,"寿司を届ける"],[27,"クレーマー対応"],[43,"リザルト"]],
+scenes:[
+{tag:"注文の表示",title:"お客さんを見ながら<br>注文を確認できる",pictures:["sushi-throw"],alt:"お客さんの頭上にマグロの注文と残り時間が表示されている場面",text:"誰に何を届けるかがひと目で分かるよう、お客さんの頭上に注文の品を表示する方法を提案し、実装しました。",note:"着席すると注文が始まり、頭上のゲージが残り時間に応じて緑、黄、赤と変わります。",sample:"HeadUIFollower.cs",sec:15,page:4},
+{tag:"提供判定",title:"間違えても、<br>時間内なら届け直せる",pictures:["s-009","s-010","s-011"],steps:["卵を投げる","誤配で減点","注文を維持"],alt:"サーモンの注文に対して卵を渡したときの判定",text:"注文どおりなら100点加算し、間違えると10点減点します。誤配しても注文は残り、最初の注文から15秒以内なら届け直せます。",note:"同じ寿司が再び当たっても、得点が変わるのは1貫につき一度だけです。",sample:"SushiThrowable.cs",page:5,sec:21},
+{tag:"リプレイ",timeline:true,title:"投げる前の動作も<br>ハイライトに残す",pictures:["s-012","s-013","s-014"],steps:["提供前","提供成功","提供後"],start:1,alt:"模擬入力を使って記録した成功前後の画像",text:"従来は最後の25秒しか見返せませんでした。成功前の3秒をリングバッファに残し、直後の2秒を加えて最大3場面を発生順に再生します。",note:"提供や撃退の成功が5秒未満の間隔で続くと、優先度の高い方を残します。同じなら新しい方を選びます。",sample:"HighlightSelector.cs",line:128,page:6},
+{tag:"得点の確定",title:"減点を先に反映し、<br>誤った記録を防ぐ",pictures:["s-005"],alt:"プレイ結果とハイスコアの表示例",text:"同じフレームで減点より先に加点すると、減点前の得点が最高記録として残ることがありました。提供時刻までに確定した減点を反映してから、正解分を加算します。",note:"得点と選んだリプレイは、PlayResultにまとめて結果画面に渡します。",sample:"ScoreManager.cs",page:3,sec:43}
+]}};
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+const ic=n=>`<svg aria-hidden="true"><use href="#${n}"/></svg>`;
+const clip=t=>Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
+const out=(href,text,cls='')=>`<a class="tlink ${cls}" href="${href}" target="_blank" rel="noopener">${text}</a>`;
+const photo=(key,alt,cls="")=>`<img class="${cls}" src="${images[key]}" alt="${alt}" draggable="false">`;
+const pdf=(k,p=0)=>out(links[k].pdf+(p?'#page='+p:''),p?`説明書 ${p}ページ`:'作品説明書<span class="suffix">PDF</span>');
+const launchButton=k=>`<button class="launch" data-win="${k}" aria-label="${projects[k].title} Windows版の起動方法とダウンロード">${ic('download')}Windows版</button>`;
+const movie=(k,sec=0,title="プレイ動画")=>`<button class="mplay" data-play="${k}" data-time="${sec}">${ic("play")}${title}</button>`;
+const csvLink=(key,txt)=>`<a href="${csv[key]}" download="Replay_${key}.csv" class="tlink">${txt}</a>`;
+const allCode=[...files.cup,...files.sushi,firmware];
+const codeFile=name=>allCode.find(f=>f.name===name);
+const seeCode=(name,row,caption)=>`<button class="read" data-src="${name}" data-row="${row||codeFile(name).line}">${ic("code")}<span>${caption||name}</span></button>`;
+const people=k=>`<dl class="record">${projects[k].credits.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>`;
+function overview(k){
+ const p=projects[k];
+ return `<article class="project" aria-labelledby="${k}-title">
+ <div class="still">
+ <button class="poster" data-play="${k}" aria-label="${p.title}のプレイ動画 ${p.time}">${photo(p.cover,p.coverAlt||p.scenes[0].alt,k)}<span class="duration">${ic('play')} ${p.time}</span></button>
+ <div class="env"><span>${p.tech}</span><span>${p.env}</span></div>
+ </div>
+ <div class="summary"><div class="meta">${p.label}</div>
+ <h3 id="${k}-title"><a href="#${k}">${p.title}</a></h3>
+ <p>${p.intro}</p>
+ <dl class="roles">${p.roles.map(([label,value])=>`<dt>${label}</dt><dd>${value}</dd>`).join("")}</dl>
+ <div class="links"><a class="tlink important" href="#${k}">実装の工夫</a>${pdf(k)}<a class="tlink" href="#${k}-source">コード</a>${launchButton(k)}</div></div>
+ </article>`;
+}
+$("#projects").innerHTML=Object.keys(projects).map(overview).join('');
+function records(k){
+ if(k==="cup")return `<details open class="report"><summary>持ち方を変えたときの入力方向</summary>
+ <div class="measure"><div><p>センサーを水平に90°回し、画面側に20°傾ける模擬入力で比較しました。補正後は画面側への傾きを正しく「前」と判定できました。</p>
+ <div class="line-links">${seeCode("CupGripCalibration.cs")}${pdf(k,4)}</div></div>
+ <div><table><thead><tr><th>判定方法</th><th>方向</th><th>方向のずれ</th></tr></thead><tbody><tr><td>固定軸</td><td>左</td><td>90°</td></tr><tr><td>補正あり</td><td>前</td><td>0.01°未満</td></tr></tbody></table><p class="fine">センサーの向きと入力方向を各5通り試し、全25通りで補正後のずれは0.01°未満でした。</p></div></div></details>
+ <details class="report"><summary>BGMの事前読み込みとフレーム時間</summary>
+ <div class="measure"><div><p>Unity Profilerで、初回再生時のデコードがメインスレッドを占有していることを確認しました。ステージの読み込み中に、プレイ用とクリア用のBGMをバックグラウンドでデコードするように変更しました。</p><div class="line-links">${seeCode("BackgroundMusicController.cs")}${pdf(k,7)}</div></div>
+ <div><table><caption>操作開始前後の最大フレーム時間</caption><thead><tr><th>ステージ</th><th>変更前</th><th>変更後</th></tr></thead><tbody><tr><td>自宅</td><td>92.4 ms</td><td>8.2 ms</td></tr><tr><td>病院</td><td>110.1 ms</td><td>9.4 ms</td></tr></tbody></table><p class="fine">Windows開発ビルド、模擬入力。操作開始の0.1秒前から0.5秒後までの最長フレームを各3回測定し、中央値を比較しました。</p></div></div></details>`;
+ return `<details open class="report"><summary>場面の選び方と記録失敗時の処理</summary>
+ <div class="measure"><div><p>終了間際の成功を通常の提供より優先します。新しい候補は、成功直後の1枚を保存できてから元の場面と入れ替えます。</p>
+ <p>画像はGPU上で縮小して共有し、参照数が0になったものだけを再利用します。</p>
+ <div class="line-links">${seeCode("HighlightSelector.cs")}${seeCode("HighlightClip.cs")}</div></div>
+ <div><table><caption>記録失敗時の自動検証（非VR）</caption><thead><tr><th>観測項目</th><th>対策前</th><th>対策後</th></tr></thead><tbody><tr><td>1枚目の失敗後に<br>保持できた場面</td><td>2 / 3</td><td>3 / 3</td></tr><tr><td>20回連続失敗後の<br>未使用画像</td><td>20枚</td><td>0枚</td></tr></tbody></table><p class="fine">元の場面はゲーム終了時、未使用画像は結果画面への移行時に確認しました。</p></div></div></details>
+ <details class="report"><summary>リプレイ記録の処理時間と再測定の条件</summary>
+ <div class="measure"><div><p>0.2秒ごとに画像を記録し、1枚あたりのメインスレッド処理時間を測定しました。各試行の平均値を求め、3回の中央値を示しています。GPU処理時間は含みません。</p>
+ <p class="fine">Windows x64 開発ビルド、非VR、1920 × 1080。再測定のみ音声を無効にしているため、数値の差を性能の変化とはみなしません。</p>
+ <div class="line-links">${out(repo+'/blob/main/source/sushi/Performance/Replay_Results_JP.md',"検証レポート")}${csvLink("Captures","計測CSV")}${csvLink("Tests","検査CSV")}</div></div>
+ <div><table><thead><tr><th>項目</th><th>説明書掲載時</th><th>再測定</th></tr></thead><tbody><tr><td>1枚あたり</td><td>0.019 ms</td><td>0.020 ms</td></tr><tr><td>記録枚数</td><td>434 / 434</td><td>434 / 434</td></tr><tr><td>終了後の残存</td><td>0枚</td><td>0枚</td></tr></tbody></table><p class="fine">記録枚数とタイトル復帰後の残存枚数は、各3回とも同じ結果でした。</p></div></div></details>`;
+}
+function sources(k){
+ const count=files[k].length;
+ const row=f=>`<button class="file" data-src="${f.name}" data-row="${f.line}"><b>${f.name}</b><span>${f.desc}</span></button>`;
+ return `<section class="section source" id="${k}-source"><div class="source-head"><h2>ソースコード</h2><div class="line-links"><a class="tlink" href="${links[k].sourceZip}" download="${links[k].zip}">C# ${k==='cup'?12:18}ファイルを保存（ZIP）</a>${out(links[k].git,"README・担当範囲")}</div></div>
+ ${files[k].slice(0,3).map(row).join('')}
+ <details class="more"><summary><span class="expand">ほかの${count-3}ファイルを表示</span><span class="fold">一覧を閉じる</span></summary>${files[k].slice(3).map(row).join('')}</details>
+ ${k==="cup"?`<div class="additional"><span>デバイス側のコード<span class="nowrap">（ZIPの収録対象外）</span></span>${seeCode(firmware.name)}</div>`:""}</section>`;
+}
+let currentGame="",sceneNo=0,pictureNo=0;
+function showWork(k){
+ const p=projects[k],other=k==="cup"?"sushi":"cup";
+ $("#work").innerHTML=`<section class="dark"><div class="frame">
+ <header class="workhead"><a class="by" href="#works"><b>沈 周用</b><span>ゲームプログラマー志望</span></a>
+ <nav aria-label="作品一覧と詳細"><a href="#works">作品一覧</a><a href="#cup" ${k==='cup'?'aria-current="page"':''}>こぼさない一歩</a><a href="#sushi" ${k==='sushi'?'aria-current="page"':''}>VR寿司弾丸</a></nav></header>
+ <div class="theatre"><div id="media"></div><div id="story" aria-live="polite"></div></div>
+ <nav class="scenes" aria-label="実装の工夫">
+ ${p.scenes.map((s,i)=>`<button data-scene="${i}">${photo(s.pictures[s.start||0],'')}<span>${s.tag}</span></button>`).join("")}
+ </nav>
+ <div class="dark-links">${movie(k,0,'プレイ動画　'+p.time)}${pdf(k)}<a class="tlink" href="#${k}-source">ソースコード</a>${launchButton(k)}</div>
+ </div></section>
+ <div class="frame docs"><section class="overview section"><div><h1>${p.title}</h1><p class="muted">${p.label}<br><span>${p.date}</span></p></div>${people(k)}</section>
+ <section class="section verify"><h2>検証記録</h2>${records(k)}</section>
+ ${sources(k)}
+ <footer><a href="#works" class="tlink">作品一覧</a><button class="tlink" data-info>制作環境・クレジット</button><a href="#${other}" class="tlink">${projects[other].title}</a></footer></div>`;
+ currentGame=k;choose(0);
+}
+function displayFrame(i){
+ const scene=projects[currentGame].scenes[sceneNo];pictureNo=i;
+ const source=scene.pictures[i];const im=$('#large');
+ im.src=images[source];im.alt=scene.alt+(scene.grip?"　"+(i+1)+"/3":"")+(scene.steps?'　'+scene.steps[i]:'');
+ $$('[data-still]').forEach((btn,j)=>btn.setAttribute('aria-pressed',String(j===i)));
+}
+// Replay_Tests.csv の FULL-02（再検証時）。各時刻は成功した瞬間で、保存区間の始点は3秒前。
+function replayTimeline(){
+ const total=90, times=[56.5,70.6,86.6], before=3, after=2;
+ const pct=t=>(t/total*100).toFixed(5)+'%';
+ const clips=times.map(t=>`<span class="piece" style="left:${pct(t-before)};width:${pct(before+after)}"><i></i></span>`).join('');
+ const labels=times.map(t=>`<span style="left:${pct(t)}">${t}<i>秒</i></span>`).join('');
+ return `<figure class="timeline">
+   <figcaption>自動プレイの一例<span>非VR・再検証時</span></figcaption>
+   <div class="timeplot" role="img" aria-label="従来の再生範囲は65秒から90秒までの25秒間。改修後は56.5秒、70.6秒、86.6秒の成功前3秒と直後2秒をそれぞれ再生。">
+    <div aria-hidden="true" class="timeaxis"><span>0秒</span><span style="left:${pct(65)}">65秒</span><span>90秒</span></div>
+    <span aria-hidden="true" class="series">従来</span>
+    <div aria-hidden="true" class="timebar old"><span style="left:${pct(65)}"></span></div>
+    <span aria-hidden="true" class="series">改修後</span>
+    <div aria-hidden="true" class="timebar selected">${clips}</div>
+    <div aria-hidden="true" class="times"><b>成功時刻<i>（秒）</i></b>${labels}</div>
+   </div>
+ </figure>`;
+}
 
-const $ = selector => document.querySelector(selector);
-const $$ = selector => Array.from(document.querySelectorAll(selector));
-const videos = {
-  cup: {name: "こぼさない一歩", chapters: [[0,"振動の強さ"],[24,"持ち方の調整"],[31,"水を運ぶ"],[80,"水の補給"],[91,"リザルト"]]},
-  sushi: {name: "VR寿司弾丸", chapters: [[0,"遊び方"],[15,"注文の表示"],[21,"寿司を届ける"],[27,"クレーマー対応"],[43,"リザルト"]]}
-};
-
-// 同じURLを開き直したときにも、該当する作品とコード一覧を表示する。
-const tabLinks = $$("[data-tab]");
-function selectWork(key) {
-  tabLinks.forEach(link => {
-    const chosen = link.dataset.tab === key;
-    link.classList.toggle("active", chosen);
-    if (chosen) link.setAttribute("aria-current", "true");
-    else link.removeAttribute("aria-current");
-    $(link.hash).hidden = !chosen;
+function choose(i){
+ sceneNo=i;
+ const k=currentGame,p=projects[k],s=p.scenes[i];
+ $$("[data-scene]").forEach((e,j)=>e.setAttribute('aria-pressed',String(i===j)));
+ $("#media").classList.toggle("grip",!!s.grip);
+ $("#story").classList.toggle("replay",!!s.timeline);
+ $("#media").innerHTML=`<button data-enlarge class="big still${i}" aria-label="画像を拡大"><img id="large" alt=""><span class="lens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></span></button>${s.steps?`<div class="strip">${s.steps.map((label,j)=>`<button data-still="${j}">${label}</button>`).join('')}</div>`:''}`;
+ $("#story").innerHTML=`<div class="topic">${p.title}　／　${s.tag}</div><h2>${s.title}</h2><p>${s.text}</p><p class="details">${s.note}</p>${s.timeline?replayTimeline():""}<div class="scene-extra">${s.sample?seeCode(s.sample,s.line):''}${s.sec!==undefined?movie(k,s.sec,clip(s.sec)+' から見る'):pdf(k,s.page)}</div>`;
+ displayFrame(s.start||0);
+}
+const modal=$("#modal"),content=$("#content");
+function pop(title,mode,html){
+ $("#dialog-title").textContent=title;
+ modal.className=mode;content.innerHTML=html;modal.showModal();content.scrollTop=0;
+}
+function setup(k){
+ const p=projects[k];
+ pop(p.title,"dtext",`<h3>Windows x64 版</h3>
+ <p>ZIPファイルを展開し、フォルダー内の <code>${p.filename}</code> を実行してください。</p>
+ ${k==="cup"?`<p>専用カップがない場合は「スタート」で「チュートリアル」を開き、「持ち方の調整」で「キーボード操作」を選びます。</p>
+ <dl class="record"><div><dt>方向キー</dt><dd>カップを傾けてバランスを取る</dd></div><div><dt>A / D</dt><dd>左折 / 右折</dd></div><div><dt>Esc</dt><dd>一時停止</dd></div></dl>`:`<p>SteamVR対応のヘッドセットとコントローラー2台が必要です。機器を接続し、SteamVRを起動してからゲームを実行してください。</p>`}
+ <a class="download" href="${links[k].exe}">${ic('download')}ダウンロード（ZIP・${p.size} MB）</a>`);
+}
+function play(k,pos){
+ const p=projects[k],url=links[k].mp4;
+ pop(p.title+"　プレイ動画","dvideo",`<video controls playsinline preload="metadata" aria-label="${p.title}" poster="${images[p.cover]}"></video>
+ <p id="notice" hidden>動画を読み込めませんでした。接続を確認して、下のリンクからご覧ください。</p>
+ <div class="chapters">${p.chapters.map(([t,n])=>`<button data-seek="${t}"><time>${clip(t)}</time>${n}</button>`).join("")}</div>
+ <div class="remote">${out(url+'#t='+pos,"動画を別のタブで開く")}</div>`);
+ const v=$("video");
+ v.addEventListener("error",()=>{if(v.hasAttribute("src"))$("#notice").hidden=false});
+ v.addEventListener("timeupdate",()=>{const n=p.chapters.reduce((a,[t],i)=>v.currentTime>=t?i:a,0);$$("[data-seek]").forEach((b,j)=>b.setAttribute('aria-pressed',String(j===n)))});
+ v.src=url;seek(pos);
+}
+function seek(pos){
+ const v=$("video");v.currentTime=pos;v.play().catch(()=>{});
+}
+async function openFile(name,n){
+ const f=codeFile(name);
+ pop(name,"dcode",`<p class="blurb">${f.desc}</p><pre tabindex="0" aria-label="${f.name} ソースコード"></pre><div class="codebar"><button data-target="${n}" class="tlink">${n}行目に戻る</button><a class="tlink" id="local-code" download="${f.name}">保存</a>${out(repo+'/blob/main/'+f.path+'#L'+n,"GitHubで見る")}</div>`);
+ const pre=content.querySelector("pre");
+ const url=f.path+"?v="+f.version;
+ $("#local-code").href=url;
+ pre.textContent="読み込み中…";
+ try{
+  const response=await fetch(url);
+  if(!response.ok || response.headers.get('content-type')?.includes("text/html"))throw new Error(f.path);
+  const text=await response.text();
+  // 読み込み中に別のファイルへ移った場合は、新しい表示を上書きしない。
+  if(!pre.isConnected)return;
+  const rows=text.split(/\r?\n/).map((line,i)=>{
+  const r=document.createElement('span'),j=document.createElement('i');j.textContent=i+1;j.setAttribute('aria-hidden','true');r.append(j,line||' ');
+  if(i+1===n)r.className="mark";else if(line.trim().startsWith('//'))r.className="comment";
+  return r;
   });
+  pre.replaceChildren(...rows);
+  locateLine();
+ }catch{
+  if(pre.isConnected)pre.textContent="コードを読み込めませんでした。下の「GitHubで見る」からご確認ください。";
+ }
 }
-function followLocation(scroll) {
-  const target = document.getElementById(location.hash.slice(1));
-  const panel = target?.closest(".case");
-  if (panel) selectWork(panel.id.split("-")[0]);
-  if (target && scroll) target.scrollIntoView({block:"start"});
+function locateLine(){const pre=$("pre");const mark=pre?.querySelector('.mark');if(!mark)return;pre.scrollTop=mark.offsetTop-78;pre.scrollLeft=0}
+function profile(){pop("プロフィール","dtext",`<h3>沈 周用　<span class="roman">Sim Juyong</span></h3><p>東海大学 情報理工学部 情報メディア学科<br>小坂研究室　2027年卒業予定</p><p>センサーの数値と手元の感覚を照らし合わせ、操作感を調整するのが得意です。初めて遊ぶ人も迷わず操作できるUIを提案し、実装したいです。</p><dl class="record">
+ <div><dt>ゲーム開発</dt><dd>Unity、C#、SteamVR</dd></div>
+ <div><dt>デバイス制御</dt><dd>Arduino、C/C++、ATOM Matrix、UDP通信</dd></div>
+ <div><dt>開発ツール</dt><dd>Git、GitHub、Visual Studio、VS Code</dd></div>
+ <div><dt>授業・個人学習</dt><dd>C、C++、Python</dd></div></dl>
+ <div class="line-links">${out(repo,"GitHubで作品を見る")}</div>`)}
+function info(){pop("制作環境・クレジット","dtext",`<h3>こぼさない一歩</h3>${people('cup')}<p class="fine">生成AIの利用　改善案の検討、コード修正・検証の補助、資料作成</p><h3>VR寿司弾丸</h3>${people('sushi')}<p class="fine">生成AIの利用　改修コード、検証、資料作成</p>`)}
+function route(){
+ // 応募書類などで共有した旧ページのリンクにも対応する。
+ const hash=location.hash.slice(1);
+ const dest=hash==="tech"||hash==="tremor"?"cup":hash==="tremor-play-video"?"cup-video":hash;
+ const k=dest.split('-')[0];
+ const detail=Object.hasOwn(projects,k);
+ $("#home").hidden=detail;$("#work").hidden=!detail;
+ if(modal.open)modal.close();
+ if(detail && currentGame!==k)showWork(k);
+ if(dest==="cup-device")choose(0);
+ if(dest==="cup-tech"||dest==="sushi-tech")choose(0);
+ document.title=detail?projects[k].title+" ｜ 沈 周用":"沈 周用 ｜ ゲーム制作ポートフォリオ";
+ const focus=detail?$("#work"):$("#home");
+ if(detail&&dest.endsWith('-source')){const area=document.getElementById(k+'-source');area.scrollIntoView();area.tabIndex=-1;area.focus({preventScroll:true})}
+ else {window.scrollTo(0,0);focus.tabIndex=-1;if(dest)focus.focus({preventScroll:true})}
+ if(dest==="skills"||dest==="about")profile();
+ if(detail&&dest===k+"-download")setup(k);
+ if(detail&&dest===k+"-video")play(k,0);
 }
-selectWork("cup");
-followLocation(true);
-window.addEventListener("hashchange", () => followLocation(true));
-$$('a[href^="#"]').forEach(link => link.addEventListener("click", e => {
-  if(e.ctrlKey || e.shiftKey || e.metaKey || e.altKey) return;
-  const panel = $(link.hash)?.closest(".case");
-  if (!panel) return;
-  e.preventDefault();
-  if(location.hash!==link.hash) history.pushState(null, "", link.hash);
-  followLocation(true);
-  const dest = $(link.hash);
-  dest.setAttribute("tabindex", "-1");
-  dest.focus({preventScroll:true});
-}));
-const mainLinks = $$("nav a");
-function markSection() {
-  const offset = $("header").offsetHeight+86;
-  const last = window.innerHeight+window.scrollY >= document.documentElement.scrollHeight-4;
-  const current = last ? mainLinks[2] : mainLinks.filter(a => $(a.hash).getBoundingClientRect().top < offset).pop();
-  mainLinks.forEach(a => a.classList.toggle("current",a===current));
-}
-window.addEventListener("scroll",markSection,{passive:true});
-window.addEventListener("resize",markSection);
-markSection();
-
-const viewer = $("#viewer");
-const video = $("video");
-const sourceArea = $("pre");
-let currentRequest;
-function openViewer(kind,title) {
-  $("#view-title").textContent = title;
-  $("#video-content").hidden = kind !== "video";
-  $("#code-content").hidden = kind !== "code";
-  viewer.showModal();
-  viewer.scrollTop = 0;
-}
-function seek(seconds) {
-  video.currentTime = seconds;
-  video.play().catch(() => { /* ブラウザで自動再生が制限された場合は標準コントロールを使用 */ });
-}
-$$("[data-video]").forEach(link => link.addEventListener("click", e => {
-  if (e.ctrlKey || e.shiftKey || e.metaKey || e.altKey || !viewer.showModal) return;
-  e.preventDefault();
-  const key = link.dataset.video;
-  const info = videos[key];
-  openViewer("video", info.name + "　プレイ動画");
-  const chapters = $("#chapters");
-  chapters.replaceChildren();
-  info.chapters.forEach(([sec, label])=>{
-    const button = document.createElement("button");
-    const stamp = document.createElement("time");
-    stamp.textContent = Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
-    button.append(stamp,label);
-    button.addEventListener("click",()=>seek(sec));
-    chapters.append(button);
-  });
-  video.poster = $("#" + key + "-video img").src;
-  video.src = link.href.split("#")[0];
-  seek(Number(link.dataset.start || 0));
-}));
-
-// 公開したファイルを直接読み込み、説明に対応する行まで移動する。
-const repo = "https://github.com/jy-1105/game-portfolio/blob/main/";
-const codeCache = new Map();
-$$("[data-line]").forEach(async link => {
-  const url = link.getAttribute("href");
-  const isCup = url.startsWith("source/cup/");
-  const sourceUrl = url + (isCup ? "?v=927c0e1c" : "?v=5570cce0");
-  const line = Number(link.dataset.line);
-  const reference = repo + url + "#L" + line;
-  link.href = reference;
-  link.target = "_blank";
-  link.rel = "noopener";
-  link.addEventListener("click", async e => {
-    if (e.ctrlKey || e.shiftKey || e.metaKey || e.altKey || !viewer.showModal) return;
-    e.preventDefault();
-    const name = url.split("/").pop();
-    const description = $$('.source-list a').find(a => a.href === reference)?.querySelector("span");
-    $("#code-blurb").textContent = link.dataset.blurb || description?.textContent || "コードの該当行を表示しています。";
-    $("#raw").href = sourceUrl;
-    $("#github-line").href = reference;
-    sourceArea.textContent = "読み込み中…";
-    openViewer("code",name);
-    const request = new AbortController();
-    currentRequest = request;
-    try {
-      let source = codeCache.get(url) || window.fileSources?.[url];
-      if (!source) {
-        const response = await fetch(sourceUrl,{signal:request.signal});
-        if(!response.ok) throw new Error("HTTP " + response.status);
-        source = await response.text();
-        codeCache.set(url,source);
-      }
-      if (request.signal.aborted) return;
-      const rows = source.split(/\r?\n/).map((text,i)=>{
-        const row = document.createElement("span");
-        const num = document.createElement("i");
-        num.textContent = i+1;
-        num.setAttribute("aria-hidden","true");
-        row.append(num, text || " ");
-        if(i+1===line) row.classList.add("highlight");
-        if(text.trim().startsWith("//")) row.classList.add("comment");
-        return row;
-      });
-      sourceArea.replaceChildren(...rows);
-      const active = rows[line-1];
-      sourceArea.scrollTop = active.offsetTop - sourceArea.offsetTop - 70;
-      sourceArea.scrollLeft = 0;
-    } catch (err) {
-      if(!request.signal.aborted) sourceArea.textContent = "  コードを読み込めませんでした。下のリンクからGitHubでご覧ください。";
-    }
-  });
+window.addEventListener("hashchange",route);
+document.addEventListener("click",ev=>{
+ const a=ev.target.closest('a,button');if(!a)return;
+ if(a.hash&&a.getAttribute('href')===location.hash){ev.preventDefault();route();return}
+ const d=a.dataset;
+ if(d.play)play(d.play,Number(d.time)||0);
+ else if(d.win)setup(d.win);
+ else if(d.seek!==undefined)seek(+d.seek);
+ else if(d.src)openFile(d.src,Number(d.row));
+ else if(d.target)locateLine();
+ else if(d.scene!==undefined)choose(+d.scene);
+ else if(d.still!==undefined)displayFrame(+d.still);
+ else if("profile" in d)profile();
+ else if("info" in d)info();
+ else if("enlarge" in d){const im=$('#large');pop(projects[currentGame].title+"　"+projects[currentGame].scenes[sceneNo].tag,"dimage","");content.append(im.cloneNode());content.lastChild.removeAttribute("id")}
+ else if(a.id==="dismiss")modal.close()
 });
-$(".close").addEventListener("click",()=>viewer.close());
-viewer.addEventListener("click",e=>{
-  if(e.target!==viewer) return;
-  const b=viewer.getBoundingClientRect();
-  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom) viewer.close();
+modal.addEventListener("click",e=>{if(e.target===modal){let r=modal.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
+modal.addEventListener("close",()=>{
+ if(modal.open)return;
+ const video=$("video");if(video){video.pause();video.removeAttribute("src");video.load()}
+ content.replaceChildren()
 });
-viewer.addEventListener("close",()=>{
-  currentRequest?.abort();
-  video.pause();
-  video.removeAttribute("src");
-  video.removeAttribute("poster");
-  video.load();
-  sourceArea.replaceChildren();
-});
+route();

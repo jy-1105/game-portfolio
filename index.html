@@ -1,19 +1,18 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>沈 周用 | ゲームプログラマー ポートフォリオ</title>
-  <meta name="description" content="東海大学、2027年卒業予定の沈 周用です。Unityで制作した『こぼさない一歩』『VR寿司弾丸』のプレイ動画、Windows版の実行データ、担当した実装、作品説明書、ソースコードを紹介します。">
-  <meta name="theme-color" content="#ffffff">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="沈 周用 | ゲーム制作ポートフォリオ">
   <meta property="og:description" content="実物のカップで水を運ぶ卒業研究と、寿司を握って投げるVRゲーム。">
   <meta property="og:image" content="https://jy-1105.github.io/game-portfolio/media/cup.jpg">
   <link rel="icon" href="pad.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=4580c2e3e2">
-  <script defer src="app.js?v=a2a7c8ec18"></script>
+<meta name="description" content="ゲームプログラマーを志望する東海大学の沈 周用です。カップ型デバイスを使う卒業研究と、チームで制作したVRゲームの操作やUIを紹介します。">
+<title>沈 周用 ｜ ゲーム制作ポートフォリオ</title>
+<link rel="stylesheet" href="style.css?v=7f440d0979">
 </head>
-<body id="top">
+<body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.1.8-.25.8-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.7-1.29-1.7-1.06-.73.08-.72.08-.72 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.27 3.4.98.1-.76.4-1.27.74-1.56-2.59-.29-5.3-1.29-5.3-5.74 0-1.27.45-2.3 1.2-3.12-.12-.3-.52-1.49.12-3.08 0 0 .97-.31 3.2 1.19A11.1 11.1 0 0 1 12 6.28c.99 0 1.98.14 2.91.39 2.22-1.5 3.19-1.19 3.19-1.19.64 1.59.24 2.78.12 3.08a4.5 4.5 0 0 1 1.2 3.12c0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.81.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
   <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
@@ -26,272 +25,262 @@
   <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
   <symbol id="hat" viewBox="0 0 24 24"><path d="m1 9 11-6 11 6-11 6zm4 2v6q7 6 14 0v-6m4-2v7"/></symbol>
 </svg>
-<a class="skip" href="#works">作品一覧へ</a>
-<header>
-  <div class="wrap nav-bar">
-    <a href="#top" class="brand"><img src="pad.svg" width="36" height="30" alt="">SIM JUYONG</a>
-    <nav aria-label="メイン">
-      <a href="#works">作品一覧</a><a href="#tech">実装の工夫</a><a href="#about" aria-label="プロフィール"><svg aria-hidden="true"><use href="#person"/></svg><span>プロフィール</span></a>
-    </nav>
-    <a class="git" href="https://github.com/jy-1105/game-portfolio" target="_blank" rel="noopener" aria-label="GitHub 公開リポジトリ"><svg><use href="#github"/></svg><span>GitHub</span></a>
+
+<main id="home" class="shell">
+  <aside aria-label="プロフィール" class="profile">
+    <div class="identity">
+      <h1>沈 周用</h1>
+      <p class="roman" lang="en">Sim Juyong</p>
+    </div>
+    <div class="who">
+      <strong>ゲームプログラマー志望</strong>
+      <p>東海大学 情報理工学部<br>情報メディア学科<br><span>2027年卒業予定</span></p>
+    </div>
+    <p class="bio">プレイヤーの手の動きや視線に着目し、操作とUIを設計しています。</p>
+    <div class="p-links">
+      <button type="button" class="tlink" data-profile>プロフィール</button>
+      <a href="https://github.com/jy-1105/game-portfolio" target="_blank" rel="noopener" class="gh"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+    </div>
+  </aside>
+  <div class="works">
+    <header class="home-bar"><h2>制作したゲーム</h2><span>2025 — 2026</span></header>
+    <div id="projects"></div>
+    <footer class="homefoot"><span lang="en">© Sim Juyong</span><button class="tlink" data-info>制作環境・クレジット</button></footer>
   </div>
-</header>
-<main>
-  <div class="intro">
-    <div class="wrap intro-in">
-      <div class="intro-copy">
-        <div class="eyebrow">GAME PROGRAMMER PORTFOLIO</div>
-        <h1>沈 周用<span>ゲームプログラマー志望</span></h1>
-        <p class="focus"><span>プレイヤーの手の動きや視線に着目し、</span><span>操作とUIを設計しています。</span></p>
-        <p class="education"><svg><use href="#hat"/></svg><span class="school">東海大学 情報理工学部 情報メディア学科</span><span class="grad">2027年卒業予定</span></p>
-      </div>
-      <img class="art" src="character.svg" alt="" width="450" height="198">
-    </div>
-  </div>
-  <section id="works" class="wrap block">
-    <h2>作品一覧<small lang="en">WORKS</small></h2>
-    <div class="works">
-      <article id="tremor" class="work cup">
-        <div class="cover"><a href="media/cup.mp4?v=20261215d" class="poster" data-video="cup" id="tremor-play-video" aria-label="こぼさない一歩のプレイ動画を再生、1分43秒">
-          <img src="media/cup.jpg" alt="病院の廊下で水がこぼれるゲーム画面と、右手に持った実物のカップ" width="1385" height="884" fetchpriority="high">
-          <span class="watch"><i><svg><use href="#play"/></svg></i>プレイ動画</span><time datetime="PT1M43S">1:43</time>
-        </a></div>
-        <div class="work-body">
-          <div class="work-title"><h3>こぼさない一歩</h3><span><svg><use href="#person"/></svg>個人制作</span></div>
-          <p class="overview"><span>振動するカップを傾け、</span><span>画面のカップを立て直して</span><span>水を運びます。</span></p>
-          <div class="credit"><b>担当</b><span><span>企画、デバイス製作、</span><span>ゲーム全体の実装</span></span></div>
-          <ul class="tags"><li>Unity</li><li>C#</li><li>Arduino</li><li>キーボード対応</li></ul>
-          <div class="links">
-            <a href="#cup-tech" aria-label="こぼさない一歩の実装の工夫">実装の工夫</a>
-            <a href="docs/cup.pdf?v=9d61eb36" target="_blank" rel="noopener" aria-label="こぼさない一歩の作品説明書、PDF、7ページ"><svg><use href="#doc"/></svg>作品説明書</a>
-            <a href="#cup-source" aria-label="こぼさない一歩のソースコード"><svg><use href="#code"/></svg>コード</a>
-          </div>
-          <a id="cup-download" class="download" href="https://github.com/jy-1105/game-portfolio/releases/download/cup-windows-2026-12-27/Kobosanai-Ippo-Windows-x64.zip" aria-label="こぼさない一歩のWindows x64版をダウンロード（ZIP、約256 MB）">
-            <svg aria-hidden="true"><use href="#download"/></svg><strong>Windows版をダウンロード</strong><small><span>ZIP · </span>256 MB</small>
-          </a>
-          <dl class="launch">
-            <dt>起動</dt><dd>展開後に <span><code>Kobosanai-Ippo.exe</code> を実行</span></dd>
-            <dt>操作</dt><dd><span>カップがない場合は</span><span>「キーボード操作」を選択</span></dd>
-          </dl>
-        </div>
-      </article>
-      <article id="sushi" class="work sushi">
-        <div class="cover"><a href="media/sushi.mp4" class="poster" data-video="sushi" id="sushi-video" aria-label="VR寿司弾丸のプレイ動画を再生、57秒">
-          <img src="media/sushi-throw.jpg" alt="お客さんの頭上に表示されたマグロの注文アイコンと残り時間のゲージ、手元から飛んでいく寿司" width="2532" height="1840" fetchpriority="high">
-          <span class="watch"><i><svg><use href="#play"/></svg></i>プレイ動画</span><time datetime="PT57S">0:57</time>
-        </a></div>
-        <div class="work-body">
-          <div class="work-title"><h3>VR寿司弾丸</h3><span><svg><use href="#people"/></svg>チーム制作（3名）</span></div>
-          <p class="overview"><span>握った寿司を投げて届ける、</span><span>90秒間のVR接客アクションです。</span></p>
-          <div class="credit"><b>担当</b><span><span>注文UI・着席処理・</span><span>提供判定・リプレイ改修</span></span></div>
-          <ul class="tags"><li>Unity</li><li>C#</li><li>SteamVR</li><li>VR機器必須</li></ul>
-          <div class="links">
-            <a href="#sushi-tech" aria-label="VR寿司弾丸の実装の工夫">実装の工夫</a>
-            <a href="docs/sushi.pdf?v=decf5b8a" target="_blank" rel="noopener" aria-label="VR寿司弾丸の作品説明書 v3.2、PDF、7ページ"><svg><use href="#doc"/></svg>作品説明書</a>
-            <a href="#sushi-source" aria-label="VR寿司弾丸のソースコード"><svg><use href="#code"/></svg>コード</a>
-          </div>
-          <a id="sushi-download" class="download" href="https://github.com/jy-1105/game-portfolio/releases/download/sushi-windows-2027-01-02/VR-Sushi-Dangan-Windows-x64.zip" aria-label="VR寿司弾丸のWindows x64版をダウンロード（ZIP、約146 MB）">
-            <svg aria-hidden="true"><use href="#download"/></svg><strong>Windows版をダウンロード</strong><small><span>ZIP · </span>146 MB</small>
-          </a>
-          <dl class="launch">
-            <dt>起動</dt><dd>展開後に <span><code>New Sushi Master.exe</code> を実行</span></dd>
-            <dt>機器</dt><dd><span>SteamVR対応HMD・</span><span>コントローラー2台</span></dd>
-          </dl>
-        </div>
-      </article>
-    </div>
-  </section>
-  <section class="wrap block" id="tech">
-    <h2>実装の工夫<small lang="en">DEVELOPMENT</small></h2>
-    <div class="tabs" aria-label="解説する作品">
-      <a href="#cup-tech" data-tab="cup">こぼさない一歩</a>
-      <a href="#sushi-tech" data-tab="sushi">VR寿司弾丸</a>
-    </div>
-    <article class="case" id="cup-tech">
-      <div class="lead" id="cup-device">
-        <div>
-          <div class="meta">卒業研究<span>2026年6月～12月</span></div>
-          <h3><span>持ち方が変わっても、</span><span>画面の「前」をそろえる</span></h3>
-          <p>手が震える中で水を運ぶ難しさを、カップの振動で表現しました。画面のカップが右に傾いたら、手元のカップを左に傾けて立て直します。</p>
-          <p>持ち方によってセンサーの向きが変わると、前に傾けても画面では横に傾くことがあります。そこで、プレイ前にカップを水平に持ち、画面側に傾けてから元に戻す操作で「前」を決めます。</p>
-          <a class="clip" href="media/cup.mp4?v=20261215d#t=24" data-video="cup" data-start="24"><svg><use href="#play"/></svg>持ち方の調整を見る <time>0:24</time></a>
-        </div>
-        <div class="device-photos">
-          <figure>
-            <img loading="lazy" src="media/device.jpg?v=20261215g" width="568" height="896" alt="透明なカップの側面に固定したATOM Matrixと接続ケーブル">
-            <figcaption>側面のATOM Matrix</figcaption>
-          </figure>
-          <figure>
-            <img loading="lazy" src="media/grip.jpg" width="1080" height="1846" alt="デバイスを取り付けたカップを右手で握った様子">
-            <figcaption>実際の持ち方</figcaption>
-          </figure>
-        </div>
-      </div>
-      <dl class="roles"><dt>卒業研究題目</dt><dd>カップ型デバイスを用いた手の震えを伴う水運びゲームの制作</dd>
-      <dt>担当</dt><dd>企画、デバイスの製作、マイコン制御、ゲーム全体の実装。室内の3Dモデルと水のシェーダーには既存素材を使用しました。</dd>
-      <dt>開発環境</dt><dd class="tools"><span>Unity 2022.3</span><span>C#</span><span>Arduino（C/C++）</span><span>Wi-Fi・UDP通信</span></dd></dl>
-      <div class="topics">
-        <details open><summary>持ち方に合わせてセンサーの基準軸を補正<svg><use href="#plus"/></svg></summary>
-          <div><p>水平時の加速度から上方向を決め、内積を使って前傾時の加速度から鉛直成分を取り除きます。残った成分と上方向の外積を使い、左右と前後の軸を求めます。</p>
-          <p>センサーを水平に90°回して画面側に20°傾けた模擬入力では、固定軸で左と判定された傾きを、補正後は前と判定できました。</p>
-          <p class="note">センサーの向き5通りと入力5方向を組み合わせた模擬入力で、補正後の方向のずれは<strong class="value">全25通りで0.01°未満</strong>でした。<a href="docs/cup.pdf?v=9d61eb36#page=4" target="_blank" rel="noopener">補正前後の比較（PDF 4ページ）</a></p>
-          <a class="inline-code" href="source/cup/Assets/Scripts/Device/CupGripCalibration.cs" data-line="46"><svg><use href="#code"/></svg>CupGripCalibration.cs</a></div>
-        </details>
-        <details><summary>手の震えと水の流れを振動で伝える<svg><use href="#plus"/></svg></summary>
-          <div><p>カップから約20ミリ秒ごとに加速度と角速度を送り、Unityからはゲーム内の揺れと水がこぼれる速さに応じて振動を指示します。</p>
-          <p>水の流れは手の震えより高い周波数で表します。マイコンで二つの振動を合成し、強さが上限を超えるときは両方を同じ割合で弱めます。</p>
-          <p class="note"><a href="docs/cup.pdf?v=9d61eb36#page=3" target="_blank" rel="noopener">システム構成（PDF 3ページ）</a>　<a href="docs/cup.pdf?v=9d61eb36#page=5" target="_blank" rel="noopener">振動制御（PDF 5ページ）</a></p>
-          <a class="inline-code" href="source/cup/Firmware/CupDeviceController/CupDeviceController.ino" data-line="330" data-blurb="振動が上限を超えたら、手の震えと水流の強さの比を保って両方を弱める"><svg><use href="#code"/></svg>CupDeviceController.ino</a></div>
-        </details>
-        <details><summary>方向キーを押す長さでバランスを取る<svg><use href="#plus"/></svg></summary>
-          <div><p>「チュートリアル」の「持ち方の調整」で「キーボード操作」を選ぶと、専用カップなしで遊べます。キーを離しても慣性ですぐには止まらないため、水平に近づいたら反対のキーに切り替えて勢いを抑えます。</p>
-          <p>左右の傾きには←・→、前後の傾きには↑・↓を使います。キーを切り替えながら、水平から11°以内で計1秒間操作すると成功です。</p>
-          <p class="note"><a href="docs/cup.pdf?v=9d61eb36#page=6" target="_blank" rel="noopener">キーボード操作の手順（PDF 6ページ）</a></p>
-          <a class="inline-code" href="source/cup/Assets/Scripts/Gameplay/Cup/Keyboard/SteerBalance.cs" data-line="102"><svg><use href="#code"/></svg>SteerBalance.cs</a></div>
-        </details>
-        <details><summary>BGMを事前に読み込み、操作開始時の負荷を軽減<svg><use href="#plus"/></svg></summary>
-          <div><p>Unity Profilerで、BGMの初回再生時にデコード処理がメインスレッドを占有していることを確認しました。ステージの読み込み中に、プレイ用とクリア用のBGMをバックグラウンドでデコードするように変更しました。</p>
-          <div class="metrics"><div><span>自宅の最大フレーム時間</span><strong>92.4 ms から 8.2 ms</strong></div><div><span>病院の最大フレーム時間</span><strong>110.1 ms から 9.4 ms</strong></div></div>
-          <p class="note">Windows開発ビルドに模擬入力を与え、操作開始の0.1秒前から0.5秒後までの最大フレーム時間を測定し、変更前後各3回の中央値を比較しました。<a href="docs/cup.pdf?v=9d61eb36#page=7" target="_blank" rel="noopener">測定結果（PDF 7ページ）</a></p>
-          <a class="inline-code" href="source/cup/Assets/Scripts/Audio/BackgroundMusicController.cs" data-line="79"><svg><use href="#code"/></svg>BackgroundMusicController.cs</a></div>
-        </details>
-      </div>
-      <section class="sources" id="cup-source">
-        <div class="source-title">
-          <h3>掲載コード<small>（6ファイル）</small></h3>
-          <div class="source-actions">
-            <a href="docs/Kobosanai-Ippo-SelectedSource.zip" download><svg><use href="#download"/></svg>C# 12ファイル（ZIP）</a>
-            <a href="https://github.com/jy-1105/game-portfolio/tree/main/source/cup" target="_blank" rel="noopener"><svg><use href="#github"/></svg>GitHubで見る</a>
-          </div>
-        </div>
-        <div class="source-list">
-          <a href="source/cup/Assets/Scripts/Device/CupGripCalibration.cs" data-line="46"><b><svg><use href="#code"/></svg>CupGripCalibration.cs</b><span>水平時と前傾時の加速度から操作の基準軸を計算</span></a>
-          <a href="source/cup/Assets/Scripts/Gameplay/Cup/CupCorrectionJudge.cs" data-line="307"><b><svg><use href="#code"/></svg>CupCorrectionJudge.cs</b><span>カップの立て直しと時間切れを判定</span></a>
-          <a href="source/cup/Assets/Scripts/Gameplay/Cup/Keyboard/SteerBalance.cs" data-line="102"><b><svg><use href="#code"/></svg>SteerBalance.cs</b><span>方向キーを離しても慣性が残るように傾きを制御</span></a>
-          <details class="more-code">
-            <summary><span>ほかの3ファイルを<span class="expand">表示</span><span class="fold">閉じる</span></span><svg><use href="#plus"/></svg></summary>
-            <a href="source/cup/Assets/Scripts/Device/ImuCalibration.cs" data-line="268"><b><svg><use href="#code"/></svg>ImuCalibration.cs</b><span>持ち方に合わせた基準軸でプレイ中の傾きを計算</span></a>
-            <a href="source/cup/Assets/Scripts/Audio/BackgroundMusicController.cs" data-line="79"><b><svg><use href="#code"/></svg>BackgroundMusicController.cs</b><span>ステージの初期化時にプレイ用とクリア用のBGMを読み込む</span></a>
-            <a href="source/cup/Assets/Scripts/CorridorChoicesGameBridge.cs" data-line="431"><b><svg><use href="#code"/></svg>CorridorChoicesGameBridge.cs</b><span>給水器の手前で受け付けた旋回入力を給水後に一度だけ実行</span></a>
-          </details>
-        </div>
-      </section>
-    </article>
-    <article class="case" id="sushi-tech">
-      <div class="lead">
-        <div>
-          <div class="meta">チーム制作<span>2025年12月・約1か月</span></div>
-          <h3><span>お客さんから目を離さずに</span><span>注文を確認</span></h3>
-          <p>画面上部に注文を表示すると、確認のたびにお客さんから視線を移す必要があります。そこで、お客さんの頭上に注文アイコンを表示する方法を提案し、実装しました。</p>
-          <p>お客さんが席に着くと、注文の品と残り時間が表示されます。間違った寿司を届けても注文は残り、時間内ならもう一度挑戦できます。</p>
-          <a class="clip" href="media/sushi.mp4#t=15" data-video="sushi" data-start="15"><svg><use href="#play"/></svg>注文から提供までを見る <time>0:15</time></a>
-        </div>
-        <figure><img loading="lazy" src="media/order.jpg?v=20261215g" width="575" height="374" alt="客の頭上に浮かぶサーモンの注文アイコンと、その上にある緑色の残り時間ゲージ"><figcaption>注文の品をアイコンで、残り時間をゲージで表示</figcaption></figure>
-      </div>
-      <dl class="roles"><dt>制作時の担当</dt><dd>注文UI、着席処理、提供判定、ゲーム全体と注文ごとのタイマーを担当しました。寿司を握って投げる操作は、ほかのメンバーが実装しました。</dd>
-      <dt>個人改修</dt><dd>完成後、ほかのメンバーが実装した録画機能にハイライト再生を追加し、画像管理とハイスコア判定を見直しました。</dd>
-      <dt>開発環境</dt><dd class="tools"><span>Unity 2022.3.30f1</span><span>C#</span><span>SteamVR Plugin（OpenVR）</span></dd></dl>
-      <div class="topics">
-        <details open>
-          <summary>成功した場面を最大3つリプレイ<svg><use href="#plus"/></svg></summary>
-          <div class="replay-row">
-            <div>
-              <p>従来は最後の25秒しか見返せませんでした。改修後は寿司の提供やクレーマーの撃退に成功した場面を最大3つ選び、発生順に再生します。</p>
-              <p>投げる動作も残すため、直近3秒分をリングバッファに保持し、成功後の2秒分を加えます。場面が重なる場合は優先度の高い方、同じなら新しい方を残します。</p>
-              <p class="note"><a href="docs/sushi.pdf?v=decf5b8a#page=6" target="_blank" rel="noopener">場面の選び方（PDF 6ページ）</a></p>
-              <a class="inline-code" href="source/sushi/Assets/_Project/Scripts/Managers/HighlightSelector.cs" data-line="128" data-blurb="時間が重なる候補を優先度と発生時刻で比較する"><svg><use href="#code"/></svg>HighlightSelector.cs</a>
-            </div>
-            <figure class="timeline">
-              <figcaption>90秒の自動プレイ例（非VR）</figcaption>
-              <div class="track-label"><b>従来</b><span>最後の25秒（65〜90秒）</span></div>
-              <div class="track" aria-hidden="true"><i style="--start:65;--length:25"></i></div>
-              <div class="track-label"><b>改修後</b><span>56.5秒・70.6秒・86.6秒の成功</span></div>
-              <div class="track clips" aria-hidden="true"><i style="--start:53.5"></i><i style="--start:67.6"></i><i style="--start:83.6"></i></div>
-              <div class="ticks" aria-hidden="true"><span>0秒</span><span>30秒</span><span>60秒</span><span>90秒</span></div>
-            </figure>
-          </div>
-        </details>
-        <details open>
-          <summary>記録に失敗しても、元のハイライトを残す<svg><use href="#plus"/></svg></summary>
-          <div class="replay-row">
-            <div>
-              <p>成功直後の1枚を保存できるまで、元の場面は入れ替えません。0.2秒ごとにGPU上で縮小した画像を共有し、参照数が0になった画像だけを再利用します。</p>
-              <p class="note">非VR・音声無効で3回とも434枚すべてを記録。メインスレッドの処理時間は1枚あたり<span class="value">0.020 ms</span>（各回の平均値の中央値）でした。<a href="https://github.com/jy-1105/game-portfolio/blob/main/source/sushi/Performance/Replay_Results_JP.md" target="_blank" rel="noopener">測定条件と自動検証</a>　<a href="docs/sushi.pdf?v=decf5b8a#page=7" target="_blank" rel="noopener">画像管理（PDF 7ページ）</a></p>
-              <div class="replay-links">
-                <a class="inline-code" href="source/sushi/Assets/_Project/Scripts/Managers/HighlightSelector.cs" data-line="61"><svg><use href="#code"/></svg>HighlightSelector.cs</a>
-                <a class="inline-code" href="source/sushi/Assets/_Project/Scripts/Managers/HighlightClip.cs" data-line="56"><svg><use href="#code"/></svg>HighlightClip.cs</a>
-              </div>
-            </div>
-            <figure class="recovery">
-              <figcaption>自動検証の結果（対策前 → 対策後・非VR）</figcaption>
-              <dl>
-                <div><dt>1枚目の記録に失敗して終了<br>元の3場面のうち残った数</dt><dd>2場面 → <strong>3場面</strong></dd></div>
-                <div><dt>画像の追加に20回連続で失敗<br>結果画面移行時の未使用画像</dt><dd>20枚 → <strong>0枚</strong></dd></div>
-              </dl>
-            </figure>
-          </div>
-        </details>
-        <details><summary>誤配しても、時間内なら届け直せる<svg><use href="#plus"/></svg></summary>
-          <div><p>注文の制限時間は15秒です。正しい寿司を届けると100点加算し、誤配では10点減点します。誤配後も元の注文と期限を維持し、同じ寿司が再び当たっても得点が変わらないようにしました。</p>
-          <p class="note"><a href="docs/sushi.pdf?v=decf5b8a#page=5" target="_blank" rel="noopener">提供判定の検証（PDF 5ページ）</a></p>
-          <a class="inline-code" href="source/sushi/Assets/_Project/Scripts/Gameplay/SushiThrowable.cs" data-line="177"><svg><use href="#code"/></svg>SushiThrowable.cs</a></div>
-        </details>
-        <details><summary>加点と減点が重なったときのハイスコアを正しく記録<svg><use href="#plus"/></svg></summary>
-          <div><p>同じフレームで減点より先に加点すると、減点前の得点がハイスコアとして残ることがありました。そこで、提供時刻までに確定した減点を反映してから、正解分を加算するようにしました。</p>
-          <a class="inline-code" href="source/sushi/Assets/_Project/Scripts/Managers/ScoreManager.cs" data-line="103"><svg><use href="#code"/></svg>ScoreManager.cs</a></div>
-        </details>
-      </div>
-      <section class="sources" id="sushi-source">
-        <div class="source-title">
-          <h3>掲載コード<small>（18ファイル）</small></h3>
-          <div class="source-actions">
-            <a href="docs/VR-Sushi-Dangan-SelectedSource.zip?v=5570cce0" download><svg><use href="#download"/></svg>C# 18ファイル（ZIP）</a>
-            <a href="https://github.com/jy-1105/game-portfolio/tree/main/source/sushi" target="_blank" rel="noopener"><svg><use href="#github"/></svg>README・担当範囲</a>
-            <a href="https://github.com/jy-1105/game-portfolio/blob/main/source/sushi/Performance/Replay_Results_JP.md" target="_blank" rel="noopener">測定結果</a>
-          </div>
-        </div>
-        <div class="source-list">
-          <a href="source/sushi/Assets/_Project/Scripts/Managers/HighlightSelector.cs" data-line="61"><b><svg><use href="#code"/></svg>HighlightSelector.cs</b><span>新しい場面の記録に成功してから、元の場面と入れ替える</span></a>
-          <a href="source/sushi/Assets/_Project/Scripts/Managers/HighlightClip.cs" data-line="56"><b><svg><use href="#code"/></svg>HighlightClip.cs</b><span>画像の追加に失敗したら、増やした参照数を元に戻す</span></a>
-          <a href="source/sushi/Assets/_Project/Scripts/Gameplay/SushiThrowable.cs" data-line="177"><b><svg><use href="#code"/></svg>SushiThrowable.cs</b><span>投げた寿司1貫につき、提供判定を一度だけ確定する</span></a>
-          <details class="more-code">
-            <summary><span>ほかの15ファイルを<span class="expand">表示</span><span class="fold">閉じる</span></span><svg><use href="#plus"/></svg></summary>
-            <a href="source/sushi/Assets/_Project/Scripts/Managers/ReplayRingBuffer.cs" data-line="41"><b><svg><use href="#code"/></svg>ReplayRingBuffer.cs</b><span>成功する前の3秒間を残すため、直近15枚を順に更新する</span></a>
-            <a href="source/sushi/Assets/_Project/Scripts/Managers/ReplayFramePool.cs" data-line="29"><b><svg><use href="#code"/></svg>ReplayFramePool.cs</b><span>参照数が0になった画像だけを再利用する</span></a>
-            <a href="source/sushi/Assets/_Project/Scripts/Managers/ReplayRecorder.cs" data-line="98"><b><svg><use href="#code"/></svg>ReplayRecorder.cs</b><span>画面を0.2秒ごとにGPU上で縮小し、リングバッファに記録する</span></a>
-            <a href="source/sushi/Assets/_Project/Scripts/Managers/HighlightDetector.cs" data-line="60"><b><svg><use href="#code"/></svg>HighlightDetector.cs</b><span>残り時間、投げた距離、連続成功回数から提供の種類を決める</span></a>
-            <a href="source/sushi/Assets/_Project/Scripts/Managers/HighlightEvent.cs" data-line="4"><b><svg><use href="#code"/></svg>HighlightEvent.cs</b><span>成功の種類ごとに優先度を定め、発生時刻と一緒に記録する</span></a>
-            <a href="source/sushi/Assets/_Project/Scripts/Customer/HeadUIFollower.cs" data-line="37"><b><svg><use href="#code"/></svg>HeadUIFollower.cs</b><span>客の頭に追従し、注文パネルをカメラに向ける</span></a>
-            <a href="source/sushi/Assets/_Project/Scripts/Customer/CustomerOrderView.cs" data-line="31"><b><svg><use href="#code"/></svg>CustomerOrderView.cs</b><span>注文アイコンと残り時間のゲージを表示する</span></a>
-            <a href="source/sushi/Assets/_Project/Scripts/Customer/CustomerOrderWithTimer.cs" data-line="127"><b><svg><use href="#code"/></svg>CustomerOrderWithTimer.cs</b><span>誤配後も注文を残し、元の期限まで再挑戦できるようにする</span></a>
-            <a href="source/sushi/Assets/_Project/Scripts/Customer/CustomerSitting.cs" data-line="86"><b><svg><use href="#code"/></svg>CustomerSitting.cs</b><span>客が席に着くと、注文の開始を知らせる</span></a>
-            <a href="source/sushi/Assets/_Project/Scripts/Managers/ScoreManager.cs" data-line="103"><b><svg><use href="#code"/></svg>ScoreManager.cs</b><span>提供時刻までの減点を先に反映し、ハイスコアの誤記録を防ぐ</span></a>
-            <a href="source/sushi/Assets/_Project/Scripts/Managers/GameTimer.cs" data-line="67"><b><svg><use href="#code"/></svg>GameTimer.cs</b><span>ゲームと注文の残り時間を同じ時計で管理する</span></a>
-            <a href="source/sushi/Assets/_Project/Scripts/Managers/PlayResult.cs" data-line="44"><b><svg><use href="#code"/></svg>PlayResult.cs</b><span>得点とハイライトを結果画面に引き継ぐ</span></a>
-            <a href="source/sushi/Assets/_Project/Scripts/Managers/ResultManager.cs" data-line="252"><b><svg><use href="#code"/></svg>ResultManager.cs</b><span>選んだ場面を発生順に再生する</span></a>
-            <a href="source/sushi/Assets/_Project/Scripts/Gameplay/SushiKind.cs" data-line="4"><b><svg><use href="#code"/></svg>SushiKind.cs</b><span>注文できる寿司の種類を定義する</span></a>
-            <a href="source/sushi/Assets/_Project/Scripts/Gameplay/SushiOrderData.cs" data-line="7"><b><svg><use href="#code"/></svg>SushiOrderData.cs</b><span>寿司の種類、アイコン、注文時の音声をまとめる</span></a>
-          </details>
-        </div>
-      </section>
-    </article>
-  </section>
-  <section id="about" class="block wrap">
-    <h2>プロフィール<small lang="en">PROFILE</small></h2>
-    <div class="profile">
-      <div><h3>沈 周用 <small>SIM JUYONG</small></h3>
-      <p>東海大学 情報理工学部 情報メディア学科<br>小坂研究室 ／ 2027年卒業予定</p>
-      <p class="bio">センサーの数値と手元の感覚を照らし合わせ、操作感を調整するのが得意です。初めて遊ぶ人も迷わず操作できるUIを提案し、実装したいです。</p>
-      </div>
-      <dl id="skills"><dt>ゲーム開発</dt><dd><span>Unity</span><span>C#</span><span>SteamVR</span></dd><dt>デバイス制御</dt><dd><span>Arduino</span><span>C/C++</span><span>ATOM Matrix</span><span>UDP通信</span></dd><dt>開発ツール</dt><dd><span>Git</span><span>GitHub</span><span>Visual Studio</span><span>VS Code</span></dd><dt>授業・個人学習</dt><dd><span>C</span><span>C++</span><span>Python</span></dd></dl>
-    </div>
-  </section>
+<noscript><p>作品の詳細や動画を見るには、JavaScriptを有効にしてください。</p>
+ <p><a href="docs/cup.pdf">こぼさない一歩　作品説明書</a>　<a href="docs/sushi.pdf">VR寿司弾丸　作品説明書</a></p></noscript>
 </main>
-<footer><div class="wrap"><small>© 2026 SIM JUYONG</small><a href="#top">ページの先頭へ</a></div></footer>
-<dialog id="viewer" aria-labelledby="view-title">
-  <div class="dialog-bar"><h2 id="view-title"></h2><button class="close" aria-label="閉じる" autofocus><svg><use href="#close"/></svg></button></div>
-  <div id="video-content"><video controls playsinline preload="none" aria-labelledby="view-title"></video><div id="chapters"></div></div>
-  <div id="code-content"><div id="code-blurb"></div><pre tabindex="0" aria-label="ソースコード"></pre><div id="code-tools"><a id="raw" download>ファイルを保存</a><a id="github-line" target="_blank" rel="noopener">GitHubで該当行を見る</a></div></div>
+<main id="work" hidden></main>
+<dialog id="modal" aria-labelledby="dialog-title">
+  <div class="bar"><h2 id="dialog-title"></h2><button aria-label="閉じる" id="dismiss" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+  <div id="content"></div>
 </dialog>
+<script id="archive" type="application/json">{
+  "images": {
+    "cup": "media/portfolio/cup-cover.webp",
+    "sushi-throw": "media/portfolio/sushi-cover.webp",
+    "c-005": "media/portfolio/cup-device.webp",
+    "c-006": "media/portfolio/cup-steer-left.webp",
+    "c-007": "media/portfolio/cup-steer-right.webp",
+    "c-008": "media/portfolio/cup-steady.webp",
+    "c-009": "media/portfolio/cup-wall-before.webp",
+    "c-010": "media/portfolio/cup-wall-after.webp",
+    "grip-1": "media/portfolio/cup-grip-upright.webp",
+    "grip-2": "media/portfolio/cup-grip-forward.webp",
+    "grip-3": "media/portfolio/cup-grip-return.webp",
+    "s-005": "media/portfolio/sushi-results.webp",
+    "s-009": "media/portfolio/sushi-throw.webp",
+    "s-010": "media/portfolio/sushi-penalty.webp",
+    "s-011": "media/portfolio/sushi-retry.webp",
+    "s-012": "media/portfolio/sushi-replay-before.webp",
+    "s-013": "media/portfolio/sushi-replay-success.webp",
+    "s-014": "media/portfolio/sushi-replay-after.webp"
+  },
+  "links": {
+    "cup": {
+      "zip": "Kobosanai-Ippo-SelectedSource.zip",
+      "pdf": "docs/cup.pdf?v=9d61eb36",
+      "mp4": "media/cup.mp4?v=20261215d",
+      "exe": "https://github.com/jy-1105/game-portfolio/releases/download/cup-windows-2026-12-27/Kobosanai-Ippo-Windows-x64.zip",
+      "git": "https://github.com/jy-1105/game-portfolio/tree/main/source/cup",
+      "sourceZip": "docs/Kobosanai-Ippo-SelectedSource.zip"
+    },
+    "sushi": {
+      "zip": "VR-Sushi-Dangan-SelectedSource.zip",
+      "pdf": "docs/sushi.pdf?v=decf5b8a",
+      "mp4": "media/sushi.mp4",
+      "exe": "https://github.com/jy-1105/game-portfolio/releases/download/sushi-windows-2027-01-02/VR-Sushi-Dangan-Windows-x64.zip",
+      "git": "https://github.com/jy-1105/game-portfolio/tree/main/source/sushi",
+      "sourceZip": "docs/VR-Sushi-Dangan-SelectedSource.zip?v=5570cce0"
+    }
+  },
+  "files": {
+    "cup": [
+      {
+        "path": "source/cup/Assets/Scripts/Device/CupGripCalibration.cs",
+        "name": "CupGripCalibration.cs",
+        "line": 46,
+        "desc": "水平時と前傾時の加速度から操作の基準軸を計算",
+        "version": "2bece2688c"
+      },
+      {
+        "path": "source/cup/Assets/Scripts/Gameplay/Cup/CupCorrectionJudge.cs",
+        "name": "CupCorrectionJudge.cs",
+        "line": 307,
+        "desc": "カップの立て直しと時間切れを判定",
+        "version": "fc9c9523c5"
+      },
+      {
+        "path": "source/cup/Assets/Scripts/Gameplay/Cup/Keyboard/SteerBalance.cs",
+        "name": "SteerBalance.cs",
+        "line": 102,
+        "desc": "方向キーを離しても慣性が残るように傾きを制御",
+        "version": "43bb4bd93b"
+      },
+      {
+        "path": "source/cup/Assets/Scripts/Device/ImuCalibration.cs",
+        "name": "ImuCalibration.cs",
+        "line": 268,
+        "desc": "持ち方に合わせた基準軸でプレイ中の傾きを計算",
+        "version": "ebb14d842d"
+      },
+      {
+        "path": "source/cup/Assets/Scripts/Audio/BackgroundMusicController.cs",
+        "name": "BackgroundMusicController.cs",
+        "line": 79,
+        "desc": "ステージの初期化時にプレイ用とクリア用のBGMを読み込む",
+        "version": "5e6f8a50a7"
+      },
+      {
+        "path": "source/cup/Assets/Scripts/CorridorChoicesGameBridge.cs",
+        "name": "CorridorChoicesGameBridge.cs",
+        "line": 431,
+        "desc": "給水器の手前で受け付けた旋回入力を給水後に一度だけ実行",
+        "version": "cdca9014b1"
+      }
+    ],
+    "sushi": [
+      {
+        "path": "source/sushi/Assets/_Project/Scripts/Managers/HighlightSelector.cs",
+        "name": "HighlightSelector.cs",
+        "line": 61,
+        "desc": "新しい場面の記録に成功してから、元の場面と入れ替える",
+        "version": "d73a8f4686"
+      },
+      {
+        "path": "source/sushi/Assets/_Project/Scripts/Managers/HighlightClip.cs",
+        "name": "HighlightClip.cs",
+        "line": 56,
+        "desc": "画像の追加に失敗したら、増やした参照数を元に戻す",
+        "version": "387abe7175"
+      },
+      {
+        "path": "source/sushi/Assets/_Project/Scripts/Gameplay/SushiThrowable.cs",
+        "name": "SushiThrowable.cs",
+        "line": 177,
+        "desc": "投げた寿司1貫につき、提供判定を一度だけ確定する",
+        "version": "6a2079be1b"
+      },
+      {
+        "path": "source/sushi/Assets/_Project/Scripts/Managers/ReplayRingBuffer.cs",
+        "name": "ReplayRingBuffer.cs",
+        "line": 41,
+        "desc": "成功する前の3秒間を残すため、直近15枚を順に更新する",
+        "version": "8bfb39fe7d"
+      },
+      {
+        "path": "source/sushi/Assets/_Project/Scripts/Managers/ReplayFramePool.cs",
+        "name": "ReplayFramePool.cs",
+        "line": 29,
+        "desc": "参照数が0になった画像だけを再利用する",
+        "version": "cd36e4a422"
+      },
+      {
+        "path": "source/sushi/Assets/_Project/Scripts/Managers/ReplayRecorder.cs",
+        "name": "ReplayRecorder.cs",
+        "line": 98,
+        "desc": "画面を0.2秒ごとにGPU上で縮小し、リングバッファに記録する",
+        "version": "a02c8df344"
+      },
+      {
+        "path": "source/sushi/Assets/_Project/Scripts/Managers/HighlightDetector.cs",
+        "name": "HighlightDetector.cs",
+        "line": 60,
+        "desc": "残り時間、投げた距離、連続成功回数から提供の種類を決める",
+        "version": "a4903c5f20"
+      },
+      {
+        "path": "source/sushi/Assets/_Project/Scripts/Managers/HighlightEvent.cs",
+        "name": "HighlightEvent.cs",
+        "line": 4,
+        "desc": "成功の種類ごとに優先度を定め、発生時刻と一緒に記録する",
+        "version": "dbd687bf2b"
+      },
+      {
+        "path": "source/sushi/Assets/_Project/Scripts/Customer/HeadUIFollower.cs",
+        "name": "HeadUIFollower.cs",
+        "line": 37,
+        "desc": "客の頭に追従し、注文パネルをカメラに向ける",
+        "version": "8faede160d"
+      },
+      {
+        "path": "source/sushi/Assets/_Project/Scripts/Customer/CustomerOrderView.cs",
+        "name": "CustomerOrderView.cs",
+        "line": 31,
+        "desc": "注文アイコンと残り時間のゲージを表示する",
+        "version": "485ea8ad04"
+      },
+      {
+        "path": "source/sushi/Assets/_Project/Scripts/Customer/CustomerOrderWithTimer.cs",
+        "name": "CustomerOrderWithTimer.cs",
+        "line": 127,
+        "desc": "誤配後も注文を残し、元の期限まで再挑戦できるようにする",
+        "version": "e3704c5eb0"
+      },
+      {
+        "path": "source/sushi/Assets/_Project/Scripts/Customer/CustomerSitting.cs",
+        "name": "CustomerSitting.cs",
+        "line": 86,
+        "desc": "客が席に着くと、注文の開始を知らせる",
+        "version": "5b3c517e9a"
+      },
+      {
+        "path": "source/sushi/Assets/_Project/Scripts/Managers/ScoreManager.cs",
+        "name": "ScoreManager.cs",
+        "line": 103,
+        "desc": "提供時刻までの減点を先に反映し、ハイスコアの誤記録を防ぐ",
+        "version": "6b82e9ce70"
+      },
+      {
+        "path": "source/sushi/Assets/_Project/Scripts/Managers/GameTimer.cs",
+        "name": "GameTimer.cs",
+        "line": 67,
+        "desc": "ゲームと注文の残り時間を同じ時計で管理する",
+        "version": "b543f72e2e"
+      },
+      {
+        "path": "source/sushi/Assets/_Project/Scripts/Managers/PlayResult.cs",
+        "name": "PlayResult.cs",
+        "line": 44,
+        "desc": "得点とハイライトを結果画面に引き継ぐ",
+        "version": "320d5b1884"
+      },
+      {
+        "path": "source/sushi/Assets/_Project/Scripts/Managers/ResultManager.cs",
+        "name": "ResultManager.cs",
+        "line": 252,
+        "desc": "選んだ場面を発生順に再生する",
+        "version": "5815aa1fec"
+      },
+      {
+        "path": "source/sushi/Assets/_Project/Scripts/Gameplay/SushiKind.cs",
+        "name": "SushiKind.cs",
+        "line": 4,
+        "desc": "注文できる寿司の種類を定義する",
+        "version": "e054422236"
+      },
+      {
+        "path": "source/sushi/Assets/_Project/Scripts/Gameplay/SushiOrderData.cs",
+        "name": "SushiOrderData.cs",
+        "line": 7,
+        "desc": "寿司の種類、アイコン、注文時の音声をまとめる",
+        "version": "e91721eb6c"
+      }
+    ]
+  },
+  "firmware": {
+    "path": "source/cup/Firmware/CupDeviceController/CupDeviceController.ino",
+    "name": "CupDeviceController.ino",
+    "line": 330,
+    "desc": "手の震えと水流の振動を、強さの比を保ったまま合成する",
+    "version": "7f4ea4e38f"
+  },
+  "repo": "https://github.com/jy-1105/game-portfolio",
+  "csv": {
+    "Captures": "source/sushi/Performance/Replay_Captures.csv",
+    "Tests": "source/sushi/Performance/Replay_Tests.csv"
+  }
+}</script>
+<script src="app.js?v=5dcbebbcbc" defer></script>
 </body>
 </html>
