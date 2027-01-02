@@ -7,7 +7,7 @@
 
 ## 最初に読むコード
 
-1. [HighlightSelector.cs](Assets/_Project/Scripts/Managers/HighlightSelector.cs)　`CanAdd` / `ConfirmPending`
+1. [HighlightSelector.cs](Assets/_Project/Scripts/Managers/HighlightSelector.cs)　`Overlaps` / `CanAdd` / `ConfirmPending`
    残す場面を優先度と時刻の重なりで決め、直後の画像を1枚保存できてから元の場面と入れ替えます。
 2. [ReplayRingBuffer.cs](Assets/_Project/Scripts/Managers/ReplayRingBuffer.cs)
    直近3秒分の画像を循環させ、成功時に古い順に読み出します。
@@ -19,7 +19,7 @@
 3名（プログラマー2名）のチーム制作です。**録画機能の原型と、寿司を握って投げる操作は、他のメンバーが実装しました。**
 
 - 制作時の担当：頭上に注文を表示するUIの提案・実装、着席処理・提供判定・タイマー
-- 完成後の個人改修（2026年9月〜2027年1月、再検証を含む）：ハイライトの仕様設計（記録範囲と選定条件）、画像管理の改善、ハイスコア判定の修正
+- 完成後の個人改修（2026年9月〜2027年1月、再検証を含む）：ハイライトの仕様設計と重複判定の実装、画像管理の改善、ハイスコア判定の修正
 
 他のメンバーが実装した録画機能に、成功場面を最大3つ選び、発生順に再生する仕組みを加えました。
 選出時は録画済みの画像を共有し、画像のコピーを省きました。
@@ -48,7 +48,7 @@
 | [ReplayRecorder.cs](Assets/_Project/Scripts/Managers/ReplayRecorder.cs) | 0.2秒ごとの縮小記録と、成功の通知の受け付け | 録画の原型は他のメンバー。GPU上での記録、ハイライトの記録範囲、画像の寿命管理を改修 |
 | [HighlightDetector.cs](Assets/_Project/Scripts/Managers/HighlightDetector.cs) | 提供・撃退の成功を場面の種類に分類 | 完成後に追加 |
 | [HighlightEvent.cs](Assets/_Project/Scripts/Managers/HighlightEvent.cs) | 場面の種類（値が優先度）と発生時刻 | 完成後に追加 |
-| [HighlightSelector.cs](Assets/_Project/Scripts/Managers/HighlightSelector.cs) | 最大3場面の選定と入れ替え | 完成後に追加 |
+| [HighlightSelector.cs](Assets/_Project/Scripts/Managers/HighlightSelector.cs) | 最大3場面の選定と入れ替え | 完成後に追加。重複判定の `Overlaps` は自分で書き直しました |
 | [ReplayRingBuffer.cs](Assets/_Project/Scripts/Managers/ReplayRingBuffer.cs) | 直近3秒（15枚）の保持 | 完成後に追加 |
 
 ### ③ 画像の所有権と結果画面（3・7ページ）
@@ -67,9 +67,13 @@
 
 ## ハイライトの仕様と生成AIの利用
 
-成功した瞬間だけでなく、狙いを定めて投げる動作も見返せるように、私が記録範囲を成功前3秒・成功後2秒に決めました。場面が重なる場合は優先度の高い方を、同じ優先度なら新しい方を残し、最大3場面を再生する仕様にしました。
+狙いを定めて投げる動作も見返せるように、成功前3秒と成功後2秒を記録します。場面が重なる場合は優先度の高い方を残し、最大3場面を発生順に再生します。
 
-ChatGPTで要件を整理し、Claude CodeとUnity MCPを使って、実装コードとテストの生成、自動検証、処理時間の計測を行いました。例えば、同じ優先度の成功が4.9秒差なら後の場面だけ、5秒差なら両方が残ることを非VR環境で確認しました。資料作成にも生成AIを利用しました。
+ハイライトの記録範囲と選定条件は自分で決めました。実装には生成AIを活用し、場面の重複判定（`HighlightSelector.Overlaps`）は自分で書き直しました。
+
+同じ優先度のテストデータを使い、成功時刻の差が5秒未満なら後の場面だけが、ちょうど5秒なら両方が残ることを確認しました。
+
+ChatGPTで要件を整理し、Claude CodeとUnity MCPを使ってコードとテストを生成しました。自動検証と処理時間の計測は非VR環境で行いました。資料作成にも生成AIを利用しました。
 
 ゲーム内の効果音・音声にはVeoを使用しました。
 

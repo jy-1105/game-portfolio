@@ -10,7 +10,7 @@
 | 作品 | プレイ動画 | 作品説明書 | 公開コード | Windows版 |
 | --- | --- | --- | --- | --- |
 | [こぼさない一歩](https://jy-1105.github.io/game-portfolio/#cup-tech)　個人制作・卒業研究 | [1分43秒](https://jy-1105.github.io/game-portfolio/media/cup.mp4?v=20261215d) | [PDF・7ページ](https://jy-1105.github.io/game-portfolio/docs/cup.pdf?v=461fd46c) | [主要コードとファームウェア](source/cup/)・[C# 12件のZIP](https://jy-1105.github.io/game-portfolio/docs/Kobosanai-Ippo-SelectedSource.zip) | [x64 ZIP・約256 MB](https://github.com/jy-1105/game-portfolio/releases/download/cup-windows-2026-12-27/Kobosanai-Ippo-Windows-x64.zip) |
-| [VR寿司弾丸](https://jy-1105.github.io/game-portfolio/#sushi-tech)　3名でのチーム制作 | [57秒](https://jy-1105.github.io/game-portfolio/media/sushi.mp4) | [PDF v3.2・7ページ](https://jy-1105.github.io/game-portfolio/docs/sushi.pdf?v=a14c13e4) | [主要コード](source/sushi/)・[C# 18件のZIP](https://jy-1105.github.io/game-portfolio/docs/VR-Sushi-Dangan-SelectedSource.zip?v=1dbad05f) | [x64 ZIP・約146 MB](https://github.com/jy-1105/game-portfolio/releases/download/sushi-windows-2027-01-02/VR-Sushi-Dangan-Windows-x64.zip) |
+| [VR寿司弾丸](https://jy-1105.github.io/game-portfolio/#sushi-tech)　3名でのチーム制作 | [57秒](https://jy-1105.github.io/game-portfolio/media/sushi.mp4) | [PDF v3.2・7ページ](https://jy-1105.github.io/game-portfolio/docs/sushi.pdf?v=f9b02bfb) | [主要コード](source/sushi/)・[C# 18件のZIP](https://jy-1105.github.io/game-portfolio/docs/VR-Sushi-Dangan-SelectedSource.zip?v=a45bba2d) | [x64 ZIP・約146 MB](https://github.com/jy-1105/game-portfolio/releases/download/sushi-windows-2027-01-02/VR-Sushi-Dangan-Windows-x64.zip) |
 
 ### Windows版の起動方法
 
@@ -25,14 +25,14 @@ ZIPファイルをすべて展開し、フォルダー内の実行ファイル�
 
 振動するカップ型デバイスを傾け、画面のカップを立て直しながら水を運びます。2026年6月から12月にかけて、企画、ゲーム実装、デバイス製作、マイコン制御を一人で担当しました。
 
-- [BGMの事前読み込みで操作開始時の負荷を軽減](source/cup/Assets/Scripts/Audio/BackgroundMusicController.cs#L79-L80)（自宅・操作開始前後の最大フレーム時間 92.4 → 8.2 ms、模擬入力で各3回の中央値）
+- [BGMの事前読み込みで操作開始時の負荷を軽減](source/cup/Assets/Scripts/Audio/BackgroundMusicController.cs#L79-L80)（自宅ステージでの操作開始前後の最大フレーム時間 92.4 → 8.2 ms、模擬入力で各3回の中央値）
 - [持ち方に合わせて操作の基準軸を設定](source/cup/Assets/Scripts/Device/CupGripCalibration.cs#L46-L49)
 - [手の震えと水の流れを振動で表現](source/cup/Firmware/CupDeviceController/CupDeviceController.ino#L328-L342)（デバイス側の参考コード）
 - [方向キーを押す時間でカップの傾きを調整](source/cup/Assets/Scripts/Gameplay/Cup/Keyboard/SteerBalance.cs#L102)
 
 ### VR寿司弾丸
 
-客の頭上に注文を表示するUIを提案・実装し、客の着席、提供判定、ゲーム全体と注文ごとのタイマーを担当しました。完成後の個人改修（2026年9月〜2027年1月、再検証を含む）では、他のメンバーが実装した録画機能に、成功場面を最大3つ選んで発生順に再生する仕組みを加えました。
+客の頭上に注文を表示するUIを提案・実装し、客の着席、提供判定、ゲーム全体と注文ごとのタイマーを担当しました。完成後の個人改修（2026年9月〜2027年1月、再検証を含む）では、他のメンバーが実装した録画機能に、成功場面を最大3つ選んで発生順に再生する仕組みを加えました。特に[場面の重複判定](source/sushi/Assets/_Project/Scripts/Managers/HighlightSelector.cs#L161-L163)は自分で書き直し、成功時刻の差が5秒未満の場合とちょうど5秒の場合をテストしました。
 
 - [担当範囲・生成AIの利用・使用素材](source/sushi/README.md)　／　[主要コード18ファイルの読みどころ](source/sushi/SelectedSource.md)
 - [成功前3秒分を保持するリングバッファ](source/sushi/Assets/_Project/Scripts/Managers/ReplayRingBuffer.cs#L41)　／　[優先度と時間の重なりによる場面の選定](source/sushi/Assets/_Project/Scripts/Managers/HighlightSelector.cs#L128)
