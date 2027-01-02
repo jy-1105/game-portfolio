@@ -8,9 +8,9 @@
 ## 最初に読むコード
 
 1. [HighlightSelector.cs](Assets/_Project/Scripts/Managers/HighlightSelector.cs)　`Overlaps` / `CanAdd` / `ConfirmPending`
-   残す場面を優先度と時刻の重なりで決め、直後の画像を1枚保存できてから元の場面と入れ替えます。
+   同じ映像を繰り返さないよう、重なる場面を優先度で選びます。成功後の1枚目を保存してから入れ替えます。
 2. [ReplayRingBuffer.cs](Assets/_Project/Scripts/Managers/ReplayRingBuffer.cs)
-   直近3秒分の画像を循環させ、成功時に古い順に読み出します。
+   投げる動作も残すため、直近15枚を保持し、成功時に古い順に読み出します。
 3. [SushiThrowable.cs](Assets/_Project/Scripts/Gameplay/SushiThrowable.cs)　`TryDeliverTo`
    寿司1貫につき提供判定を一度だけ確定し、受付外なら確定せずに残します。
 
@@ -19,10 +19,7 @@
 3名（プログラマー2名）のチーム制作です。**録画機能の原型と、寿司を握って投げる操作は、他のメンバーが実装しました。**
 
 - 制作時の担当：頭上に注文を表示するUIの提案・実装、着席処理・提供判定・タイマー
-- 完成後の個人改修（2026年9月〜2027年1月、再検証を含む）：ハイライトの仕様設計と重複判定の実装、画像管理の改善、ハイスコア判定の修正
-
-他のメンバーが実装した録画機能に、成功場面を最大3つ選び、発生順に再生する仕組みを加えました。
-選出時は録画済みの画像を共有し、画像のコピーを省きました。
+- 完成後の個人改修（2026年9月〜2027年1月、再検証を含む）：ハイライトの記録範囲と選定条件の設計、画像管理の改善、ハイスコア判定の修正
 
 共同で作ったファイルも含まれます。次の表の「担当区間」以外は、他のメンバーの実装を含みます。
 
@@ -48,7 +45,7 @@
 | [ReplayRecorder.cs](Assets/_Project/Scripts/Managers/ReplayRecorder.cs) | 0.2秒ごとの縮小記録と、成功の通知の受け付け | 録画の原型は他のメンバー。GPU上での記録、ハイライトの記録範囲、画像の寿命管理を改修 |
 | [HighlightDetector.cs](Assets/_Project/Scripts/Managers/HighlightDetector.cs) | 提供・撃退の成功を場面の種類に分類 | 完成後に追加 |
 | [HighlightEvent.cs](Assets/_Project/Scripts/Managers/HighlightEvent.cs) | 場面の種類（値が優先度）と発生時刻 | 完成後に追加 |
-| [HighlightSelector.cs](Assets/_Project/Scripts/Managers/HighlightSelector.cs) | 最大3場面の選定と入れ替え | 完成後に追加。重複判定の `Overlaps` は自分で書き直しました |
+| [HighlightSelector.cs](Assets/_Project/Scripts/Managers/HighlightSelector.cs) | 最大3場面の選定と入れ替え | 場面が重なるときの優先順位と選定条件を設計 |
 | [ReplayRingBuffer.cs](Assets/_Project/Scripts/Managers/ReplayRingBuffer.cs) | 直近3秒（15枚）の保持 | 完成後に追加 |
 
 ### ③ 画像の所有権と結果画面（3・7ページ）
@@ -65,15 +62,19 @@
 寿司を握る処理、クレーマー、メニュー、シーン、素材、SteamVR Plugin、検証ツールは収録していません。
 そのため、`GameFx`・`RankData`・`SeatPoint`・`SushiType`・`TitleManager`・`IPageNavigator` などの参照先は、本資料だけでは確認できません。
 
-## ハイライトの仕様と生成AIの利用
+<a name="ハイライトの仕様と生成aiの利用"></a>
+<a name="replay-design"></a>
 
-狙いを定めて投げる動作も見返せるように、成功前3秒と成功後2秒を記録します。場面が重なる場合は優先度の高い方を残し、最大3場面を発生順に再生します。
+## ハイライトの設計と生成AIの利用
 
-ハイライトの記録範囲と選定条件は自分で決めました。実装には生成AIを活用し、場面の重複判定（`HighlightSelector.Overlaps`）は自分で書き直しました。
+| 課題 | 設計 |
+|---|---|
+| 最後の25秒では序盤の成功が残らない | 提供・撃退に成功した時刻を基準に記録 |
+| 成功後に録画を始めると投げる動作が映らない | 直近3秒（15枚）を[リングバッファ](Assets/_Project/Scripts/Managers/ReplayRingBuffer.cs)に保持し、成功後の2秒を追加 |
+| 成功が続くと映像が重複する | 成功時刻の差が5秒未満なら[優先度の高い場面](Assets/_Project/Scripts/Managers/HighlightSelector.cs)を、同じ優先度なら後の場面を選択 |
+| すべての成功を再生すると長くなる | 最大3場面（最長15秒）に絞り、発生順に再生 |
 
-同じ優先度のテストデータを使い、成功時刻の差が5秒未満なら後の場面だけが、ちょうど5秒なら両方が残ることを確認しました。
-
-ChatGPTで要件を整理し、Claude CodeとUnity MCPを使ってコードとテストを生成しました。自動検証と処理時間の計測は非VR環境で行いました。資料作成にも生成AIを利用しました。
+**記録範囲と選定条件は自分で決めました。** ChatGPTで要件を整理し、Claude CodeとUnity MCPでコードとテストを生成しました。自動検証と計測は非VR環境で行い、資料作成にも生成AIを使いました。
 
 ゲーム内の効果音・音声にはVeoを使用しました。
 
