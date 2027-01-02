@@ -379,7 +379,7 @@ pre .comment{color:#b4ceb3}
 @media(max-width:22.5rem){.roles dd{word-break:normal;text-wrap:balance}}
 /* 再生区間の棒と成功時刻を共通の90秒軸に配置する。 */
 #story.replay h2{margin:.55rem 0 .72rem}
-#story.replay p{line-height:1.73}
+#story.replay p{line-height:1.73;word-break:auto-phrase;text-wrap:balance}
 #story.replay .details{margin-top:.62rem}
 #story.replay .scene-extra{margin-top:.76rem}
 .timeline{font-size:.88rem;line-height:1.45;margin-top:1rem;font-variant-numeric:tabular-nums;container-type:inline-size}
